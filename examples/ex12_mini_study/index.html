@@ -1,0 +1,2547 @@
+
+<!doctype html>
+<html lang="cs" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://cesa-spst.github.io/spst-student/examples/ex12_mini_study/">
+      
+      
+        <link rel="prev" href="../ex11_diagnostic_agreement/">
+      
+      
+        <link rel="next" href="../../spst-lib/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Sada 12: Souhrnná volba testu - SPST – Statistická analýza dat</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#sada-12-souhrnná-volba-testu" class="md-skip">
+          Přeskočit obsah
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Záhlaví">
+    <a href="../.." title="SPST – Statistická analýza dat" class="md-header__button md-logo" aria-label="SPST – Statistická analýza dat" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            SPST – Statistická analýza dat
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Sada 12: Souhrnná volba testu
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Hledat" placeholder="Hledat" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Vyhledávání">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Vyčistit" aria-label="Vyčistit" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializace vyhledávání
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/CESA-SPST/spst-student" title="Přejít do repozitáře" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    CESA-SPST/spst-student
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigace" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="SPST – Statistická analýza dat" class="md-nav__button md-logo" aria-label="SPST – Statistická analýza dat" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    SPST – Statistická analýza dat
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/CESA-SPST/spst-student" title="Přejít do repozitáře" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    CESA-SPST/spst-student
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rozcestník
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cvičení
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labs/cv01_descriptive_statistics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 1: Data a popisná statistika
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labs/cv02_outliers_normality/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 2: Odlehlé hodnoty, normalita, transformace
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labs/cv03_confidence_intervals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 3: Výběrová rozdělení a intervaly spolehlivosti
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labs/cv04_one_sample_tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 4: Testování hypotéz, jednovýběrové testy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labs/cv05_two_sample_tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 5: Dva výběry, parametrické testy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labs/cv06_power_multiple_testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 6: Síla testu a mnohonásobné testování
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labs/cv07_anova_nonparametric/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 7: ANOVA a neparametrické testy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labs/cv08_categorical_data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 8: Kategoriální data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labs/cv09_correlation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 9: Korelace
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labs/cv10_linear_regression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 10: Lineární regrese
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labs/cv11_diagnostic_agreement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 11: Diagnostické testy a shoda metod
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labs/cv12_mini_study/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 12: Mini-studie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Příklady
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Příklady
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ex01_descriptive_statistics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 1: Data a popisná statistika
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ex02_outliers_normality/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 2: Odlehlé hodnoty, normalita, transformace
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ex03_confidence_intervals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 3: Intervaly spolehlivosti
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ex04_one_sample_tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 4: Jednovýběrové testy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ex05_two_sample_tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 5: Dva výběry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ex06_power_multiple_testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 6: Síla testu a mnohonásobné testování
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ex07_anova_nonparametric/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 7: ANOVA a neparametrické testy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ex08_categorical_data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 8: Kategoriální data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ex09_correlation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 9: Korelace
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ex10_linear_regression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 10: Lineární regrese
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ex11_diagnostic_agreement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 11: Diagnostické testy a shoda metod
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 12: Souhrnná volba testu
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 12: Souhrnná volba testu
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Obsah">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Obsah
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#přehled-vztahů" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Přehled vztahů
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#varianta-a--na-papíře" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Varianta A – na papíře
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Varianta A – na papíře">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#příklad-1-volba-metody" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Příklad 1: Volba metody
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#příklad-2-chybné-závěry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Příklad 2: Chybné závěry
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#příklad-3-doba-probouzení-z-anestezie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Příklad 3: Doba probouzení z anestezie
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#příklad-4-obsah-účinné-látky" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Příklad 4: Obsah účinné látky
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#příklad-5-test-šestiminutové-chůze" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Příklad 5: Test šestiminutové chůze
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#příklad-6-tepová-frekvence-po-tréninku" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Příklad 6: Tepová frekvence po tréninku
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#příklad-7-infekce-rány" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Příklad 7: Infekce rány
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#příklad-8-hmotnost-a-dávka" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Příklad 8: Hmotnost a dávka
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#příklad-9-rychlotest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Příklad 9: Rychlotest
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#varianta-b--v-pythonu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Varianta B – v Pythonu
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Varianta B – v Pythonu">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#příklad-10-popis-zlepšení-ve-skupinách" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Příklad 10: Popis zlepšení ve skupinách
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#příklad-11-zlepšení-ve-skupině-a" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Příklad 11: Zlepšení ve skupině A
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#příklad-12-program-1-proti-standardní-péči" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Příklad 12: Program 1 proti standardní péči
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#příklad-13-tři-skupiny" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Příklad 13: Tři skupiny
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#příklad-14-komplikace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Příklad 14: Komplikace
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#příklad-15-věk-a-zlepšení--korelace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Příklad 15: Věk a zlepšení – korelace
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#příklad-16-věk-a-zlepšení--regrese" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Příklad 16: Věk a zlepšení – regrese
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#příklad-17-vstupní-dotazník" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Příklad 17: Vstupní dotazník
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spst-lib/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Knihovna spst-lib
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mereni/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Praktická měření
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Obsah">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Obsah
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#přehled-vztahů" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Přehled vztahů
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#varianta-a--na-papíře" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Varianta A – na papíře
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Varianta A – na papíře">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#příklad-1-volba-metody" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Příklad 1: Volba metody
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#příklad-2-chybné-závěry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Příklad 2: Chybné závěry
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#příklad-3-doba-probouzení-z-anestezie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Příklad 3: Doba probouzení z anestezie
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#příklad-4-obsah-účinné-látky" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Příklad 4: Obsah účinné látky
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#příklad-5-test-šestiminutové-chůze" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Příklad 5: Test šestiminutové chůze
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#příklad-6-tepová-frekvence-po-tréninku" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Příklad 6: Tepová frekvence po tréninku
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#příklad-7-infekce-rány" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Příklad 7: Infekce rány
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#příklad-8-hmotnost-a-dávka" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Příklad 8: Hmotnost a dávka
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#příklad-9-rychlotest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Příklad 9: Rychlotest
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#varianta-b--v-pythonu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Varianta B – v Pythonu
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Varianta B – v Pythonu">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#příklad-10-popis-zlepšení-ve-skupinách" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Příklad 10: Popis zlepšení ve skupinách
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#příklad-11-zlepšení-ve-skupině-a" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Příklad 11: Zlepšení ve skupině A
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#příklad-12-program-1-proti-standardní-péči" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Příklad 12: Program 1 proti standardní péči
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#příklad-13-tři-skupiny" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Příklad 13: Tři skupiny
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#příklad-14-komplikace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Příklad 14: Komplikace
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#příklad-15-věk-a-zlepšení--korelace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Příklad 15: Věk a zlepšení – korelace
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#příklad-16-věk-a-zlepšení--regrese" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Příklad 16: Věk a zlepšení – regrese
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#příklad-17-vstupní-dotazník" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Příklad 17: Vstupní dotazník
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="sada-12-souhrnná-volba-testu">Sada 12: Souhrnná volba testu<a class="headerlink" href="#sada-12-souhrnná-volba-testu" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p>K řešení jsou potřeba statistické tabulky: kvantily normovaného normálního rozdělení,
+Studentova t-rozdělení a rozdělení χ².</p>
+</blockquote>
+<p>Sada navazuje na cvičení 12 a shrnuje látku cvičení 1 až 11. Má dvě varianty se stejnými
+tématy: varianta A se řeší na papíře s kalkulačkou a statistickými tabulkami, varianta B
+v Pythonu s vlastní knihovnou spst-lib. Každá varianta odpovídá zhruba 90 minutám práce.
+Výsledky zaokrouhlujte na 4 platné číslice, kvantily a kritické hodnoty na 3 desetinná
+místa jako ve statistických tabulkách, mezivýsledky nezaokrouhlujte. Hladina významnosti
+je <span class="arithmatex">\(\alpha = 0{,}05\)</span> a spolehlivost intervalů 95 %, pokud zadání neříká jinak. U každého
+testu nejprve stanovte hypotézy a směr alternativy, ověřte předpoklady a teprve potom
+počítejte.</p>
+<h2 id="přehled-vztahů">Přehled vztahů<a class="headerlink" href="#přehled-vztahů" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Veličina</th>
+<th>Vztah</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>výběrový rozptyl</td>
+<td><span class="arithmatex">\(s^2 = \sum (x_i - \bar x)^2/(n-1)\)</span>, <span class="arithmatex">\(\sum (x_i - \bar x)^2 = \sum x_i^2 - (\sum x_i)^2/n\)</span></td>
+</tr>
+<tr>
+<td>odlehlá hodnota</td>
+<td>mimo meze <span class="arithmatex">\(Q_1 - 1{,}5 \cdot \mathrm{IQR}\)</span> a <span class="arithmatex">\(Q_3 + 1{,}5 \cdot \mathrm{IQR}\)</span>; kvartily v konvenci <code>linear</code>: pořadí <span class="arithmatex">\(h = (n-1)q + 1\)</span></td>
+</tr>
+<tr>
+<td>interval a t-test pro <span class="arithmatex">\(\mu\)</span></td>
+<td><span class="arithmatex">\(\bar x \pm t_{1-\alpha/2;\,n-1}\, s/\sqrt n\)</span>; <span class="arithmatex">\(t = (\bar x - \mu_0)/(s/\sqrt n)\)</span>, <span class="arithmatex">\(n - 1\)</span> stupňů volnosti; <span class="arithmatex">\(d = (\bar x - \mu_0)/s\)</span></td>
+</tr>
+<tr>
+<td>párový t-test</td>
+<td><span class="arithmatex">\(d_i = x_i - y_i\)</span>, <span class="arithmatex">\(t = \bar d/(s_d/\sqrt n)\)</span>, <span class="arithmatex">\(n - 1\)</span> stupňů volnosti; <span class="arithmatex">\(d_z = \bar d/s_d\)</span></td>
+</tr>
+<tr>
+<td>Welchův t-test</td>
+<td><span class="arithmatex">\(\mathrm{SE} = \sqrt{s_1^2/n_1 + s_2^2/n_2}\)</span>, <span class="arithmatex">\(t = (\bar x - \bar y)/\mathrm{SE}\)</span>, <span class="arithmatex">\(\mathrm{df} = \frac{(s_1^2/n_1 + s_2^2/n_2)^2}{(s_1^2/n_1)^2/(n_1-1) + (s_2^2/n_2)^2/(n_2-1)}\)</span></td>
+</tr>
+<tr>
+<td>Cohenovo <span class="arithmatex">\(d\)</span> dvou výběrů</td>
+<td><span class="arithmatex">\(d = (\bar x - \bar y)/s_p\)</span>, <span class="arithmatex">\(s_p^2 = \frac{(n_1-1)s_1^2 + (n_2-1)s_2^2}{n_1+n_2-2}\)</span></td>
+</tr>
+<tr>
+<td>rozsah výběru pro sílu <span class="arithmatex">\(1 - \beta\)</span></td>
+<td>jeden výběr <span class="arithmatex">\(n = \left((z_{1-\alpha/2} + z_{1-\beta})/d\right)^2\)</span>, zaokrouhlit nahoru</td>
+</tr>
+<tr>
+<td>znaménkový test</td>
+<td><span class="arithmatex">\(k\)</span> kladných z <span class="arithmatex">\(n\)</span> nenulových rozdílů má při <span class="arithmatex">\(H_0\)</span> rozdělení <span class="arithmatex">\(\mathrm{Bi}(n;\ 0{,}5)\)</span></td>
+</tr>
+<tr>
+<td>test nezávislosti v tabulce</td>
+<td><span class="arithmatex">\(e_{ij} = n_{i\cdot}\, n_{\cdot j}/n\)</span>, <span class="arithmatex">\(\chi^2 = \sum (O - E)^2/E\)</span>, <span class="arithmatex">\(df = (r-1)(c-1)\)</span>; všechny <span class="arithmatex">\(e_{ij} \ge 5\)</span></td>
+</tr>
+<tr>
+<td>poměr rizik</td>
+<td><span class="arithmatex">\(RR = \dfrac{a/(a+b)}{c/(c+d)}\)</span>, <span class="arithmatex">\(SE(\ln RR) = \sqrt{1/a - 1/(a+b) + 1/c - 1/(c+d)}\)</span>, interval <span class="arithmatex">\(\exp(\ln RR \pm z_{1-\alpha/2}\, SE)\)</span></td>
+</tr>
+<tr>
+<td>korelace</td>
+<td><span class="arithmatex">\(r = S_{xy}/\sqrt{S_{xx} S_{yy}}\)</span>, test <span class="arithmatex">\(H_0\colon \rho = 0\)</span>: <span class="arithmatex">\(t = r\sqrt{n-2}/\sqrt{1-r^2}\)</span>, <span class="arithmatex">\(n - 2\)</span> stupňů volnosti</td>
+</tr>
+<tr>
+<td>regresní přímka</td>
+<td><span class="arithmatex">\(b_1 = S_{xy}/S_{xx}\)</span>, <span class="arithmatex">\(b_0 = \bar y - b_1 \bar x\)</span>, <span class="arithmatex">\(\mathrm{SSE} = S_{yy} - b_1 S_{xy}\)</span>, <span class="arithmatex">\(s = \sqrt{\mathrm{SSE}/(n-2)}\)</span>, <span class="arithmatex">\(R^2 = 1 - \mathrm{SSE}/S_{yy}\)</span></td>
+</tr>
+<tr>
+<td>predikční interval v bodě <span class="arithmatex">\(x_0\)</span></td>
+<td><span class="arithmatex">\(\hat y_0 \pm t_{1-\alpha/2;\,n-2}\, s\sqrt{1 + 1/n + (x_0 - \bar x)^2/S_{xx}}\)</span></td>
+</tr>
+<tr>
+<td>diagnostický test</td>
+<td><span class="arithmatex">\(Se = TP/(TP + FN)\)</span>, <span class="arithmatex">\(Sp = TN/(TN + FP)\)</span>, <span class="arithmatex">\(PPV = \dfrac{Se\, \pi}{Se\, \pi + (1 - Sp)(1 - \pi)}\)</span> při prevalenci <span class="arithmatex">\(\pi\)</span></td>
+</tr>
+<tr>
+<td>Wilsonův interval pro podíl <span class="arithmatex">\(\hat\pi = x/n\)</span></td>
+<td><span class="arithmatex">\(\dfrac{\hat\pi + z^2/(2n)}{1 + z^2/n} \pm \dfrac{z}{1 + z^2/n}\sqrt{\dfrac{\hat\pi(1-\hat\pi)}{n} + \dfrac{z^2}{4n^2}}\)</span>, <span class="arithmatex">\(z = z_{1-\alpha/2}\)</span></td>
+</tr>
+<tr>
+<td>Holmova metoda, <span class="arithmatex">\(p_{(1)} \le \dots \le p_{(m)}\)</span></td>
+<td>porovnání <span class="arithmatex">\(p_{(j)}\)</span> s <span class="arithmatex">\(\alpha/(m - j + 1)\)</span> od nejmenší p-hodnoty do prvního nezamítnutí</td>
+</tr>
+</tbody>
+</table>
+<h2 id="varianta-a--na-papíře">Varianta A – na papíře<a class="headerlink" href="#varianta-a--na-papíře" title="Permanent link">&para;</a></h2>
+<h3 id="příklad-1-volba-metody">Příklad 1: Volba metody<a class="headerlink" href="#příklad-1-volba-metody" title="Permanent link">&para;</a></h3>
+<p>U každé situace uveďte vhodný test nebo postup, nulovou a alternativní hypotézu (včetně
+směru) a předpoklady s tím, jak se ověří.</p>
+<ol>
+<li>Výrobce uvádí, že tableta obsahuje v průměru 250 mg účinné látky. Laboratoř změřila
+   obsah v 16 tabletách a zajímá ji, zda se střední obsah od deklarované hodnoty liší.</li>
+<li>U 12 pacientů byla změřena klidová tepová frekvence před osmitýdenním tréninkem a po
+   něm. Otázka zní, zda trénink tepovou frekvenci snižuje; směr byl stanoven před
+   měřením.</li>
+<li>Délka hospitalizace (ve dnech, silně zešikmené rozdělení s několika velmi dlouhými
+   pobyty) se porovnává mezi 18 pacienty operovanými laparoskopicky a 20 pacienty
+   operovanými otevřeně.</li>
+<li>Hladina cholesterolu po třech měsících se porovnává mezi třemi dietami, každou
+   dodržovalo 15 jiných osob.</li>
+<li>Krevní tlak byl u 40 osob změřen novým zápěstním tonometrem i referenčním přístrojem.
+   Otázka zní, zda lze novou metodu používat místo referenční.</li>
+<li>Dva radiologové nezávisle hodnotili tytéž snímky (nález ano, ne). Otázka zní, zda
+   jeden z nich označuje nález systematicky častěji než druhý.</li>
+<li>U 25 pacientů se zjišťuje, zda souvisí věk se skóre únavy na pořadové škále 0 až 30.</li>
+<li>Lékař chce z tělesné hmotnosti odhadnout potřebnou dávku léku a pro nového pacienta
+   uvést rozmezí, ve kterém jeho dávka pravděpodobně bude.</li>
+<li>Nový rychlotest se porovnává s referenční laboratorní metodou u 200 osob a zajímá nás,
+   jak spolehlivě odhalí nemocné a jak spolehlivě označí zdravé jako negativní.</li>
+</ol>
+<h3 id="příklad-2-chybné-závěry">Příklad 2: Chybné závěry<a class="headerlink" href="#příklad-2-chybné-závěry" title="Permanent link">&para;</a></h3>
+<p>Posuďte každé tvrzení a nesprávné opravte.</p>
+<ol>
+<li>„Shapirův–Wilkův test dal <span class="arithmatex">\(p = 0{,}41\)</span>, data tedy pocházejí z normálního rozdělení.“</li>
+<li>„Hodnota <span class="arithmatex">\(p = 0{,}03\)</span> znamená, že nulová hypotéza platí s pravděpodobností 3 %.“</li>
+<li>„Studie porovnala 20 ukazatelů, jeden vyšel s <span class="arithmatex">\(p = 0{,}04\)</span>, léčba proto tento ukazatel
+   ovlivňuje.“ Jaká je pravděpodobnost aspoň jednoho falešně pozitivního výsledku
+   ve 20 nezávislých testech, pokud všechny nulové hypotézy platí?</li>
+<li>„Test nezamítl <span class="arithmatex">\(H_0\)</span> (<span class="arithmatex">\(p = 0{,}30\)</span>), léčba tedy nemá žádný účinek.“</li>
+<li>„Korelační koeficient počtu lékáren a počtu úmrtí v obcích je <span class="arithmatex">\(r = 0{,}62\)</span>, lékárny
+   tedy úmrtnost zvyšují.“</li>
+<li>„Odlehlou hodnotu jsme z dat vyřadili, protože zhoršovala výsledek testu.“</li>
+<li>Pět sekundárních ukazatelů má p-hodnoty 0,003; 0,012; 0,021; 0,040 a 0,30. Které
+   nulové hypotézy zamítá Holmova metoda a které Bonferroniho metoda při celkové
+   hladině 0,05?</li>
+</ol>
+<h3 id="příklad-3-doba-probouzení-z-anestezie">Příklad 3: Doba probouzení z anestezie<a class="headerlink" href="#příklad-3-doba-probouzení-z-anestezie" title="Permanent link">&para;</a></h3>
+<p>U deseti pacientů byla zaznamenána doba probouzení z anestezie (v minutách):</p>
+<p>34, 41, 29, 38, 45, 36, 31, 40, 72, 37</p>
+<ol>
+<li>Spočítejte průměr, medián a směrodatnou odchylku.</li>
+<li>Určete kvartily v konvenci <code>linear</code>, mezikvartilové rozpětí a meze pravidla
+   <span class="arithmatex">\(1{,}5 \cdot \mathrm{IQR}\)</span>. Je některá hodnota odlehlá?</li>
+<li>Spočítejte 95% interval spolehlivosti pro střední dobu probouzení.</li>
+</ol>
+<h3 id="příklad-4-obsah-účinné-látky">Příklad 4: Obsah účinné látky<a class="headerlink" href="#příklad-4-obsah-účinné-látky" title="Permanent link">&para;</a></h3>
+<p>Ve 16 tabletách byl změřen obsah účinné látky: průměr 246,3 mg, směrodatná odchylka
+6,8 mg. Výrobce deklaruje střední obsah 250 mg.</p>
+<ol>
+<li>Testujte oboustranně, zda se střední obsah od deklarované hodnoty liší.</li>
+<li>Spočítejte 95% interval spolehlivosti pro střední obsah a míru účinku <span class="arithmatex">\(d\)</span>.</li>
+<li>Kolik tablet by podle z-aproximace bylo potřeba, aby test odhalil odchylku
+   <span class="arithmatex">\(\lvert d \rvert = 0{,}5\)</span> se silou 0,9?</li>
+</ol>
+<h3 id="příklad-5-test-šestiminutové-chůze">Příklad 5: Test šestiminutové chůze<a class="headerlink" href="#příklad-5-test-šestiminutové-chůze" title="Permanent link">&para;</a></h3>
+<p>Vzdálenost ušlá za šest minut (v metrech) byla změřena u 14 pacientů po rehabilitačním
+programu (průměr 512,4 m, směrodatná odchylka 38,5 m) a u 18 pacientů se standardní péčí
+(průměr 478,6 m, směrodatná odchylka 61,2 m). Obě skupiny jsou nezávislé a rozdělení
+vzdálenosti v nich lze považovat za normální.</p>
+<ol>
+<li>Proveďte oboustranný Welchův t-test. Neuvádějí-li tabulky kvantil pro neceločíselné
+   stupně volnosti, použijte nejbližší menší celé číslo.</li>
+<li>Spočítejte 95% interval spolehlivosti pro rozdíl středních hodnot.</li>
+<li>Formulujte závěr.</li>
+</ol>
+<h3 id="příklad-6-tepová-frekvence-po-tréninku">Příklad 6: Tepová frekvence po tréninku<a class="headerlink" href="#příklad-6-tepová-frekvence-po-tréninku" title="Permanent link">&para;</a></h3>
+<p>U deseti osob byla změřena klidová tepová frekvence (tepy/min) před osmitýdenním
+tréninkem a po něm. Před měřením bylo stanoveno, že se testuje pokles.</p>
+<table>
+<thead>
+<tr>
+<th>Osoba</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+<th>10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>před</td>
+<td>78</td>
+<td>85</td>
+<td>72</td>
+<td>90</td>
+<td>81</td>
+<td>76</td>
+<td>88</td>
+<td>83</td>
+<td>79</td>
+<td>86</td>
+</tr>
+<tr>
+<td>po</td>
+<td>74</td>
+<td>80</td>
+<td>73</td>
+<td>84</td>
+<td>78</td>
+<td>75</td>
+<td>82</td>
+<td>80</td>
+<td>79</td>
+<td>82</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Spočítejte rozdíly <span class="arithmatex">\(d_i\)</span> = po <span class="arithmatex">\(-\)</span> před a stanovte hypotézy.</li>
+<li>Proveďte párový t-test, spočítejte jednostrannou horní mez 95% intervalu
+   spolehlivosti pro <span class="arithmatex">\(\mu_d\)</span> a míru účinku <span class="arithmatex">\(d_z\)</span>.</li>
+<li>Proveďte znaménkový test. Kdy je vhodnější než t-test?</li>
+</ol>
+<h3 id="příklad-7-infekce-rány">Příklad 7: Infekce rány<a class="headerlink" href="#příklad-7-infekce-rány" title="Permanent link">&para;</a></h3>
+<p>Ve dvou skupinách po 60 pacientech byly použity dva typy obvazu. Infekce rány nastala
+u 12 pacientů s obvazem A a u 4 pacientů s obvazem B.</p>
+<ol>
+<li>Sestavte tabulku 2 × 2 a tabulku očekávaných četností. Je splněn předpoklad testu?</li>
+<li>Testujte <span class="arithmatex">\(\chi^2\)</span> testem nezávislosti (bez korekce na spojitost), zda se riziko
+   infekce u obou obvazů liší.</li>
+<li>Spočítejte poměr rizik infekce (obvaz A vůči obvazu B) s 95% intervalem spolehlivosti.</li>
+</ol>
+<h3 id="příklad-8-hmotnost-a-dávka">Příklad 8: Hmotnost a dávka<a class="headerlink" href="#příklad-8-hmotnost-a-dávka" title="Permanent link">&para;</a></h3>
+<p>U 12 pacientů byla zjištěna tělesná hmotnost <span class="arithmatex">\(x\)</span> (v kg) a dávka léku <span class="arithmatex">\(y\)</span> (v mg)
+potřebná k dosažení cílové hladiny. Souhrny: <span class="arithmatex">\(\bar x = 74\)</span> kg, <span class="arithmatex">\(\bar y = 152\)</span> mg,
+<span class="arithmatex">\(S_{xx} = 1850\)</span>, <span class="arithmatex">\(S_{xy} = 2960\)</span>, <span class="arithmatex">\(S_{yy} = 6450\)</span> (součty čtverců a součinů odchylek
+od průměrů).</p>
+<ol>
+<li>Spočítejte korelační koeficient a testujte <span class="arithmatex">\(H_0\colon \rho = 0\)</span>.</li>
+<li>Odhadněte regresní přímku dávky na hmotnosti a koeficient determinace.</li>
+<li>Spočítejte 95% predikční interval dávky pro pacienta s hmotností 90 kg.</li>
+</ol>
+<h3 id="příklad-9-rychlotest">Příklad 9: Rychlotest<a class="headerlink" href="#příklad-9-rychlotest" title="Permanent link">&para;</a></h3>
+<p>Rychlotest byl porovnán s referenční metodou u 200 osob. Z 50 nemocných mělo 46
+pozitivní výsledek, ze 150 zdravých mělo 18 pozitivní výsledek.</p>
+<ol>
+<li>Spočítejte senzitivitu a specificitu.</li>
+<li>Spočítejte podíl nemocných mezi pozitivními ve výběru a pozitivní prediktivní
+   hodnotu při prevalenci <span class="arithmatex">\(\pi = 2\,\%\)</span>. Vysvětlete rozdíl.</li>
+</ol>
+<h2 id="varianta-b--v-pythonu">Varianta B – v Pythonu<a class="headerlink" href="#varianta-b--v-pythonu" title="Permanent link">&para;</a></h2>
+<p>Smyšlená pilotní studie rehabilitace po operaci kolene zahrnuje 45 pacientů rozdělených
+náhodně do tří skupin po 15: A (standardní péče), B (rehabilitační program 1)
+a C (rehabilitační program 2). Data jsou syntetická, vyrobená skriptem se seedem.
+Sloupce:</p>
+<table>
+<thead>
+<tr>
+<th>Sloupec</th>
+<th>Význam</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>pořadové číslo pacienta</td>
+</tr>
+<tr>
+<td><code>group</code></td>
+<td>skupina A, B, C</td>
+</tr>
+<tr>
+<td><code>age</code></td>
+<td>věk v letech</td>
+</tr>
+<tr>
+<td><code>before</code></td>
+<td>rozsah ohybu kolene na začátku (ve stupních)</td>
+</tr>
+<tr>
+<td><code>after</code></td>
+<td>rozsah ohybu kolene po šesti týdnech (ve stupních)</td>
+</tr>
+<tr>
+<td><code>complication</code></td>
+<td>komplikace během rehabilitace (1 ano, 0 ne)</td>
+</tr>
+<tr>
+<td><code>screen</code></td>
+<td>vstupní dotazník rizika komplikace (1 pozitivní, 0 negativní)</td>
+</tr>
+</tbody>
+</table>
+<p>Zlepšení pacienta je rozdíl <code>after</code> − <code>before</code>. Data uložte jako soubor <code>s12_study.csv</code>
+do adresáře cvičení, který uvádí příklad: tam jsou moduly knihovny spst-lib, které
+příklad potřebuje (jsou to vaše funkce dokončené v daném cvičení). Každý příklad řešte
+samostatným skriptem v tomto adresáři. Skript začíná společnou částí a za ní importem
+modulů, který uvádí příklad:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">stats</span>
+
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"s12_study.csv"</span><span class="p">)</span>
+<span class="n">df</span><span class="p">[</span><span class="s2">"gain"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"after"</span><span class="p">]</span> <span class="o">-</span> <span class="n">df</span><span class="p">[</span><span class="s2">"before"</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">values</span><span class="p">(</span><span class="n">group</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">column</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Hodnoty sloupce column ve skupině group jako pole typu float."""</span>
+    <span class="k">return</span> <span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"group"</span><span class="p">]</span> <span class="o">==</span> <span class="n">group</span><span class="p">,</span> <span class="n">column</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+</code></pre></div>
+<p>Normalitu ověřujte Shapirovým–Wilkovým testem <code>stats.shapiro</code> jako ve cvičeních,
+ostatní výpočty funkcemi knihovny spst-lib. Pořadové testy počítejte normální aproximací
+(<code>method="asymptotic"</code>), protože data obsahují shody. Výsledky ve slovních závěrech
+zaokrouhlujte na 4 platné číslice.</p>
+<p>Data:</p>
+<table>
+<thead>
+<tr>
+<th>id</th>
+<th>group</th>
+<th>age</th>
+<th>before</th>
+<th>after</th>
+<th>complication</th>
+<th>screen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>A</td>
+<td>55</td>
+<td>83</td>
+<td>101</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>A</td>
+<td>64</td>
+<td>93</td>
+<td>101</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>A</td>
+<td>72</td>
+<td>76</td>
+<td>92</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>4</td>
+<td>A</td>
+<td>71</td>
+<td>96</td>
+<td>111</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>5</td>
+<td>A</td>
+<td>56</td>
+<td>105</td>
+<td>119</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>6</td>
+<td>A</td>
+<td>70</td>
+<td>76</td>
+<td>92</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>7</td>
+<td>A</td>
+<td>51</td>
+<td>65</td>
+<td>100</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>8</td>
+<td>A</td>
+<td>61</td>
+<td>89</td>
+<td>104</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>9</td>
+<td>A</td>
+<td>58</td>
+<td>87</td>
+<td>114</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>10</td>
+<td>A</td>
+<td>59</td>
+<td>70</td>
+<td>89</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>11</td>
+<td>A</td>
+<td>64</td>
+<td>97</td>
+<td>104</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>12</td>
+<td>A</td>
+<td>63</td>
+<td>108</td>
+<td>118</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>13</td>
+<td>A</td>
+<td>50</td>
+<td>83</td>
+<td>104</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>14</td>
+<td>A</td>
+<td>57</td>
+<td>78</td>
+<td>95</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>15</td>
+<td>A</td>
+<td>71</td>
+<td>109</td>
+<td>124</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>16</td>
+<td>B</td>
+<td>58</td>
+<td>81</td>
+<td>106</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>17</td>
+<td>B</td>
+<td>74</td>
+<td>95</td>
+<td>115</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>18</td>
+<td>B</td>
+<td>50</td>
+<td>84</td>
+<td>113</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>19</td>
+<td>B</td>
+<td>66</td>
+<td>96</td>
+<td>111</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>20</td>
+<td>B</td>
+<td>64</td>
+<td>96</td>
+<td>116</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>21</td>
+<td>B</td>
+<td>47</td>
+<td>96</td>
+<td>125</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>22</td>
+<td>B</td>
+<td>58</td>
+<td>78</td>
+<td>101</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>23</td>
+<td>B</td>
+<td>59</td>
+<td>94</td>
+<td>110</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>24</td>
+<td>B</td>
+<td>61</td>
+<td>70</td>
+<td>97</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>25</td>
+<td>B</td>
+<td>57</td>
+<td>74</td>
+<td>95</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>26</td>
+<td>B</td>
+<td>58</td>
+<td>106</td>
+<td>137</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>27</td>
+<td>B</td>
+<td>78</td>
+<td>76</td>
+<td>92</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>28</td>
+<td>B</td>
+<td>46</td>
+<td>96</td>
+<td>123</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>29</td>
+<td>B</td>
+<td>48</td>
+<td>93</td>
+<td>113</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>30</td>
+<td>B</td>
+<td>60</td>
+<td>91</td>
+<td>111</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>31</td>
+<td>C</td>
+<td>52</td>
+<td>93</td>
+<td>115</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>32</td>
+<td>C</td>
+<td>47</td>
+<td>80</td>
+<td>105</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>33</td>
+<td>C</td>
+<td>54</td>
+<td>98</td>
+<td>130</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>34</td>
+<td>C</td>
+<td>78</td>
+<td>88</td>
+<td>113</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>35</td>
+<td>C</td>
+<td>68</td>
+<td>85</td>
+<td>148</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>36</td>
+<td>C</td>
+<td>60</td>
+<td>101</td>
+<td>117</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>37</td>
+<td>C</td>
+<td>61</td>
+<td>86</td>
+<td>110</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>38</td>
+<td>C</td>
+<td>63</td>
+<td>96</td>
+<td>118</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>39</td>
+<td>C</td>
+<td>63</td>
+<td>94</td>
+<td>109</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>40</td>
+<td>C</td>
+<td>69</td>
+<td>85</td>
+<td>121</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>41</td>
+<td>C</td>
+<td>53</td>
+<td>83</td>
+<td>100</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>42</td>
+<td>C</td>
+<td>67</td>
+<td>84</td>
+<td>108</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>43</td>
+<td>C</td>
+<td>49</td>
+<td>88</td>
+<td>111</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>44</td>
+<td>C</td>
+<td>62</td>
+<td>80</td>
+<td>102</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>45</td>
+<td>C</td>
+<td>61</td>
+<td>93</td>
+<td>124</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>Totéž ve formátu CSV:</p>
+<div class="highlight"><pre><span></span><code>id,group,age,before,after,complication,screen
+1,A,55,83,101,1,1
+2,A,64,93,101,1,1
+3,A,72,76,92,0,0
+4,A,71,96,111,1,1
+5,A,56,105,119,1,1
+6,A,70,76,92,1,1
+7,A,51,65,100,0,0
+8,A,61,89,104,0,0
+9,A,58,87,114,0,0
+10,A,59,70,89,0,0
+11,A,64,97,104,0,0
+12,A,63,108,118,0,1
+13,A,50,83,104,0,0
+14,A,57,78,95,1,0
+15,A,71,109,124,0,1
+16,B,58,81,106,0,1
+17,B,74,95,115,0,1
+18,B,50,84,113,0,0
+19,B,66,96,111,1,1
+20,B,64,96,116,0,0
+21,B,47,96,125,1,1
+22,B,58,78,101,0,0
+23,B,59,94,110,1,1
+24,B,61,70,97,0,0
+25,B,57,74,95,0,1
+26,B,58,106,137,1,1
+27,B,78,76,92,0,0
+28,B,46,96,123,0,0
+29,B,48,93,113,1,0
+30,B,60,91,111,0,1
+31,C,52,93,115,1,0
+32,C,47,80,105,0,0
+33,C,54,98,130,0,0
+34,C,78,88,113,1,0
+35,C,68,85,148,0,0
+36,C,60,101,117,1,1
+37,C,61,86,110,1,0
+38,C,63,96,118,1,1
+39,C,63,94,109,0,0
+40,C,69,85,121,1,1
+41,C,53,83,100,0,1
+42,C,67,84,108,1,0
+43,C,49,88,111,0,0
+44,C,62,80,102,1,1
+45,C,61,93,124,0,0
+</code></pre></div>
+<h3 id="příklad-10-popis-zlepšení-ve-skupinách">Příklad 10: Popis zlepšení ve skupinách<a class="headerlink" href="#příklad-10-popis-zlepšení-ve-skupinách" title="Permanent link">&para;</a></h3>
+<p>Adresář: <code>cv12_mini_study</code>, import: <code>from spst_lib import describe</code>.</p>
+<ol>
+<li>Pro každou skupinu spočítejte průměr, směrodatnou odchylku, medián a kvartily
+   zlepšení (funkce <code>describe</code>, kvartily v konvenci <code>linear</code>).</li>
+<li>Najděte odlehlé hodnoty podle pravidla <span class="arithmatex">\(1{,}5 \cdot \mathrm{IQR}\)</span>.</li>
+<li>Ověřte normalitu zlepšení v každé skupině a rozhodněte, ve které skupině je
+   předpoklad normality pochybný.</li>
+</ol>
+<h3 id="příklad-11-zlepšení-ve-skupině-a">Příklad 11: Zlepšení ve skupině A<a class="headerlink" href="#příklad-11-zlepšení-ve-skupině-a" title="Permanent link">&para;</a></h3>
+<p>Adresář: <code>cv12_mini_study</code>, import: <code>from spst_lib import describe, intervals, nonparametric, twosample</code>.</p>
+<ol>
+<li>Stanovte hypotézy o střední změně rozsahu ohybu ve skupině A (oboustranně) a ověřte
+   předpoklad párového t-testu.</li>
+<li>Proveďte párový t-test, spočítejte 95% interval spolehlivosti pro střední zlepšení
+   a míru účinku <span class="arithmatex">\(d_z\)</span>.</li>
+<li>Proveďte jako kontrolu citlivosti Wilcoxonův párový test.</li>
+</ol>
+<h3 id="příklad-12-program-1-proti-standardní-péči">Příklad 12: Program 1 proti standardní péči<a class="headerlink" href="#příklad-12-program-1-proti-standardní-péči" title="Permanent link">&para;</a></h3>
+<p>Adresář: <code>cv12_mini_study</code>, import: <code>from spst_lib import describe, nonparametric, power, tables, twosample</code>.</p>
+<ol>
+<li>Porovnejte zlepšení ve skupinách B a A Welchovým t-testem (oboustranně). Spočítejte
+   95% interval spolehlivosti pro rozdíl středních hodnot (kritickou hodnotu funkcí
+   <code>tables.critical_value</code>) a Cohenovo <span class="arithmatex">\(d\)</span>.</li>
+<li>Proveďte jako kontrolu citlivosti Mannův–Whitneyův test.</li>
+<li>Navazující studie má odhalit rozdíl <span class="arithmatex">\(d = 0{,}5\)</span> dvou skupin se silou 0,8. Kolik
+   pacientů potřebuje v každé skupině podle z-aproximace?</li>
+</ol>
+<h3 id="příklad-13-tři-skupiny">Příklad 13: Tři skupiny<a class="headerlink" href="#příklad-13-tři-skupiny" title="Permanent link">&para;</a></h3>
+<p>Adresář: <code>cv07_anova_nonparametric</code>, import: <code>from spst_lib import anova, nonparametric</code>.</p>
+<ol>
+<li>Porovnejte zlepšení ve třech skupinách analýzou rozptylu a spočítejte <span class="arithmatex">\(\eta^2\)</span>.</li>
+<li>Proveďte Kruskalův–Wallisův test. Který z obou testů je vhodnější podle příkladu 10?</li>
+<li>Porovnejte dvojice skupin Mannovým–Whitneyovým testem a p-hodnoty upravte Holmovou
+   metodou (ručně).</li>
+</ol>
+<h3 id="příklad-14-komplikace">Příklad 14: Komplikace<a class="headerlink" href="#příklad-14-komplikace" title="Permanent link">&para;</a></h3>
+<p>Adresář: <code>cv08_categorical_data</code>, import: <code>from spst_lib import categorical</code>.</p>
+<ol>
+<li>Sestavte tabulku skupina × komplikace a testujte <span class="arithmatex">\(\chi^2\)</span> testem nezávislosti, zda
+   výskyt komplikací závisí na skupině. Ověřte předpoklad testu a spočítejte Cramérovo <span class="arithmatex">\(V\)</span>.</li>
+<li>Spočítejte poměr rizik a poměr šancí komplikace ve skupině C vůči skupině A
+   s 95% intervaly spolehlivosti.</li>
+</ol>
+<h3 id="příklad-15-věk-a-zlepšení--korelace">Příklad 15: Věk a zlepšení – korelace<a class="headerlink" href="#příklad-15-věk-a-zlepšení--korelace" title="Permanent link">&para;</a></h3>
+<p>Adresář: <code>cv09_correlation</code>, import: <code>from spst_lib import correlation</code>.</p>
+<ol>
+<li>Spočítejte Pearsonův a Spearmanův korelační koeficient věku a zlepšení u všech
+   45 pacientů s testy <span class="arithmatex">\(H_0\colon \rho = 0\)</span> a 95% interval spolehlivosti pro Pearsonův
+   koeficient.</li>
+<li>Vysvětlete, proč se oba koeficienty liší.</li>
+</ol>
+<h3 id="příklad-16-věk-a-zlepšení--regrese">Příklad 16: Věk a zlepšení – regrese<a class="headerlink" href="#příklad-16-věk-a-zlepšení--regrese" title="Permanent link">&para;</a></h3>
+<p>Adresář: <code>cv10_linear_regression</code>, import: <code>from spst_lib import regression</code>.</p>
+<ol>
+<li>Odhadněte regresní přímku zlepšení na věku ve skupinách A a B (30 pacientů)
+   a testujte <span class="arithmatex">\(H_0\colon \beta_1 = 0\)</span>.</li>
+<li>Spočítejte 95% predikční interval zlepšení pro pacienta ve věku 70 let.</li>
+<li>Které předpoklady regrese je třeba ověřit a proč skupina C není do modelu zahrnuta?</li>
+</ol>
+<h3 id="příklad-17-vstupní-dotazník">Příklad 17: Vstupní dotazník<a class="headerlink" href="#příklad-17-vstupní-dotazník" title="Permanent link">&para;</a></h3>
+<p>Adresář: <code>cv11_diagnostic_agreement</code>, import: <code>from spst_lib import diagnostic, intervals</code>.</p>
+<ol>
+<li>Sestavte tabulku 2 × 2 komplikace (skutečnost) × dotazník (výsledek testu)
+   a spočítejte senzitivitu a specificitu dotazníku s 95% Wilsonovými intervaly.</li>
+<li>Spočítejte pozitivní a negativní prediktivní hodnotu při prevalenci komplikací
+   <span class="arithmatex">\(\pi = 10\,\%\)</span>.</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Zkop\u00edrov\u00e1no do schr\u00e1nky", "clipboard.copy": "Kop\u00edrovat do schr\u00e1nky", "search.result.more.one": "1 dal\u0161\u00ed na t\u00e9to str\u00e1nce", "search.result.more.other": "# v\u00edce na t\u00e9to str\u00e1nce", "search.result.none": "Nenalezeny \u017e\u00e1dn\u00e9 dokumenty", "search.result.one": "Nalezen\u00fd dokument: 1", "search.result.other": "Nalezen\u00e9 dokumenty: #", "search.result.placeholder": "Pi\u0161te co se m\u00e1 vyhledat", "search.result.term.missing": "Chyb\u011bj\u00edc\u00ed", "select.version": "Vyberte verzi"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

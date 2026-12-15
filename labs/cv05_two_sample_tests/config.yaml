@@ -1,0 +1,65 @@
+# Cvičení 5: Dva výběry (parametrické testy). Výchozí nastavení porovnává hmotnost samců
+# a samic tučňáka Chinstrap (Palmer Penguins): F-test shody rozptylů, Studentův a Welchův
+# t-test, Cohenovo d a permutační test. Párový t-test počítá skok z místa se švihem paží
+# a bez něj z data/own/, dokud soubor neexistuje, ze syntetické ukázky (data.measurement).
+# Vše nastavitelné je zde; chcete-li vyzkoušet jinou variantu, měňte tento soubor, ne kód.
+# Relativní cesty se počítají od adresáře, ve kterém leží tento soubor.
+
+seed: 20261215                # seed generátoru numpy.random.default_rng (permutace, simulace)
+
+paths:
+  jump_own_file: data/own/measurement_jump.csv          # skok z praxe (git je ignoruje)
+  jump_example_file: data/measurement_jump_example.csv  # syntetická ukázka stejného tvaru
+  pulse_own_file: data/own/measurement_pulse.csv        # tep z hodiny (git je ignoruje)
+  pulse_example_file: data/measurement_pulse_example.csv
+  graphs_dir: graphs                                    # adresář grafů
+  reference_file: test_data/reference_cv05.npz          # uložená čísla pro kontrolu knihovny
+
+data:
+  dataset: penguins           # palmerpenguins.load_penguins(); x = samci, y = samice
+  species: Chinstrap          # Adelie | Chinstrap | Gentoo | all (všechny druhy)
+  variable: body_mass_g       # body_mass_g (g) | flipper_length_mm | bill_length_mm | bill_depth_mm (mm)
+  measurement: jump           # párové měření: jump (skok se švihem a bez) | pulse (tep po dřepech a vsedě)
+
+variance_test:                # F-test H0: σ1² = σ2² (samci, samice)
+  alpha: 0.05                 # hladina významnosti α, interval (0; 1)
+  alternative: two-sided      # two-sided | less | greater; otázka „liší se rozptyly?“
+
+mean_test:                    # Studentův a Welchův t-test H0: μ1 = μ2 (samci, samice)
+  alpha: 0.05                 # hladina významnosti α, interval (0; 1)
+  alternative: two-sided      # two-sided | less | greater; otázka „liší se průměry?“
+
+permutation_test:             # permutační test se statistikou x̄ − ȳ (samci, samice)
+  alpha: 0.05                 # hladina významnosti α, interval (0; 1)
+  alternative: two-sided      # two-sided | less | greater
+  n_resamples: 9999           # počet náhodných permutací N
+
+paired_test:                  # párový t-test H0: μ_d = 0, d = x − y (data.measurement)
+  alpha: 0.05                 # hladina významnosti α, interval (0; 1)
+  jump:
+    alternative: greater      # d = se švihem − bez švihu; „prodlouží švih paží skok?“
+  pulse:
+    alternative: greater      # d = po dřepech − vsedě; „zvýší 20 dřepů tep?“
+
+tables:                       # vlastní tabulka kritických hodnot rozdělení F
+  alternative: two-sided      # two-sided | less | greater
+  alphas: [0.10, 0.05, 0.01]  # hladiny významnosti (sloupce tabulky)
+  dfs: [[5, 5], [9, 11], [11, 9], [10, 20], [20, 10], [33, 33]]   # dvojice [df1, df2] (řádky)
+
+simulation:                   # skutečná hladina Studentova a Welchova testu při platné H0
+  n1: 20                      # rozsah prvního výběru
+  n2: 10                      # rozsah druhého výběru
+  sigma1: 1.0                 # směrodatná odchylka prvního normálního rozdělení
+  sigma2: 3.0                 # směrodatná odchylka druhého (střední hodnoty jsou shodné)
+  repetitions: 2000           # počet replikací N
+  alternative: two-sided      # two-sided | less | greater
+  alpha: 0.05                 # hladina, pro kterou se počítá podíl zamítnutí
+
+diagnostics:                  # prahy kontrol, které pipeline vypisuje
+  check_rtol: 1.0e-9          # kontrola knihovny: největší povolený relativní rozdíl
+  check_atol: 1.0e-12         # kontrola knihovny: menší rozdíl se počítá jako shoda (šum kolem nuly)
+  mc_tolerance: 4.0           # povolená odchylka podílu zamítnutí od α v násobcích Monte Carlo chyby
+
+plotting:
+  dpi: 120                    # rozlišení grafů [body na palec]
+  figsize: [8.0, 4.0]         # velikost grafů [palce]

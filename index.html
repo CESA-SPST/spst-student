@@ -1,0 +1,1562 @@
+
+<!doctype html>
+<html lang="cs" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://cesa-spst.github.io/spst-student/">
+      
+      
+      
+        <link rel="next" href="labs/cv01_descriptive_statistics/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>SPST – Statistická analýza dat</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#spst--statistická-analýza-dat" class="md-skip">
+          Přeskočit obsah
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Záhlaví">
+    <a href="." title="SPST – Statistická analýza dat" class="md-header__button md-logo" aria-label="SPST – Statistická analýza dat" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            SPST – Statistická analýza dat
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Rozcestník
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Hledat" placeholder="Hledat" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Vyhledávání">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Vyčistit" aria-label="Vyčistit" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializace vyhledávání
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/CESA-SPST/spst-student" title="Přejít do repozitáře" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    CESA-SPST/spst-student
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigace" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="." title="SPST – Statistická analýza dat" class="md-nav__button md-logo" aria-label="SPST – Statistická analýza dat" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    SPST – Statistická analýza dat
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/CESA-SPST/spst-student" title="Přejít do repozitáře" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    CESA-SPST/spst-student
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rozcestník
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="." class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rozcestník
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Obsah">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Obsah
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#přednášky" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Přednášky
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cvičení" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cvičení
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Cvičení">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#všechna-cvičení-najednou-git" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Všechna cvičení najednou (git)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#příklady-k-procvičení" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Příklady k procvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#praktická-měření" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Praktická měření
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#knihovna-spst-lib" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Knihovna spst-lib
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#doplňkové-materiály" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Doplňkové materiály
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cvičení
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="labs/cv01_descriptive_statistics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 1: Data a popisná statistika
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="labs/cv02_outliers_normality/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 2: Odlehlé hodnoty, normalita, transformace
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="labs/cv03_confidence_intervals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 3: Výběrová rozdělení a intervaly spolehlivosti
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="labs/cv04_one_sample_tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 4: Testování hypotéz, jednovýběrové testy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="labs/cv05_two_sample_tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 5: Dva výběry, parametrické testy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="labs/cv06_power_multiple_testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 6: Síla testu a mnohonásobné testování
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="labs/cv07_anova_nonparametric/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 7: ANOVA a neparametrické testy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="labs/cv08_categorical_data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 8: Kategoriální data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="labs/cv09_correlation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 9: Korelace
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="labs/cv10_linear_regression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 10: Lineární regrese
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="labs/cv11_diagnostic_agreement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 11: Diagnostické testy a shoda metod
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="labs/cv12_mini_study/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 12: Mini-studie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Příklady
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Příklady
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="examples/ex01_descriptive_statistics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 1: Data a popisná statistika
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="examples/ex02_outliers_normality/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 2: Odlehlé hodnoty, normalita, transformace
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="examples/ex03_confidence_intervals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 3: Intervaly spolehlivosti
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="examples/ex04_one_sample_tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 4: Jednovýběrové testy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="examples/ex05_two_sample_tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 5: Dva výběry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="examples/ex06_power_multiple_testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 6: Síla testu a mnohonásobné testování
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="examples/ex07_anova_nonparametric/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 7: ANOVA a neparametrické testy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="examples/ex08_categorical_data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 8: Kategoriální data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="examples/ex09_correlation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 9: Korelace
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="examples/ex10_linear_regression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 10: Lineární regrese
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="examples/ex11_diagnostic_agreement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 11: Diagnostické testy a shoda metod
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="examples/ex12_mini_study/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 12: Souhrnná volba testu
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="spst-lib/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Knihovna spst-lib
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mereni/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Praktická měření
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Obsah">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Obsah
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#přednášky" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Přednášky
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cvičení" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cvičení
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Cvičení">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#všechna-cvičení-najednou-git" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Všechna cvičení najednou (git)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#příklady-k-procvičení" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Příklady k procvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#praktická-měření" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Praktická měření
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#knihovna-spst-lib" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Knihovna spst-lib
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#doplňkové-materiály" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Doplňkové materiály
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="spst--statistická-analýza-dat">SPST – Statistická analýza dat<a class="headerlink" href="#spst--statistická-analýza-dat" title="Permanent link">&para;</a></h1>
+<p>Studijní materiály předmětu SPST: zadání cvičení se šablonami ke stažení, příklady
+k procvičení na papíře a popis vlastní knihovny statistických funkcí <code>spst-lib</code>.</p>
+<h2 id="přednášky">Přednášky<a class="headerlink" href="#přednášky" title="Permanent link">&para;</a></h2>
+<p>Přednášky jsou k dispozici v e-learningu předmětu. Přehled témat:</p>
+<ol>
+<li>Úvod. Typy dat. Průzkumová analýza a vizuální reprezentace. Deskriptivní statistika.</li>
+<li>Intervalové odhady. Velikost výběrového souboru. Testování hypotéz. Testování normality.
+   Testování přítomnosti odlehlých hodnot. Mocninné transformace dat.</li>
+<li>Klasifikace statistických testů. Parametrické testy pro jeden náhodný výběr.</li>
+<li>Parametrické testy pro testování významnosti rozdílů: test pro párová data,
+   dvouvýběrový test. Poznámky k významnosti.</li>
+<li>Parametrické testování významnosti rozdílů středních hodnot ve více skupinách</li>
+<li>Neparametrické testy pro jeden a více výběrů</li>
+<li>Kvalitativní data. Testování hypotéz o četnostech. Analýza kontingenčních tabulek.</li>
+<li>Závislost mezi proměnnými. Korelační analýza.</li>
+<li>Závislost mezi proměnnými. Regresní analýza.</li>
+<li>Hodnocení diagnostických/diskriminačních vlastností měřených dat. Analýza ROC křivky.</li>
+<li>Když průměr nestačí: aplikovaná analýza a monitoring ve vrcholovém sportu</li>
+</ol>
+<h2 id="cvičení">Cvičení<a class="headerlink" href="#cvičení" title="Permanent link">&para;</a></h2>
+<p>Semestr má 12 cvičení. Cvičení 1–11 probírají látku předmětu od popisné statistiky po
+diagnostické testy a shodu metod, cvičení 12 je mini-studie na vlastním tématu skupiny,
+ve které se použije látka předchozích cvičení. Každé cvičení je samostatný projekt v Pythonu
+se zadáním (<code>README.md</code>), šablonou a testy.</p>
+<table>
+<thead>
+<tr>
+<th>Zadání</th>
+<th>Šablona ke stažení</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="labs/cv01_descriptive_statistics/">Cvičení 1: Data a popisná statistika</a></td>
+<td><a href="downloads/cv01_descriptive_statistics.zip">cv01_descriptive_statistics.zip</a></td>
+</tr>
+<tr>
+<td><a href="labs/cv02_outliers_normality/">Cvičení 2: Odlehlé hodnoty, normalita, transformace</a></td>
+<td><a href="downloads/cv02_outliers_normality.zip">cv02_outliers_normality.zip</a></td>
+</tr>
+<tr>
+<td><a href="labs/cv03_confidence_intervals/">Cvičení 3: Výběrová rozdělení a intervaly spolehlivosti</a></td>
+<td><a href="downloads/cv03_confidence_intervals.zip">cv03_confidence_intervals.zip</a></td>
+</tr>
+<tr>
+<td><a href="labs/cv04_one_sample_tests/">Cvičení 4: Testování hypotéz, jednovýběrové testy</a></td>
+<td><a href="downloads/cv04_one_sample_tests.zip">cv04_one_sample_tests.zip</a></td>
+</tr>
+<tr>
+<td><a href="labs/cv05_two_sample_tests/">Cvičení 5: Dva výběry, parametrické testy</a></td>
+<td><a href="downloads/cv05_two_sample_tests.zip">cv05_two_sample_tests.zip</a></td>
+</tr>
+<tr>
+<td><a href="labs/cv06_power_multiple_testing/">Cvičení 6: Síla testu a mnohonásobné testování</a></td>
+<td><a href="downloads/cv06_power_multiple_testing.zip">cv06_power_multiple_testing.zip</a></td>
+</tr>
+<tr>
+<td><a href="labs/cv07_anova_nonparametric/">Cvičení 7: ANOVA a neparametrické testy</a></td>
+<td><a href="downloads/cv07_anova_nonparametric.zip">cv07_anova_nonparametric.zip</a></td>
+</tr>
+<tr>
+<td><a href="labs/cv08_categorical_data/">Cvičení 8: Kategoriální data</a></td>
+<td><a href="downloads/cv08_categorical_data.zip">cv08_categorical_data.zip</a></td>
+</tr>
+<tr>
+<td><a href="labs/cv09_correlation/">Cvičení 9: Korelace</a></td>
+<td><a href="downloads/cv09_correlation.zip">cv09_correlation.zip</a></td>
+</tr>
+<tr>
+<td><a href="labs/cv10_linear_regression/">Cvičení 10: Lineární regrese</a></td>
+<td><a href="downloads/cv10_linear_regression.zip">cv10_linear_regression.zip</a></td>
+</tr>
+<tr>
+<td><a href="labs/cv11_diagnostic_agreement/">Cvičení 11: Diagnostické testy a shoda metod</a></td>
+<td><a href="downloads/cv11_diagnostic_agreement.zip">cv11_diagnostic_agreement.zip</a></td>
+</tr>
+<tr>
+<td><a href="labs/cv12_mini_study/">Cvičení 12: Mini-studie</a></td>
+<td><a href="downloads/cv12_mini_study.zip">cv12_mini_study.zip</a></td>
+</tr>
+</tbody>
+</table>
+<p>Šablonu cvičení rozbalte, vytvořte virtuální prostředí a nainstalujte závislosti ze souboru <code>requirements.txt</code>. Postup spuštění uvádí zadání každého cvičení.</p>
+<h3 id="všechna-cvičení-najednou-git">Všechna cvičení najednou (git)<a class="headerlink" href="#všechna-cvičení-najednou-git" title="Permanent link">&para;</a></h3>
+<p>Šablony všech zveřejněných cvičení lze stáhnout také jako repozitář (Windows: PowerShell
+s nainstalovaným gitem):</p>
+<div class="highlight"><pre><span></span><code><span class="n">git</span> <span class="n">clone</span> <span class="p">-</span><span class="n">-single-branch</span> <span class="n">https</span><span class="p">://</span><span class="n">github</span><span class="p">.</span><span class="n">com</span><span class="p">/</span><span class="n">CESA-SPST</span><span class="p">/</span><span class="n">spst-student</span><span class="p">.</span><span class="n">git</span>
+</code></pre></div>
+<p>Nově zveřejněná cvičení a opravy šablon se stáhnou příkazem <code>git pull</code> v adresáři
+repozitáře. Vlastní změny je vhodné předem uložit commitem; postup popisuje stránka
+<a href="spst-lib/">Jak pracovat se šablonami a knihovnou spst-lib</a>.</p>
+<h2 id="příklady-k-procvičení">Příklady k procvičení<a class="headerlink" href="#příklady-k-procvičení" title="Permanent link">&para;</a></h2>
+<p>Ke každému cvičení patří sada příkladů k procvičení na papíře se stejným číslem. Sada 12
+shrnuje látku celého semestru a má dvě varianty: variantu A na papíře s kalkulačkou
+a statistickými tabulkami a variantu B v Pythonu s vlastní knihovnou <code>spst-lib</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Sada příkladů</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="examples/ex01_descriptive_statistics/">Sada 1: Data a popisná statistika</a></td>
+</tr>
+<tr>
+<td><a href="examples/ex02_outliers_normality/">Sada 2: Odlehlé hodnoty, normalita, transformace</a></td>
+</tr>
+<tr>
+<td><a href="examples/ex03_confidence_intervals/">Sada 3: Intervaly spolehlivosti</a></td>
+</tr>
+<tr>
+<td><a href="examples/ex04_one_sample_tests/">Sada 4: Jednovýběrové testy</a></td>
+</tr>
+<tr>
+<td><a href="examples/ex05_two_sample_tests/">Sada 5: Dva výběry</a></td>
+</tr>
+<tr>
+<td><a href="examples/ex06_power_multiple_testing/">Sada 6: Síla testu a mnohonásobné testování</a></td>
+</tr>
+<tr>
+<td><a href="examples/ex07_anova_nonparametric/">Sada 7: ANOVA a neparametrické testy</a></td>
+</tr>
+<tr>
+<td><a href="examples/ex08_categorical_data/">Sada 8: Kategoriální data</a></td>
+</tr>
+<tr>
+<td><a href="examples/ex09_correlation/">Sada 9: Korelace</a></td>
+</tr>
+<tr>
+<td><a href="examples/ex10_linear_regression/">Sada 10: Lineární regrese</a></td>
+</tr>
+<tr>
+<td><a href="examples/ex11_diagnostic_agreement/">Sada 11: Diagnostické testy a shoda metod</a></td>
+</tr>
+<tr>
+<td><a href="examples/ex12_mini_study/">Sada 12: Souhrnná volba testu</a></td>
+</tr>
+</tbody>
+</table>
+<p>Příklady se počítají na papíře s kalkulačkou. Které statistické tabulky jsou potřeba, uvádí záhlaví každé sady.</p>
+<h2 id="praktická-měření">Praktická měření<a class="headerlink" href="#praktická-měření" title="Permanent link">&para;</a></h2>
+<p>Data pro cvičení 1 se měří přímo na hodině, data pro cvičení 2–11 naměříte na praktické
+výuce v týdnu před cvičením a v mini-studii (cvičení 12) volí téma i měření skupina.
+Zásady měření (souhlas, anonymizace, kvalita a zápis dat), přehled měření po týdnech,
+pomůcky a soubory, do kterých se data zapisují, uvádí stránka
+<a href="mereni/">Praktická měření v průběhu semestru</a>.</p>
+<h2 id="knihovna-spst-lib">Knihovna spst-lib<a class="headerlink" href="#knihovna-spst-lib" title="Permanent link">&para;</a></h2>
+<p>V průběhu semestru si v Pythonu postupně budujete vlastní knihovnu statistických funkcí
+<code>spst-lib</code>. Jak se knihovna přenáší mezi cvičeními, co znamenají hlášky pipeline a jak se
+spouštějí testy, popisuje stránka
+<a href="spst-lib/">Jak pracovat se šablonami a knihovnou spst-lib</a>.</p>
+<h2 id="doplňkové-materiály">Doplňkové materiály<a class="headerlink" href="#doplňkové-materiály" title="Permanent link">&para;</a></h2>
+<p>Nepovinné doplňkové materiály k praktickému programování v Pythonu (git a GitHub, psaní
+a testování kódu, struktura projektu) jsou dostupné ve
+<a href="https://github.com/BPC-UIM/doplnkove-materialy">veřejném repozitáři</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "content.code.copy"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Zkop\u00edrov\u00e1no do schr\u00e1nky", "clipboard.copy": "Kop\u00edrovat do schr\u00e1nky", "search.result.more.one": "1 dal\u0161\u00ed na t\u00e9to str\u00e1nce", "search.result.more.other": "# v\u00edce na t\u00e9to str\u00e1nce", "search.result.none": "Nenalezeny \u017e\u00e1dn\u00e9 dokumenty", "search.result.one": "Nalezen\u00fd dokument: 1", "search.result.other": "Nalezen\u00e9 dokumenty: #", "search.result.placeholder": "Pi\u0161te co se m\u00e1 vyhledat", "search.result.term.missing": "Chyb\u011bj\u00edc\u00ed", "select.version": "Vyberte verzi"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,70 @@
+# Cvičení 10: Lineární regrese. Výchozí nastavení prokládá přímku závislostí progrese
+# diabetu na BMI (data Diabetes), počítá interval spolehlivosti a predikční interval,
+# diagnostiku reziduí, vícenásobnou regresi s kategorickým prediktorem, kolinearitu na
+# datech Longley, log–log model kyvadla a simulaci pokrytí intervalů. Regrese na datech
+# z měření: data.source: board (data.measurement).
+# Vše nastavitelné je zde; chcete-li vyzkoušet jinou variantu, měňte tento soubor, ne kód.
+# Relativní cesty se počítají od adresáře, ve kterém leží tento soubor.
+
+seed: 20270119                # seed generátoru numpy.random.default_rng (simulace pokrytí)
+
+paths:
+  runup_own_file: data/own/measurement_runup.csv            # skok a rozběh z praxe (git je ignoruje)
+  runup_example_file: data/measurement_runup_example.csv    # syntetická ukázka stejného tvaru
+  pendulum_own_file: data/own/measurement_pendulum.csv      # kyvadlo (git je ignoruje)
+  pendulum_example_file: data/measurement_pendulum_example.csv
+  graphs_dir: graphs                                        # adresář grafů
+  reference_file: test_data/reference_cv10.npz              # uložená čísla pro kontrolu knihovny
+
+data:
+  source: public              # public = Diabetes níže; board = měření (data.measurement)
+  dataset: diabetes           # sklearn.datasets.load_diabetes(scaled=False)
+  x_variable: bmi             # proměnná x: age | bmi | bp | s1 až s6 (README, sekce Data)
+  y_variable: target          # proměnná y: target (progrese onemocnění) nebo jiný sloupec
+  measurement: runup          # runup (rozběh × skok) | pendulum (délka × perioda kyvadla)
+
+regression:                   # testy H0: β₁ = 0 a H0: β₀ = 0, intervaly se spolehlivostí 1 − α
+  alpha: 0.05                 # hladina významnosti α, interval (0; 1)
+  interval_alternative: two-sided   # směr intervalů v bodě x₀: two-sided | less | greater
+  public:
+    alternative: two-sided    # „závisí progrese na BMI?“
+    x0: [25.0, 45.0]          # body x₀ [kg/m²]; 45 leží mimo naměřený rozsah (extrapolace)
+  board:
+    runup:
+      alternative: greater    # „je skok s delším rozběhem delší?“ (β₁ > 0)
+      x0: [5.0, 12.0]         # body x₀ [m]; 12 m leží mimo měřené rozběhy 0–8 m
+    pendulum:
+      alternative: greater    # „má delší kyvadlo delší periodu?“ (β₁ > 0)
+      x0: [0.5, 2.0]          # body x₀ [m]
+
+multiple:                     # vícenásobná regrese na datech Diabetes (y = data.y_variable)
+  reduced: [bmi]              # menší model
+  added: [bp, sex]            # přidané proměnné; sex je kategorická (kódy 1 a 2)
+
+collinearity:                 # data Longley, y = TOTEMP (zaměstnanost)
+  predictors: [GNPDEFL, GNP, UNEMP, ARMED, POP, YEAR]
+  focus: GNP                  # směrnice této proměnné v jednoduché a vícenásobné regresi
+  vif_threshold: 10.0         # VIF nad touto hranicí se vypíše jako silná kolinearita
+
+power_law:                    # kyvadlo: T = 2π·√(L/g), log–log přímka ln T = ln a + b·ln L
+  slope0: 0.5                 # směrnice b podle teorie
+  alternative: two-sided      # H1: b ≠ 0,5
+  g_reference: 9.81           # srovnávací hodnota tíhového zrychlení [m/s²] (zaokrouhlená)
+
+coverage:                     # simulace: jak často intervaly v bodě x₀ obsahují cíl
+  reps: 2000                  # počet simulovaných měření celé skupiny
+  levels: [0.0, 2.0, 4.0, 6.0, 8.0]   # řízené hodnoty x [m] (délka rozběhu)
+  repeats: 3                  # počet skoků na každé úrovni
+  intercept: 200.0            # skutečné β₀ [cm]
+  slope: 12.0                 # skutečné β₁ [cm/m]
+  sigma: 15.0                 # skutečné σ [cm]
+  x0: 5.0                     # bod x₀ [m]
+
+diagnostics:                  # prahy kontrol, které pipeline vypisuje
+  check_rtol: 1.0e-9          # kontrola knihovny: největší povolený relativní rozdíl
+  check_atol: 1.0e-12         # kontrola knihovny: menší rozdíl se počítá jako shoda (šum kolem nuly)
+  mc_tolerance: 4.0           # povolená odchylka výsledku simulace v násobcích Monte Carlo chyby
+
+plotting:
+  dpi: 120                    # rozlišení grafů [body na palec]
+  figsize: [8.0, 4.0]         # velikost grafů [palce]

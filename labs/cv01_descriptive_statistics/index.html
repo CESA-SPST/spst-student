@@ -1,0 +1,2744 @@
+
+<!doctype html>
+<html lang="cs" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://cesa-spst.github.io/spst-student/labs/cv01_descriptive_statistics/">
+      
+      
+        <link rel="prev" href="../..">
+      
+      
+        <link rel="next" href="../cv02_outliers_normality/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Cvičení 1: Data a popisná statistika - SPST – Statistická analýza dat</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cvičení-1-data-a-popisná-statistika" class="md-skip">
+          Přeskočit obsah
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Záhlaví">
+    <a href="../.." title="SPST – Statistická analýza dat" class="md-header__button md-logo" aria-label="SPST – Statistická analýza dat" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            SPST – Statistická analýza dat
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Cvičení 1: Data a popisná statistika
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Hledat" placeholder="Hledat" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Vyhledávání">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Vyčistit" aria-label="Vyčistit" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializace vyhledávání
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/CESA-SPST/spst-student" title="Přejít do repozitáře" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    CESA-SPST/spst-student
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigace" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="SPST – Statistická analýza dat" class="md-nav__button md-logo" aria-label="SPST – Statistická analýza dat" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    SPST – Statistická analýza dat
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/CESA-SPST/spst-student" title="Přejít do repozitáře" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    CESA-SPST/spst-student
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rozcestník
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cvičení
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 1: Data a popisná statistika
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 1: Data a popisná statistika
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Obsah">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Obsah
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#obsah" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Obsah
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cíle-cvičení" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cíle cvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#struktura-cvičení" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Struktura cvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#instalace-a-spuštění" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instalace a spuštění
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#knihovna-spst-lib" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Knihovna spst-lib
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teoretický-základ" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Teoretický základ
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Teoretický základ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-typy-proměnných-a-měřicí-škály" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Typy proměnných a měřicí škály
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-míry-polohy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Míry polohy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-míry-variability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Míry variability
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.3 Míry variability">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stupně-volnosti" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stupně volnosti
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#odvození-proč-se-dělí-n--1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Odvození: proč se dělí n − 1
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-kvantily-a-jejich-konvence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Kvantily a jejich konvence
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-robustní-míry-a-odlehlé-hodnoty" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 Robustní míry a odlehlé hodnoty
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#56-grafy-rozdělení" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6 Grafy rozdělení
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#57-čištění-dat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7 Čištění dat
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#měření" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Měření
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Měření">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#délka-chodidla-dominantní-ruka-a-počet-sourozenců-popisná-statistika" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Délka chodidla, dominantní ruka a počet sourozenců (popisná statistika)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#zápis-do-pythonu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zápis do Pythonu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pokyny-k-vypracování" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pokyny k vypracování
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pokyny k vypracování">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#blok-1-čištění-dat-clean_values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blok 1: čištění dat (clean_values)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blok-2-průměr-a-rozptyl-mean-var" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blok 2: průměr a rozptyl (mean, var)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blok-3-kvantily-a-robustní-míry-quantile-iqr-mad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blok 3: kvantily a robustní míry (quantile, iqr, mad)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#experimenty" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Experimenty
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rozšiřující-úkoly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rozšiřující úkoly
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lokální-testování" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lokální testování
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#příklady-k-procvičení" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Příklady k procvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#zdroje" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zdroje
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv02_outliers_normality/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 2: Odlehlé hodnoty, normalita, transformace
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv03_confidence_intervals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 3: Výběrová rozdělení a intervaly spolehlivosti
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv04_one_sample_tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 4: Testování hypotéz, jednovýběrové testy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv05_two_sample_tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 5: Dva výběry, parametrické testy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv06_power_multiple_testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 6: Síla testu a mnohonásobné testování
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv07_anova_nonparametric/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 7: ANOVA a neparametrické testy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv08_categorical_data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 8: Kategoriální data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv09_correlation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 9: Korelace
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv10_linear_regression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 10: Lineární regrese
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv11_diagnostic_agreement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 11: Diagnostické testy a shoda metod
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv12_mini_study/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 12: Mini-studie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Příklady
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Příklady
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex01_descriptive_statistics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 1: Data a popisná statistika
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex02_outliers_normality/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 2: Odlehlé hodnoty, normalita, transformace
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex03_confidence_intervals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 3: Intervaly spolehlivosti
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex04_one_sample_tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 4: Jednovýběrové testy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex05_two_sample_tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 5: Dva výběry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex06_power_multiple_testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 6: Síla testu a mnohonásobné testování
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex07_anova_nonparametric/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 7: ANOVA a neparametrické testy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex08_categorical_data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 8: Kategoriální data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex09_correlation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 9: Korelace
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex10_linear_regression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 10: Lineární regrese
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex11_diagnostic_agreement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 11: Diagnostické testy a shoda metod
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex12_mini_study/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 12: Souhrnná volba testu
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spst-lib/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Knihovna spst-lib
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mereni/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Praktická měření
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Obsah">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Obsah
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#obsah" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Obsah
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cíle-cvičení" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cíle cvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#struktura-cvičení" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Struktura cvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#instalace-a-spuštění" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instalace a spuštění
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#knihovna-spst-lib" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Knihovna spst-lib
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teoretický-základ" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Teoretický základ
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Teoretický základ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-typy-proměnných-a-měřicí-škály" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Typy proměnných a měřicí škály
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-míry-polohy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Míry polohy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-míry-variability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Míry variability
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.3 Míry variability">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stupně-volnosti" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stupně volnosti
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#odvození-proč-se-dělí-n--1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Odvození: proč se dělí n − 1
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-kvantily-a-jejich-konvence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Kvantily a jejich konvence
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-robustní-míry-a-odlehlé-hodnoty" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 Robustní míry a odlehlé hodnoty
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#56-grafy-rozdělení" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6 Grafy rozdělení
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#57-čištění-dat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7 Čištění dat
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#měření" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Měření
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Měření">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#délka-chodidla-dominantní-ruka-a-počet-sourozenců-popisná-statistika" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Délka chodidla, dominantní ruka a počet sourozenců (popisná statistika)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#zápis-do-pythonu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zápis do Pythonu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pokyny-k-vypracování" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pokyny k vypracování
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pokyny k vypracování">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#blok-1-čištění-dat-clean_values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blok 1: čištění dat (clean_values)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blok-2-průměr-a-rozptyl-mean-var" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blok 2: průměr a rozptyl (mean, var)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blok-3-kvantily-a-robustní-míry-quantile-iqr-mad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blok 3: kvantily a robustní míry (quantile, iqr, mad)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#experimenty" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Experimenty
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rozšiřující-úkoly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rozšiřující úkoly
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lokální-testování" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lokální testování
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#příklady-k-procvičení" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Příklady k procvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#zdroje" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zdroje
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="cvičení-1-data-a-popisná-statistika">Cvičení 1: Data a popisná statistika<a class="headerlink" href="#cvičení-1-data-a-popisná-statistika" title="Permanent link">&para;</a></h1>
+<p>Úvodní cvičení předmětu. Zavádí typy proměnných a měřicí škály, míry polohy a variability,
+kvantily ve dvou konvencích, robustní míry (medián, mezikvartilové rozpětí, MAD)
+a grafy rozdělení: histogram, krabicový graf a empirickou distribuční funkci. Před
+výpočtem se data čistí podle předem stanovených pravidel (chybějící, nemožné a odlehlé
+hodnoty, protokol čištění). Data jsou veřejná sada Palmer Penguins, která obsahuje
+chybějící hodnoty, a měření z hodiny (délka chodidla, dominantní ruka, počet sourozenců).
+Funkce pro průměr, rozptyl, kvantil, IQR a MAD, které v tomto cvičení napíšete, jsou
+základem vlastní knihovny <code>spst-lib</code>.</p>
+<h2 id="obsah">Obsah<a class="headerlink" href="#obsah" title="Permanent link">&para;</a></h2>
+<ol>
+<li><a href="#cíle-cvičení">Cíle cvičení</a></li>
+<li><a href="#struktura-cvičení">Struktura cvičení</a></li>
+<li><a href="#instalace-a-spuštění">Instalace a spuštění</a></li>
+<li><a href="#knihovna-spst-lib">Knihovna spst-lib</a></li>
+<li><a href="#teoretický-základ">Teoretický základ</a></li>
+<li><a href="#měření">Měření</a></li>
+<li><a href="#data">Data</a></li>
+<li><a href="#pokyny-k-vypracování">Pokyny k vypracování</a></li>
+<li><a href="#lokální-testování">Lokální testování</a></li>
+<li><a href="#příklady-k-procvičení">Příklady k procvičení</a></li>
+<li><a href="#zdroje">Zdroje</a></li>
+</ol>
+<h2 id="cíle-cvičení">Cíle cvičení<a class="headerlink" href="#cíle-cvičení" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Typy proměnných a škály.</strong> Určit u každé proměnné typ (kategoriální, diskrétní,
+   spojitá) a měřicí škálu a podle nich zvolit míry, které mají smysl.</li>
+<li><strong>Čištění dat.</strong> Stanovit pravidla pro chybějící a nemožné hodnoty před analýzou,
+   použít je a výsledek zapsat do protokolu čištění.</li>
+<li><strong>Míry polohy a variability.</strong> Spočítat průměr, výběrový rozptyl a směrodatnou
+   odchylku ze vzorců a pomocí stupňů volnosti vysvětlit rozdíl mezi dělením <span class="arithmatex">\(n - 1\)</span>
+   a <span class="arithmatex">\(n\)</span>.</li>
+<li><strong>Kvantily a robustní míry.</strong> Spočítat kvartily ve dvou konvencích, mezikvartilové
+   rozpětí a medián absolutních odchylek a posoudit jejich citlivost na odlehlou hodnotu.</li>
+<li><strong>Grafy rozdělení.</strong> Číst histogram, krabicový graf a empirickou distribuční funkci
+   a ověřit z nich vypočtené míry.</li>
+</ol>
+<h2 id="struktura-cvičení">Struktura cvičení<a class="headerlink" href="#struktura-cvičení" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>cv01_descriptive_statistics/
+├── cviceni_01.py              celé cvičení: nastavení, funkce (úkoly), fáze 1–6, main
+├── README.md
+├── requirements.txt
+├── pytest.ini
+├── data/
+│   ├── measurement_template.csv   měření z hodiny: šablona
+│   ├── measurement_example.csv    měření z hodiny: syntetická ukázka
+│   ├── make_example.py            skript, který ukázku vyrobil
+│   └── own/                       vlastní měření (není v repozitáři)
+├── graphs/                    grafy z běhů pipeline
+│   └── .gitkeep
+├── test_cviceni_01.py
+└── test_data/
+    └── reference_cv01.npz     referenční hodnoty pro testy
+</code></pre></div>
+<p>Cvičení je jediný soubor <code>cviceni_01.py</code>. Jeho části v pořadí, v jakém jsou v souboru:</p>
+<table>
+<thead>
+<tr>
+<th>Část <code>cviceni_01.py</code></th>
+<th>Obsah</th>
+<th>Úkol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nastavení</td>
+<td>konstanty <code>DATA_SOURCE</code>, <code>PUBLIC_SPECIES</code>, <code>QUANTILE_METHOD</code>, <code>OUTLIER_FACTOR</code>, <code>HIST_BINS</code> a tolerance kontroly</td>
+<td>měnit jen při experimentech</td>
+</tr>
+<tr>
+<td>Proměnné</td>
+<td>typ, škála, jednotka a přípustný rozsah každé proměnné</td>
+<td>ne</td>
+</tr>
+<tr>
+<td>Studentské funkce</td>
+<td><code>clean_values</code></td>
+<td>ano (blok 1)</td>
+</tr>
+<tr>
+<td></td>
+<td><code>mean</code>, <code>var</code></td>
+<td>ano (blok 2)</td>
+</tr>
+<tr>
+<td></td>
+<td><code>quantile</code>, <code>iqr</code>, <code>mad</code></td>
+<td>ano (blok 3)</td>
+</tr>
+<tr>
+<td>Rozšiřující úkoly</td>
+<td><code>trimmed_mean</code>, <code>skewness</code>, <code>frequency_mean_var</code></td>
+<td>nepovinné</td>
+</tr>
+<tr>
+<td>Předvyplněné pomocné funkce</td>
+<td>načtení dat, grafy, kontrola funkcí, hlášky</td>
+<td>ne</td>
+</tr>
+<tr>
+<td>Fáze pipeline a <code>main</code></td>
+<td>jízdní řád cvičení</td>
+<td>ne</td>
+</tr>
+</tbody>
+</table>
+<p>Neupravujte předvyplněné části souboru <code>cviceni_01.py</code> ani testy; konstanty nastavení
+měňte podle <em>Experimentů</em> a pak je vraťte na výchozí hodnoty.</p>
+<h2 id="instalace-a-spuštění">Instalace a spuštění<a class="headerlink" href="#instalace-a-spuštění" title="Permanent link">&para;</a></h2>
+<p>Windows (PowerShell), v adresáři cvičení:</p>
+<div class="highlight"><pre><span></span><code><span class="n">py</span> <span class="p">-</span><span class="n">3</span><span class="p">.</span><span class="n">12</span> <span class="n">-m</span> <span class="n">venv</span> <span class="p">.</span><span class="n">venv</span>
+<span class="p">.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">Activate</span><span class="p">.</span><span class="n">ps1</span>
+<span class="n">python</span> <span class="n">-m</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">-r</span> <span class="n">requirements</span><span class="p">.</span><span class="n">txt</span>
+<span class="n">python</span> <span class="n">cviceni_01</span><span class="p">.</span><span class="n">py</span>
+</code></pre></div>
+<p>Pokud PowerShell aktivaci zakáže, povolte skripty pro aktuálního uživatele příkazem
+<code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code>, nebo spouštějte interpret přímo:
+<code>.venv\Scripts\python cviceni_01.py</code>.</p>
+<p>Linux a macOS:</p>
+<div class="highlight"><pre><span></span><code>python3.12<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+<span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+python<span class="w"> </span>cviceni_01.py
+</code></pre></div>
+<p>Pipeline proběhne až do konce i s nedokončenými úkoly. Nedokončený úkol vypíše hlášku
+<code>[NENI HOTOVO] Úkol: …</code>; fáze, která funkci volá, a fáze na ní závislé se přeskočí
+(<code>[PRESKOCENO]</code>), nezávislé fáze pokračují. Výpočet, který potřebuje nedokončenou funkci,
+tedy neproběhne, dokud ji nedoplníte. Chyba v implementaci (jiná výjimka než
+<code>NotImplementedError</code>) se vypíše jako <code>[CHYBA IMPLEMENTACE] &lt;typ&gt;: &lt;zpráva&gt;</code>. Grafy se
+ukládají do <code>graphs/</code>. Čísla ve výpisu pipeline jsou s desetinnou tečkou (formát
+Pythonu), v grafech s desetinnou čárkou.</p>
+<h2 id="knihovna-spst-lib">Knihovna spst-lib<a class="headerlink" href="#knihovna-spst-lib" title="Permanent link">&para;</a></h2>
+<p>Během semestru si budujete vlastní knihovnu statistických funkcí <code>spst-lib</code>. Každé
+cvičení do ní přidá funkce, které napíšete podle vzorců z teorie; pozdější cvičení je
+volají místo hotových funkcí <code>scipy</code>. Na konci semestru tak máte sadu funkcí, kterým
+rozumíte a kterými si můžete ověřit i výpočty na papíře.</p>
+<p>V tomto cvičení jsou funkce přímo v souboru <code>cviceni_01.py</code>. Ve cvičení 2 vznikne balík
+<code>spst_lib</code> a pět funkcí z tabulky do jeho modulu <code>spst_lib\describe.py</code> zkopírujete;
+postup popisuje README cvičení 2 a stránka webu <em>Jak pracovat se šablonami a knihovnou
+spst-lib</em>.</p>
+<table>
+<thead>
+<tr>
+<th>Funkce</th>
+<th>Výsledek</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mean(x)</code></td>
+<td>výběrový průměr</td>
+</tr>
+<tr>
+<td><code>var(x, ddof=1)</code></td>
+<td>výběrový rozptyl, dělení <span class="arithmatex">\(n - 1\)</span> (<code>ddof=1</code>) nebo <span class="arithmatex">\(n\)</span> (<code>ddof=0</code>)</td>
+</tr>
+<tr>
+<td><code>quantile(x, q, method="linear")</code></td>
+<td>výběrový kvantil řádu <span class="arithmatex">\(q\)</span> v konvenci <code>"linear"</code> nebo <code>"weibull"</code></td>
+</tr>
+<tr>
+<td><code>iqr(x, method="linear")</code></td>
+<td>mezikvartilové rozpětí <span class="arithmatex">\(Q_3 - Q_1\)</span></td>
+</tr>
+<tr>
+<td><code>mad(x)</code></td>
+<td>medián absolutních odchylek od mediánu (bez škálovací konstanty)</td>
+</tr>
+</tbody>
+</table>
+<p>Pipeline počítá vždy vašimi funkcemi; záložní výpočet přes <code>numpy</code> nebo <code>scipy</code> není.
+Fáze 6 (<em>Kontrola funkcí</em>) spustí každou funkci na pevných vstupech a porovná výsledek
+s hotovou funkcí <code>numpy</code> nebo <code>scipy</code> se stejnou konvencí. U každé funkce vypíše shodu,
+rozdíl nad tolerancí, nebo „není hotová“ s textem úkolu, který chybí.</p>
+<h2 id="teoretický-základ">Teoretický základ<a class="headerlink" href="#teoretický-základ" title="Permanent link">&para;</a></h2>
+<h3 id="51-typy-proměnných-a-měřicí-škály">5.1 Typy proměnných a měřicí škály<a class="headerlink" href="#51-typy-proměnných-a-měřicí-škály" title="Permanent link">&para;</a></h3>
+<p>Proměnná je <strong>kategoriální</strong>, když její hodnoty jsou kategorie (druh tučňáka, dominantní
+ruka), a <strong>numerická</strong>, když jsou to čísla s významem velikosti. Numerická proměnná je
+<strong>diskrétní</strong>, když nabývá jen oddělených hodnot, typicky počtů (počet sourozenců),
+a <strong>spojitá</strong>, když může nabýt libovolné hodnoty z intervalu (délka, hmotnost); spojitou
+veličinu omezuje jen rozlišení měřidla.</p>
+<p>Měřicí škála určuje, které operace s hodnotami mají smysl:</p>
+<table>
+<thead>
+<tr>
+<th>Škála</th>
+<th>Co lze s hodnotami dělat</th>
+<th>Příklad z cvičení</th>
+<th>Smysluplné míry polohy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>nominální</td>
+<td>rozlišit, zda jsou stejné</td>
+<td>druh, ostrov, pohlaví, dominantní ruka</td>
+<td>modus</td>
+</tr>
+<tr>
+<td>ordinální</td>
+<td>navíc seřadit</td>
+<td>stupeň bolesti 0–10</td>
+<td>modus, medián, kvantily</td>
+</tr>
+<tr>
+<td>intervalová</td>
+<td>navíc odečíst (rozdíl má význam), nula je dohodnutá</td>
+<td>rok měření, teplota ve °C</td>
+<td>navíc průměr</td>
+</tr>
+<tr>
+<td>poměrová</td>
+<td>navíc dělit (podíl má význam), nula je přirozená</td>
+<td>délka, hmotnost, počet sourozenců</td>
+<td>všechny</td>
+</tr>
+</tbody>
+</table>
+<p>Průměr dominantní ruky ani průměr kódu ostrova smysl nemají, i když je lze zakódovat
+čísly. Pořadové číslo měření (<code>measurement_id</code>) je identifikátor, ne proměnná k popisu.
+Fáze 1 vypíše typ a škálu každé proměnné a četnosti kategoriálních a diskrétních
+proměnných včetně počtu chybějících hodnot.</p>
+<h3 id="52-míry-polohy">5.2 Míry polohy<a class="headerlink" href="#52-míry-polohy" title="Permanent link">&para;</a></h3>
+<p>Pro výběr <span class="arithmatex">\(x_1, \dots, x_n\)</span> je <strong>výběrový průměr</strong></p>
+<div class="arithmatex">\[\bar x = \frac{1}{n} \sum_{i=1}^{n} x_i.\]</div>
+<p><strong>Medián</strong> je prostřední hodnota seřazeného výběru <span class="arithmatex">\(x_{(1)} \le x_{(2)} \le \dots \le
+x_{(n)}\)</span>; při sudém <span class="arithmatex">\(n\)</span> průměr dvou prostředních hodnot. <strong>Modus</strong> je nejčastější
+hodnota; u nominální proměnné je jedinou mírou polohy.</p>
+<p>Průměr závisí na každé hodnotě, medián jen na pořadí. Příklad: doba čekání devíti
+pacientů na vyšetření 57, 62, 66, 68, 70, 73, 75, 81 a 112 min má průměr
+<span class="arithmatex">\(\bar x = 73{,}78\)</span> min a medián 70 min. Bez hodnoty 112 min je průměr 69,00 min;
+kdyby se místo 112 zapsalo chybně 1120, průměr by vzrostl na 185,8 min, medián by
+zůstal 70 min.</p>
+<h3 id="53-míry-variability">5.3 Míry variability<a class="headerlink" href="#53-míry-variability" title="Permanent link">&para;</a></h3>
+<p><strong>Výběrový rozptyl</strong> a <strong>směrodatná odchylka</strong> jsou</p>
+<div class="arithmatex">\[s^2 = \frac{1}{n - 1} \sum_{i=1}^{n} (x_i - \bar x)^2, \qquad s = \sqrt{s^2}.\]</div>
+<p>Dělení <span class="arithmatex">\(n - 1\)</span> dává nestranný odhad rozptylu <span class="arithmatex">\(\sigma^2\)</span> populace, dělení <span class="arithmatex">\(n\)</span> (populační
+vzorec) ho v průměru podhodnocuje; důvod vysvětlují podsekce <em>Stupně volnosti</em>
+a <em>Odvození: proč se dělí n − 1</em> níže. Funkce <code>var(x, ddof)</code> dělí <span class="arithmatex">\(n - \text{ddof}\)</span>;
+<code>ddof=1</code> je výběrový rozptyl.</p>
+<blockquote>
+<p>Pozor na výchozí hodnoty knihoven: <code>numpy.var</code> a <code>numpy.std</code> mají <code>ddof=0</code>,
+metody <code>var</code> a <code>std</code> knihovny <code>pandas</code> mají <code>ddof=1</code>.</p>
+</blockquote>
+<p>Rozptyl má jednotku na druhou (min²), směrodatná odchylka jednotku dat. Pro dobu čekání
+devíti pacientů je <span class="arithmatex">\(s^2 = 255{,}4\)</span> min² a <span class="arithmatex">\(s = 15{,}98\)</span> min; bez hodnoty 112 min je
+<span class="arithmatex">\(s = 7{,}559\)</span> min. Jediná vzdálená hodnota tedy směrodatnou odchylku více než
+zdvojnásobí. <strong>Rozpětí</strong> <span class="arithmatex">\(x_{(n)} - x_{(1)}\)</span> závisí jen na dvou krajních hodnotách.</p>
+<p>Pro výpočet na kalkulačce ze souhrnů <span class="arithmatex">\(n\)</span>, <span class="arithmatex">\(\sum x_i\)</span> a <span class="arithmatex">\(\sum x_i^2\)</span> platí</p>
+<div class="arithmatex">\[s^2 = \frac{1}{n - 1} \left[ \sum_{i=1}^{n} x_i^2 - \frac{1}{n} \Big( \sum_{i=1}^{n} x_i \Big)^2 \right].\]</div>
+<p>U hodnot s velkým společným základem se nejdřív odečte okrouhlá konstanta <span class="arithmatex">\(c\)</span>
+(např. <span class="arithmatex">\(c = 70\)</span> min): rozptyl hodnot <span class="arithmatex">\(x_i - c\)</span> je stejný jako rozptyl <span class="arithmatex">\(x_i\)</span>, průměr je
+o <span class="arithmatex">\(c\)</span> menší a rozdíl v hranaté závorce se nepočítá z velkých, téměř stejných čísel.</p>
+<h4 id="stupně-volnosti">Stupně volnosti<a class="headerlink" href="#stupně-volnosti" title="Permanent link">&para;</a></h4>
+<p><strong>Stupně volnosti</strong> (zkratka df, z anglického <em>degrees of freedom</em>) jsou počet
+nezávislých údajů, které ve výběru zbývají pro odhad variability poté, co se z týchž dat
+odhadly parametry, na kterých vzorec závisí. Výběrový rozptyl potřebuje průměr <span class="arithmatex">\(\bar x\)</span>
+spočítaný ze stejných <span class="arithmatex">\(n\)</span> hodnot, a odchylky od průměru proto mají vždy nulový součet:</p>
+<div class="arithmatex">\[\sum_{i=1}^{n} (x_i - \bar x) = \sum_{i=1}^{n} x_i - n \bar x = 0.\]</div>
+<p>Libovolných <span class="arithmatex">\(n - 1\)</span> odchylek může vyjít jakkoli, poslední je však jimi určená: je to
+součet ostatních s opačným znaménkem. Součet čtverců odchylek ve vzorci pro <span class="arithmatex">\(s^2\)</span> tedy
+obsahuje jen <span class="arithmatex">\(n - 1\)</span> nezávislých údajů a výběrový rozptyl má <span class="arithmatex">\(n - 1\)</span> stupňů volnosti.
+Každý další parametr odhadnutý z týchž dat ubere jeden stupeň volnosti.</p>
+<p>Příklad: hodnoty 9, 11, 13, 13 a 14 (<span class="arithmatex">\(n = 5\)</span>) mají průměr <span class="arithmatex">\(\bar x = 12\)</span> a odchylky
+<span class="arithmatex">\(-3\)</span>, <span class="arithmatex">\(-1\)</span>, <span class="arithmatex">\(1\)</span>, <span class="arithmatex">\(1\)</span> a <span class="arithmatex">\(2\)</span>. Pátá odchylka plyne ze čtyř prvních: <span class="arithmatex">\(-(-3 - 1 + 1 + 1) = 2\)</span>.
+Součet čtverců odchylek je <span class="arithmatex">\(9 + 1 + 1 + 1 + 4 = 16\)</span>, výběrový rozptyl <span class="arithmatex">\(s^2 = 16/4 = 4\)</span>
+a <span class="arithmatex">\(s = 2\)</span>; dělení <span class="arithmatex">\(n\)</span> by dalo <span class="arithmatex">\(16/5 = 3{,}2\)</span>.</p>
+<p>Stupně volnosti se v kurzu objevují u testů a intervalů, které místo neznámého rozptylu
+používají jeho odhad; kvantil a p-hodnota se pak berou z rozdělení s příslušným počtem
+stupňů volnosti. Hlavní výskyty v kurzu:</p>
+<table>
+<thead>
+<tr>
+<th>Cvičení</th>
+<th>Postup</th>
+<th>Stupně volnosti</th>
+<th>Proč</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>výběrový rozptyl <span class="arithmatex">\(s^2\)</span></td>
+<td><span class="arithmatex">\(n - 1\)</span></td>
+<td>z dat se odhaduje průměr <span class="arithmatex">\(\bar x\)</span></td>
+</tr>
+<tr>
+<td>3, 4</td>
+<td>interval spolehlivosti a t-test pro střední hodnotu; interval a χ² test rozptylu</td>
+<td><span class="arithmatex">\(n - 1\)</span></td>
+<td>rozptyl jednoho výběru</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Studentův t-test dvou nezávislých výběrů</td>
+<td><span class="arithmatex">\(n_1 + n_2 - 2\)</span></td>
+<td>dva výběry, každý odhaduje svůj průměr</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Welchův t-test</td>
+<td>Welchovy–Satterthwaiteovy stupně volnosti, obecně neceločíselné (aproximace)</td>
+<td>rozptyly výběrů se odhadují zvlášť</td>
+</tr>
+<tr>
+<td>5</td>
+<td>párový t-test</td>
+<td><span class="arithmatex">\(n - 1\)</span>, <span class="arithmatex">\(n\)</span> je počet párů</td>
+<td>rozptyl rozdílů v párech</td>
+</tr>
+<tr>
+<td>5</td>
+<td>F-test shody rozptylů</td>
+<td><span class="arithmatex">\(n_1 - 1\)</span> a <span class="arithmatex">\(n_2 - 1\)</span></td>
+<td>rozptyl každého výběru se odhaduje zvlášť</td>
+</tr>
+<tr>
+<td>7</td>
+<td>analýza rozptylu</td>
+<td><span class="arithmatex">\(k - 1\)</span> a <span class="arithmatex">\(N - k\)</span></td>
+<td><span class="arithmatex">\(k\)</span> skupin, celkem <span class="arithmatex">\(N\)</span> hodnot</td>
+</tr>
+<tr>
+<td>8</td>
+<td>χ² test dobré shody</td>
+<td><span class="arithmatex">\(k - 1 - m\)</span></td>
+<td><span class="arithmatex">\(k\)</span> kategorií s daným součtem četností, <span class="arithmatex">\(m\)</span> parametrů odhadnutých z dat</td>
+</tr>
+<tr>
+<td>8</td>
+<td>χ² test nezávislosti</td>
+<td><span class="arithmatex">\((r - 1)(c - 1)\)</span></td>
+<td>volné buňky tabulky <span class="arithmatex">\(r \times c\)</span> při daných okrajových součtech</td>
+</tr>
+<tr>
+<td>9, 10</td>
+<td>test korelace, regresní přímka</td>
+<td><span class="arithmatex">\(n - 2\)</span></td>
+<td>z dat se odhadují dva parametry přímky</td>
+</tr>
+<tr>
+<td>10</td>
+<td>vícenásobná regrese, reziduální stupně volnosti</td>
+<td><span class="arithmatex">\(n - k - 1\)</span></td>
+<td>z dat se odhaduje <span class="arithmatex">\(k\)</span> koeficientů prediktorů a úsek</td>
+</tr>
+</tbody>
+</table>
+<h4 id="odvození-proč-se-dělí-n--1">Odvození: proč se dělí n − 1<a class="headerlink" href="#odvození-proč-se-dělí-n--1" title="Permanent link">&para;</a></h4>
+<p>Předpoklady: <span class="arithmatex">\(X_1, \dots, X_n\)</span> jsou nezávislé náhodné veličiny se stejnou střední
+hodnotou <span class="arithmatex">\(\mu\)</span> a stejným rozptylem <span class="arithmatex">\(\sigma^2\)</span>; normální rozdělení se nepředpokládá.
+Velká písmena (<span class="arithmatex">\(X_i\)</span>, <span class="arithmatex">\(\bar X\)</span>) označují náhodné veličiny, malá (<span class="arithmatex">\(x_i\)</span>, <span class="arithmatex">\(\bar x\)</span>)
+pozorované hodnoty; <span class="arithmatex">\(\mathrm{E}\)</span> značí střední hodnotu a <span class="arithmatex">\(\mathrm{D}\)</span> rozptyl.
+Bez důkazu se přebírá vztah rozptylu a střední hodnoty
+<span class="arithmatex">\(\mathrm{D}(X) = \mathrm{E}(X^2) - [\mathrm{E}(X)]^2\)</span> a rozptyl průměru
+<span class="arithmatex">\(\mathrm{D}(\bar X) = \sigma^2/n\)</span> (cvičení 3, sekce 5.1).</p>
+<p><strong>Krok 1.</strong> Součet čtverců odchylek se rozepíše stejně jako ve vzorci pro výpočet ze
+souhrnů výše:</p>
+<div class="arithmatex">\[\sum_{i=1}^{n} (X_i - \bar X)^2 = \sum_{i=1}^{n} X_i^2 - n \bar X^2.\]</div>
+<p><strong>Krok 2.</strong> Ze vztahu rozptylu a střední hodnoty plyne střední hodnota druhé mocniny
+jednoho pozorování i průměru:</p>
+<div class="arithmatex">\[\mathrm{E}(X_i^2) = \sigma^2 + \mu^2, \qquad \mathrm{E}(\bar X^2) = \frac{\sigma^2}{n} + \mu^2.\]</div>
+<p><strong>Krok 3.</strong> Střední hodnota součtu je součet středních hodnot; dosazením do kroku 1:</p>
+<div class="arithmatex">\[\mathrm{E}\Big[ \sum_{i=1}^{n} (X_i - \bar X)^2 \Big] = n (\sigma^2 + \mu^2) - n \Big( \frac{\sigma^2}{n} + \mu^2 \Big) = (n - 1)\, \sigma^2.\]</div>
+<p>Člen <span class="arithmatex">\(\mu^2\)</span> se odečte a místo <span class="arithmatex">\(n \sigma^2\)</span> zbude <span class="arithmatex">\((n - 1)\, \sigma^2\)</span>: odchylky se
+měří od průměru <span class="arithmatex">\(\bar X\)</span>, ne od <span class="arithmatex">\(\mu\)</span>, a průměr leží k datům blíž než <span class="arithmatex">\(\mu\)</span>.</p>
+<p><strong>Krok 4.</strong> Dělení <span class="arithmatex">\(n - 1\)</span> proto dává nestranný odhad rozptylu, dělení <span class="arithmatex">\(n\)</span> odhad
+v průměru menší:</p>
+<div class="arithmatex">\[\mathrm{E}\Big[ \frac{1}{n - 1} \sum_{i=1}^{n} (X_i - \bar X)^2 \Big] = \sigma^2, \qquad \mathrm{E}\Big[ \frac{1}{n} \sum_{i=1}^{n} (X_i - \bar X)^2 \Big] = \frac{n - 1}{n}\, \sigma^2.\]</div>
+<p>Dělení <span class="arithmatex">\(n\)</span> podhodnocuje rozptyl v průměru o podíl <span class="arithmatex">\(1/n\)</span>: pro <span class="arithmatex">\(n = 5\)</span> o pětinu, pro
+<span class="arithmatex">\(n = 10\)</span> o desetinu. Nestranný je odhad rozptylu <span class="arithmatex">\(s^2\)</span>; směrodatná odchylka
+<span class="arithmatex">\(s = \sqrt{s^2}\)</span> odhaduje <span class="arithmatex">\(\sigma\)</span> v průměru mírně podhodnoceně, protože odmocnina
+střední hodnotu nezachovává. Vzorec s dělením <span class="arithmatex">\(n - 1\)</span> počítá funkce <code>var(x, ddof=1)</code>
+(úkol 3) a výběrový rozptyl s <span class="arithmatex">\(n - 1\)</span> stupni volnosti vstupuje do všech postupů
+z tabulky výše.</p>
+<h3 id="54-kvantily-a-jejich-konvence">5.4 Kvantily a jejich konvence<a class="headerlink" href="#54-kvantily-a-jejich-konvence" title="Permanent link">&para;</a></h3>
+<p><strong>Kvantil řádu <span class="arithmatex">\(q\)</span></strong> (<span class="arithmatex">\(0 \le q \le 1\)</span>) je hodnota, pod kterou leží podíl přibližně <span class="arithmatex">\(q\)</span>
+dat. Medián je kvantil řádu 0,5, <strong>dolní a horní kvartil</strong> <span class="arithmatex">\(Q_1\)</span> a <span class="arithmatex">\(Q_3\)</span> jsou kvantily
+řádů 0,25 a 0,75. U konečného výběru kvantil obvykle padne mezi dvě seřazené hodnoty
+a existuje několik konvencí, jak mezi nimi interpolovat. Cvičení používá dvě:
+nejdřív se spočítá poloha <span class="arithmatex">\(h\)</span> v seřazeném výběru (číslováno od 1)</p>
+<div class="arithmatex">\[h_{\text{linear}} = (n - 1)\,q + 1, \qquad h_{\text{weibull}} = (n + 1)\,q,\]</div>
+<p>poloha <code>weibull</code> se omezí na interval <span class="arithmatex">\([1;\ n]\)</span> a s <span class="arithmatex">\(k = \lfloor h \rfloor\)</span> (celá část)
+je kvantil lineární interpolací sousedních hodnot</p>
+<div class="arithmatex">\[Q(q) = x_{(k)} + (h - k)\,\big(x_{(k+1)} - x_{(k)}\big).\]</div>
+<p>Konvence <code>linear</code> je výchozí v <code>numpy.quantile</code> a v metodě <code>quantile</code> knihovny <code>pandas</code>
+(v klasifikaci Hyndmana a Fana typ 7), <code>weibull</code> je typ 6. Medián je v obou konvencích
+stejný, kvartily se liší, a to tím víc, čím je výběr menší.</p>
+<p>Doba čekání devíti pacientů (<span class="arithmatex">\(n = 9\)</span>): v konvenci <code>linear</code> je pro <span class="arithmatex">\(Q_1\)</span> poloha
+<span class="arithmatex">\(h = 8 \cdot 0{,}25 + 1 = 3\)</span>, tedy <span class="arithmatex">\(Q_1 = x_{(3)} = 66\)</span> min, a <span class="arithmatex">\(Q_3 = x_{(7)} = 75\)</span> min.
+V konvenci <code>weibull</code> je pro <span class="arithmatex">\(Q_1\)</span> poloha <span class="arithmatex">\(h = 10 \cdot 0{,}25 = 2{,}5\)</span>, tedy
+<span class="arithmatex">\(Q_1 = 62 + 0{,}5 \cdot (66 - 62) = 64\)</span> min, a <span class="arithmatex">\(Q_3 = 78\)</span> min. Jiné programy
+a kalkulačky mohou používat jinou konvenci; před porovnáním výsledků zjistěte kterou.</p>
+<h3 id="55-robustní-míry-a-odlehlé-hodnoty">5.5 Robustní míry a odlehlé hodnoty<a class="headerlink" href="#55-robustní-míry-a-odlehlé-hodnoty" title="Permanent link">&para;</a></h3>
+<p>Míra je <strong>robustní</strong>, když ji jedna nebo několik vzdálených hodnot změní jen málo.
+Robustní mírou polohy je medián, robustními mírami variability jsou</p>
+<div class="arithmatex">\[\mathrm{IQR} = Q_3 - Q_1, \qquad \mathrm{MAD} = \operatorname{med}_i \lvert x_i - \operatorname{med} x \rvert.\]</div>
+<p><strong>Mezikvartilové rozpětí</strong> (IQR) je šířka prostřední poloviny dat. <strong>Medián absolutních
+odchylek</strong> (MAD) je medián vzdáleností hodnot od mediánu. Pro data z normálního rozdělení
+odhaduje <span class="arithmatex">\(1{,}4826 \cdot \mathrm{MAD}\)</span> směrodatnou odchylku <span class="arithmatex">\(\sigma\)</span>, protože
+<span class="arithmatex">\(1/\Phi^{-1}(0{,}75) = 1{,}4826\)</span>, kde <span class="arithmatex">\(\Phi^{-1}(0{,}75) = 0{,}674\)</span> je horní kvartil
+normovaného normálního rozdělení. Funkce <code>mad</code> vrací MAD bez této konstanty, stejně jako
+<code>scipy.stats.median_abs_deviation</code> s výchozím nastavením.</p>
+<p>Hodnota je <strong>odlehlá</strong> podle pravidla <span class="arithmatex">\(1{,}5 \cdot \mathrm{IQR}\)</span>, když leží mimo meze</p>
+<div class="arithmatex">\[Q_1 - 1{,}5 \cdot \mathrm{IQR} \quad \text{a} \quad Q_3 + 1{,}5 \cdot \mathrm{IQR}.\]</div>
+<p>Doba čekání devíti pacientů: v konvenci <code>linear</code> je IQR = 9 min a meze jsou 52,5
+a 88,5 min, v konvenci <code>weibull</code> IQR = 14 min a meze 43 a 99 min; 112 min je odlehlá
+v obou konvencích. Medián je 70 min, absolutní odchylky od něj seřazené jsou 0, 2, 3, 4,
+5, 8, 11, 13 a 42 min a MAD = 5 min (<span class="arithmatex">\(1{,}4826 \cdot \mathrm{MAD} = 7{,}413\)</span> min,
+zatímco <span class="arithmatex">\(s = 15{,}98\)</span> min). Medián, IQR ani MAD se nezmění, ani když se 112 přepíše na
+1120.</p>
+<blockquote>
+<p>Odlehlá hodnota není automaticky chyba. Pravidlo ji jen označí; zda jde o chybu
+měření nebo zápisu, nebo o skutečnou neobvyklou hodnotu, se ověří (sekce 5.7). Metody
+hledání odlehlých hodnot podrobně probírá cvičení 2.</p>
+</blockquote>
+<h3 id="56-grafy-rozdělení">5.6 Grafy rozdělení<a class="headerlink" href="#56-grafy-rozdělení" title="Permanent link">&para;</a></h3>
+<p>Fáze 5 kreslí tři grafy jedné numerické proměnné (<code>graphs\describe_public.png</code>, nebo
+<code>graphs\describe_board.png</code>):</p>
+<ul>
+<li><strong>Histogram:</strong> osa <span class="arithmatex">\(x\)</span> je rozdělená na třídy (intervaly) stejné šířky, výška sloupce je
+  počet hodnot ve třídě. Tvar histogramu závisí na počtu tříd: málo tříd skryje
+  podrobnosti, příliš mnoho tříd ukazuje náhodný šum. Výchozí pravidlo <code>"auto"</code> knihovny
+  <code>numpy</code> volí menší z šířek tříd podle pravidel Sturgesova a Freedmanova–Diaconisova.
+  Svislá čárkovaná čára je průměr.</li>
+<li><strong>Krabicový graf:</strong> krabice sahá od <span class="arithmatex">\(Q_1\)</span> do <span class="arithmatex">\(Q_3\)</span>, čára uvnitř je medián, vousy
+  sahají k nejvzdálenější hodnotě uvnitř mezí <span class="arithmatex">\(Q_1 - 1{,}5 \cdot \mathrm{IQR}\)</span>
+  a <span class="arithmatex">\(Q_3 + 1{,}5 \cdot \mathrm{IQR}\)</span> a body za vousy jsou odlehlé hodnoty. Graf kreslí
+  knihovna <code>matplotlib</code> s kvartily v konvenci <code>linear</code>.</li>
+<li><strong>Empirická distribuční funkce:</strong> <span class="arithmatex">\(\hat F(x)\)</span> je podíl hodnot výběru, které jsou
+  menší nebo rovny <span class="arithmatex">\(x\)</span> (vzorec níže).</li>
+</ul>
+<div class="arithmatex">\[\hat F(x) = \frac{\#\{i : x_i \le x\}}{n}.\]</div>
+<p>Empirická distribuční funkce je schodovitá funkce, která v každé hodnotě výběru vyskočí
+o <span class="arithmatex">\(1/n\)</span> (o násobek <span class="arithmatex">\(1/n\)</span> u opakované hodnoty). Medián a kvartily lze odečíst jako hodnoty
+<span class="arithmatex">\(x\)</span>, kde <span class="arithmatex">\(\hat F\)</span> dosáhne 0,5, 0,25 a 0,75. Na rozdíl od histogramu nezávisí na volbě
+tříd.</p>
+<h3 id="57-čištění-dat">5.7 Čištění dat<a class="headerlink" href="#57-čištění-dat" title="Permanent link">&para;</a></h3>
+<p>Data se čistí podle pravidel stanovených <strong>před</strong> analýzou, ne podle toho, jak vychází
+výsledek. Rozlišují se tři druhy problematických hodnot:</p>
+<ol>
+<li><strong>Chybějící hodnota</strong> (prázdná buňka, v Pythonu <code>NaN</code>): údaj nebyl změřen nebo
+   zapsán, nebo ho měřená osoba odmítla uvést. Do výpočtu nevstupuje; počet chybějících
+   hodnot se uvede a u každé míry se uvádí <span class="arithmatex">\(n\)</span>, ze kterého je spočítaná. Chybějící
+   hodnotu nenahrazujte odhadem (např. průměrem), pokud k tomu není zapsaný důvod.</li>
+<li><strong>Nemožná hodnota</strong> leží mimo přípustný rozsah daný povahou veličiny nebo protokolem
+   měření (záporná délka, délka chodidla 265 cm, 2,5 sourozence). Je to chyba měření
+   nebo zápisu. Opraví se jen tehdy, když je správná hodnota zřejmá z původního záznamu
+   (např. z papírového zápisu); jinak se vynechá a zapíše do protokolu.</li>
+<li><strong>Odlehlá hodnota</strong> je možná, ale od ostatních vzdálená (sekce 5.5). Nevynechává se
+   automaticky: označí se, ověří a rozhodnutí se zapíše.</li>
+</ol>
+<p><strong>Protokol čištění</strong> zapisuje pravidla (přípustný rozsah každé proměnné, zacházení
+s chybějícími a odlehlými hodnotami) a jejich výsledek: počet záznamů, počet chybějících
+a nemožných hodnot, počet ponechaných hodnot a seznam vynechaných hodnot s důvodem. Fáze 2
+tento protokol vypíše. Přípustné rozsahy jsou v souboru <code>cviceni_01.py</code> u popisu
+proměnných: u tučňáků nezáporné délky a hmotnost, u měření z hodiny délka chodidla
+10–40 cm a počet sourozenců celé číslo 0–20.</p>
+<h2 id="měření">Měření<a class="headerlink" href="#měření" title="Permanent link">&para;</a></h2>
+<p>Na první hodině se měří přímo ve třídě (10 minut): délka chodidla, dominantní ruka
+a počet sourozenců, každý údaj od jednoho dobrovolníka, zhruba 10 osob. Tři proměnné
+jsou tří typů (spojitá, kategoriální, diskrétní), na tabuli se z nich spočítají míry
+z <em>Teoretického základu</em> a Python pak spočítá totéž. Obecné zásady měření (souhlas
+měřené osoby, anonymizace, kvalita a zápis dat) uvádí stránka webu předmětu <em>Praktická
+měření v průběhu semestru</em>.</p>
+<p>Měří se jen osoby, které s měřením souhlasí. Do souboru se zapisuje jen pořadové číslo
+měření, žádná jména ani jiné údaje, podle kterých lze osobu určit. Počet sourozenců je
+osobní údaj a uvádí se dobrovolně: kdo ho uvést nechce, nic nezdůvodňuje a v tabulce
+zůstane prázdná buňka (chybějící hodnota, sekce 5.7). Naměřená data se nenahrávají do
+repozitáře ani jinam.</p>
+<h3 id="délka-chodidla-dominantní-ruka-a-počet-sourozenců-popisná-statistika">Délka chodidla, dominantní ruka a počet sourozenců (popisná statistika)<a class="headerlink" href="#délka-chodidla-dominantní-ruka-a-počet-sourozenců-popisná-statistika" title="Permanent link">&para;</a></h3>
+<p><strong>Otázka a pravidla (předem).</strong> Popisuje se skupina: jaká je typická délka chodidla
+a jak se mezi osobami liší, jak často je dominantní levá ruka a kolik sourozenců osoby
+ve skupině typicky mají. Test hypotézy se v tomto cvičení neprovádí. Před měřením se na
+tabuli zapíšou pravidla čištění: délka chodidla v rozsahu 10–40 cm, dominantní ruka <code>L</code>
+nebo <code>P</code>, počet sourozenců celé číslo 0–20, prázdná buňka je chybějící hodnota.</p>
+<p><strong>Měření na hodině (10 minut).</strong> Měří se dvojice dobrovolník a měřič, každý
+dobrovolník jednou (asi 1 minuta na osobu).</p>
+<ul>
+<li>Pomůcky: svinovací metr nebo pravítko 30 cm, list papíru A4, tužka.</li>
+<li>Dobrovolník se postaví bez obuvi patou ke zdi na list papíru; měřič označí tužkou
+  nejvzdálenější bod palce (nebo druhého prstu, je-li delší) a změří vzdálenost od zdi
+  ke značce s rozlišením 0,5 cm. Měří se pravá noha u všech osob.</li>
+<li>Dobrovolník uvede dominantní ruku (ruka, kterou píše: <code>L</code> levá, <code>P</code> pravá) a počet
+  sourozenců (celé číslo, nebo nic).</li>
+</ul>
+<p><strong>Jednotky a očekávaný rozsah.</strong> Délka chodidla v centimetrech s rozlišením 0,5 cm.
+Očekávaný rozsah se nepřebírá z normy, odvodí se z prvních měření skupiny (v syntetické
+ukázce <code>measurement_example.csv</code> je 24,0–29,0 cm); hodnotu, která se od ostatních
+výrazně liší, před zápisem přeměřte; hodnota mimo 10–40 cm je nemožná. Počet sourozenců je bez jednotky, celé nezáporné číslo.</p>
+<p><strong>Zdroje chyb.</strong> Poloha paty u zdi, sklon tužky při označení, zaokrouhlení na 0,5 cm,
+punčochy nebo ponožky, chybný zápis (posunutá desetinná čárka: 2,6 nebo 265 místo
+26,5 cm; zapsaná čárka místo tečky v souboru CSV).</p>
+<p><strong>Alternativní způsoby měření.</strong> Pravítko nebo svinovací metr položený na podlahu podél
+chodidla s patou opřenou o kolmou hranu (krabici, knihu); obkreslení chodidla na papír
+a měření obrysu. Jiný způsob nebo jiné rozlišení se zapíše k datům.</p>
+<p><strong>Zápis:</strong> <code>data/measurement_template.csv</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Sloupec</th>
+<th>Obsah</th>
+<th>Jednotka</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>measurement_id</code></td>
+<td>pořadové číslo měření (žádné jméno)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>foot_length_cm</code></td>
+<td>délka chodidla</td>
+<td>cm</td>
+</tr>
+<tr>
+<td><code>dominant_hand</code></td>
+<td>dominantní ruka: <code>L</code> (levá), nebo <code>P</code> (pravá)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>siblings</code></td>
+<td>počet sourozenců; prázdná buňka = neuvedeno</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="zápis-do-pythonu">Zápis do Pythonu<a class="headerlink" href="#zápis-do-pythonu" title="Permanent link">&para;</a></h3>
+<p>Zkopírujte šablonu do adresáře <code>data\own\</code> pod názvem <code>measurement.csv</code> a doplňte
+hodnoty z tabule (jeden řádek na osobu, desetinná tečka):</p>
+<div class="highlight"><pre><span></span><code><span class="nb">New-Item</span> <span class="n">-ItemType</span> <span class="n">Directory</span> <span class="n">-Force</span> <span class="n">data</span><span class="p">\</span><span class="n">own</span>
+<span class="nb">Copy-Item</span> <span class="n">data</span><span class="p">\</span><span class="n">measurement_template</span><span class="p">.</span><span class="n">csv</span> <span class="n">data</span><span class="p">\</span><span class="n">own</span><span class="p">\</span><span class="n">measurement</span><span class="p">.</span><span class="n">csv</span>
+</code></pre></div>
+<p>Na začátku souboru <code>cviceni_01.py</code> nastavte <code>DATA_SOURCE = "board"</code> a výsledek pipeline
+porovnejte s výpočtem na tabuli. Dokud soubor <code>data\own\measurement.csv</code> neexistuje,
+pipeline použije syntetickou ukázku a vypíše upozornění. Adresář <code>data\own\</code> je
+v <code>.gitignore</code>.</p>
+<p>Kontrola zpracování: bez vlastního souboru vypíše pipeline s <code>DATA_SOURCE = "board"</code> pro
+ukázku délky chodidla <span class="arithmatex">\(n = 10\)</span>, průměr 26,20 cm, <span class="arithmatex">\(s = 1{,}844\)</span> cm a medián 26,00 cm.</p>
+<h2 id="data">Data<a class="headerlink" href="#data" title="Permanent link">&para;</a></h2>
+<p><strong>Palmer Penguins</strong> (<code>palmerpenguins.load_penguins()</code>, balík <code>palmerpenguins</code> 0.1.6, data
+jsou jeho součástí): 344 dospělých tučňáků tří druhů (Adelie 152, Chinstrap 68,
+Gentoo 124) z ostrovů Biscoe, Dream a Torgersen v souostroví Palmer poblíž stanice
+Palmer (Antarktida), měřených v letech 2007–2009. Proměnné: <code>species</code> (druh), <code>island</code> (ostrov), <code>bill_length_mm</code> a
+<code>bill_depth_mm</code> (délka a hloubka zobáku, mm), <code>flipper_length_mm</code> (délka ploutve, mm),
+<code>body_mass_g</code> (hmotnost, g), <code>sex</code> (pohlaví) a <code>year</code> (rok měření). U dvou tučňáků
+(jeden Adelie, jeden Gentoo) chybějí všechna čtyři tělesná měření a u 11 tučňáků pohlaví.
+Výchozí nastavení <code>PUBLIC_SPECIES = "Adelie"</code> popisuje jen druh Adelie: míry spočítané ze
+směsi druhů popisují směs, ne žádný z druhů (<em>Experimenty</em>).</p>
+<ul>
+<li><strong>Citace:</strong> Horst, A. M., Hill, A. P., Gorman, K. B. (2020): palmerpenguins: Palmer
+  Archipelago (Antarctica) penguin data. R package version 0.1.0.
+  doi:10.5281/zenodo.3960218. Data: Gorman, K. B., Williams, T. D., Fraser, W. R.
+  (2014): Ecological Sexual Dimorphism and Environmental Variability within a Community
+  of Antarctic Penguins (Genus <em>Pygoscelis</em>). <em>PLoS ONE</em> 9(3): e90081,
+  https://doi.org/10.1371/journal.pone.0090081.</li>
+<li><strong>Licence:</strong> data CC0 (podle balíku: „Data are available by CC-0 license in
+  accordance with the Palmer Station LTER Data Policy and the LTER Data Access Policy
+  for Type I data“); balík <code>palmerpenguins</code> je pod licencí MIT. Data se v tomto
+  repozitáři nešíří, načítají se z nainstalovaného balíku.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Soubor</th>
+<th>Obsah</th>
+<th>Původ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>data/measurement_example.csv</code></td>
+<td>10 syntetických záznamů měření z hodiny, u jednoho chybí počet sourozenců</td>
+<td><code>data/make_example.py</code>, seed 20261210: délka chodidla z N(25,5; 1,8²) zaokrouhlená na 0,5 cm, dominantní ruka <code>P</code> nebo <code>L</code> s pravděpodobnostmi 0,9 a 0,1, počet sourozenců z Poissonova rozdělení se střední hodnotou 1,2</td>
+</tr>
+<tr>
+<td><code>data/own/</code></td>
+<td>vlastní měření</td>
+<td>není v repozitáři</td>
+</tr>
+</tbody>
+</table>
+<h2 id="pokyny-k-vypracování">Pokyny k vypracování<a class="headerlink" href="#pokyny-k-vypracování" title="Permanent link">&para;</a></h2>
+<p>Všechny úkoly jsou v souboru <code>cviceni_01.py</code> v sekci <em>Studentské funkce</em>. Každá funkce
+má docstring se vzorcem a odkazem do <em>Teoretického základu</em>; kontroly vstupu jsou
+předvyplněné. Doplňte kód místo řádku <code>raise NotImplementedError("Úkol: …")</code>.</p>
+<h3 id="blok-1-čištění-dat-clean_values">Blok 1: čištění dat (<code>clean_values</code>)<a class="headerlink" href="#blok-1-čištění-dat-clean_values" title="Permanent link">&para;</a></h3>
+<p><strong>Úkol 1 – funkce <code>clean_values</code>.</strong> Čištění jedné proměnné podle sekce 5.7.</p>
+<ol>
+<li>Chybějící hodnoty (<code>numpy.isnan</code>) spočítejte a vynechejte.</li>
+<li>Ze zbylých hodnot označte jako nemožné ty, které leží mimo interval
+   <span class="arithmatex">\([\text{low};\ \text{high}]\)</span> (meze jsou přípustné), a při <code>integer=True</code> také ty,
+   které nejsou celé číslo.</li>
+<li>Vraťte <code>CleanedValues(values, missing, impossible)</code>: ponechané hodnoty v původním
+   pořadí, počet chybějících a pole nemožných hodnot. Odlehlé hodnoty se zde
+   nevynechávají.</li>
+<li>Kontrola: pro hodnoty 25, NaN, 2,6, 265 a 24,5 s rozsahem <span class="arithmatex">\([10;\ 40]\)</span> zůstanou
+   hodnoty 25 a 24,5, chybí jedna a nemožné jsou 2,6 a 265. Fáze 2 pak pro druh Adelie
+   vypíše u každé numerické proměnné 152 záznamů, 1 chybějící a 151 ponechaných hodnot.</li>
+</ol>
+<h3 id="blok-2-průměr-a-rozptyl-mean-var">Blok 2: průměr a rozptyl (<code>mean</code>, <code>var</code>)<a class="headerlink" href="#blok-2-průměr-a-rozptyl-mean-var" title="Permanent link">&para;</a></h3>
+<p><strong>Úkol 2 – funkce <code>mean</code>.</strong> Výběrový průměr podle sekce 5.2 (součet a počet hodnot,
+ne <code>numpy.mean</code>).</p>
+<p><strong>Úkol 3 – funkce <code>var</code>.</strong> Výběrový rozptyl podle sekce 5.3 s dělením <span class="arithmatex">\(n - \text{ddof}\)</span>.</p>
+<p>Kontrola: pro dobu čekání devíti pacientů (sekce 5.2) je <span class="arithmatex">\(\bar x = 73{,}78\)</span> min,
+<span class="arithmatex">\(s^2 = 255{,}4\)</span> min² s <code>ddof=1</code> a <span class="arithmatex">\(227{,}1\)</span> min² s <code>ddof=0</code>. Fáze 3 vypíše pro délku
+ploutve druhu Adelie průměr 190,0 mm a <span class="arithmatex">\(s = 6{,}539\)</span> mm.</p>
+<h3 id="blok-3-kvantily-a-robustní-míry-quantile-iqr-mad">Blok 3: kvantily a robustní míry (<code>quantile</code>, <code>iqr</code>, <code>mad</code>)<a class="headerlink" href="#blok-3-kvantily-a-robustní-míry-quantile-iqr-mad" title="Permanent link">&para;</a></h3>
+<p><strong>Úkol 4 – funkce <code>quantile</code>.</strong> Kvantil podle sekce 5.4.</p>
+<ol>
+<li>Seřaďte výběr (<code>numpy.sort</code> vrací seřazenou kopii, vstup se nemění).</li>
+<li>Spočítejte polohu <span class="arithmatex">\(h\)</span> podle konvence a omezte ji na interval <span class="arithmatex">\([1;\ n]\)</span>.</li>
+<li>Interpolujte mezi <span class="arithmatex">\(x_{(k)}\)</span> a <span class="arithmatex">\(x_{(k+1)}\)</span>; pozor, pole v Pythonu se indexují od 0,
+   hodnota <span class="arithmatex">\(x_{(k)}\)</span> je tedy prvek s indexem <span class="arithmatex">\(k - 1\)</span>. Pro <span class="arithmatex">\(h = n\)</span> další hodnota není
+   a výsledek je <span class="arithmatex">\(x_{(n)}\)</span>.</li>
+</ol>
+<p><strong>Úkol 5 – funkce <code>iqr</code>.</strong> <span class="arithmatex">\(Q_3 - Q_1\)</span> funkcí <code>quantile</code> se stejnou konvencí.</p>
+<p><strong>Úkol 6 – funkce <code>mad</code>.</strong> Medián absolutních odchylek od mediánu, oba mediány funkcí
+<code>quantile(·, 0.5)</code> (sekce 5.5).</p>
+<p>Kontrola: pro dobu čekání devíti pacientů vyjde <span class="arithmatex">\(Q_1 = 66\)</span> a <span class="arithmatex">\(Q_3 = 75\)</span> min v konvenci
+<code>linear</code>, <span class="arithmatex">\(Q_1 = 64\)</span> a <span class="arithmatex">\(Q_3 = 78\)</span> min v konvenci <code>weibull</code> a MAD = 5 min.
+Fáze 4 označí u druhu Adelie jako odlehlé hloubku zobáku 21,5 mm a délky ploutve 172
+a 210 mm. Fáze 5 uloží graf <code>graphs\describe_public.png</code> a fáze 6 musí u všech pěti
+funkcí hlásit shodu.</p>
+<p>Assert-hinty <code># assert  Ověřte, že …</code> u každé funkce odkomentujte a doplňte jako skutečný
+příkaz <code>assert</code>.</p>
+<h3 id="experimenty">Experimenty<a class="headerlink" href="#experimenty" title="Permanent link">&para;</a></h3>
+<p>Každý řádek je samostatná změna výchozího nastavení na začátku <code>cviceni_01.py</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Změna na začátku <code>cviceni_01.py</code></th>
+<th>Co sledovat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PUBLIC_SPECIES = None</code></td>
+<td>všech 342 tučňáků s měřením: délka ploutve má průměr 200,9 mm a <span class="arithmatex">\(s = 14{,}06\)</span> mm (Adelie 190,0 a 6,539 mm), IQR = 23 mm; histogram má dva vrcholy (směs druhů) a odlehlá hodnota žádná, odlehlé hodnoty jednotlivých druhů ve směsi zaniknou</td>
+</tr>
+<tr>
+<td><code>PUBLIC_SPECIES = "Gentoo"</code></td>
+<td>odlehlá délka zobáku 59,6 mm (meze 38,925 a 55,925 mm)</td>
+</tr>
+<tr>
+<td><code>PUBLIC_SPECIES = "Chinstrap"</code></td>
+<td>žádné chybějící hodnoty; odlehlé hmotnosti 2700 a 4800 g; <span class="arithmatex">\(Q_1\)</span> hmotnosti 3487,5 g (<code>linear</code>) a 3462,5 g (<code>weibull</code>), výpis 3488 a 3462 g (4 platné číslice, přesná pětka se zaokrouhlí k sudé číslici)</td>
+</tr>
+<tr>
+<td><code>QUANTILE_METHOD = "weibull"</code></td>
+<td>meze pro délku zobáku druhu Adelie 30,55 a 46,95 mm místo 30,75 a 46,75 mm; označené hodnoty se nezmění</td>
+</tr>
+<tr>
+<td><code>OUTLIER_FACTOR = 3</code></td>
+<td>žádná odlehlá hodnota; meze pro hloubku zobáku 13,00 a 23,50 mm</td>
+</tr>
+<tr>
+<td><code>HIST_BINS = 5</code></td>
+<td>histogram délky ploutve s 5 třídami místo 12 (<code>"auto"</code>): tvar rozdělení je hrubší</td>
+</tr>
+<tr>
+<td><code>DATA_SOURCE = "board"</code></td>
+<td>ukázka měření z hodiny: délka chodidla <span class="arithmatex">\(Q_1 = 24{,}625\)</span> cm (<code>linear</code>) a <span class="arithmatex">\(24{,}5\)</span> cm (<code>weibull</code>), <span class="arithmatex">\(Q_3 = 27{,}875\)</span> a <span class="arithmatex">\(28{,}5\)</span> cm; počet sourozenců <span class="arithmatex">\(n = 9\)</span> (jedna chybějící hodnota), průměr 1,444</td>
+</tr>
+</tbody>
+</table>
+<h3 id="rozšiřující-úkoly">Rozšiřující úkoly<a class="headerlink" href="#rozšiřující-úkoly" title="Permanent link">&para;</a></h3>
+<p>Nepovinné úkoly pro ty, kdo mají bloky 1–3 hotové. Funkce jsou v <code>cviceni_01.py</code>
+v sekci <em>Rozšiřující úkoly</em>; pipeline je nevolá, ověřují je testy třídy <code>TestExtensions</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="n">python</span> <span class="n">-m</span> <span class="n">pytest</span> <span class="n">-v</span> <span class="n">-k</span> <span class="n">Extensions</span>
+</code></pre></div>
+<p>Nedoplněný rozšiřující úkol skončí v testech jako <code>xfailed</code> a výsledek ostatních testů
+neovlivní; chybně doplněný skončí <code>FAILED</code>.</p>
+<p><strong>Úkol R1 – funkce <code>trimmed_mean</code>.</strong> Useknutý průměr: z každého konce seřazeného výběru
+se vynechá <span class="arithmatex">\(\lfloor \text{proportion} \cdot n \rfloor\)</span> hodnot a ze zbytku se spočítá
+průměr funkcí <code>mean</code>. Kontrola: pro dobu čekání devíti pacientů s podílem 0,2 se vynechá
+jedna hodnota z každého konce a useknutý průměr je 70,71 min; s podílem 0,1 se nevynechá
+nic (<span class="arithmatex">\(\lfloor 0{,}9 \rfloor = 0\)</span>) a výsledek je průměr 73,78 min.</p>
+<p><strong>Úkol R2 – funkce <code>skewness</code>.</strong> Výběrová šikmost</p>
+<div class="arithmatex">\[g_1 = \frac{m_3}{m_2^{3/2}}, \qquad m_k = \frac{1}{n} \sum_{i=1}^{n} (x_i - \bar x)^k.\]</div>
+<p>Kladná šikmost znamená delší pravý konec rozdělení. Kontrola: doba čekání devíti
+pacientů má <span class="arithmatex">\(g_1 = 1{,}596\)</span> (vliv hodnoty 112 min).</p>
+<p><strong>Úkol R3 – funkce <code>frequency_mean_var</code>.</strong> Průměr a rozptyl z tabulky četností: hodnota
+<span class="arithmatex">\(x_j\)</span> se vyskytuje <span class="arithmatex">\(n_j\)</span>-krát, <span class="arithmatex">\(n = \sum n_j\)</span>,</p>
+<div class="arithmatex">\[\bar x = \frac{1}{n} \sum_j n_j x_j, \qquad s^2 = \frac{1}{n - 1} \sum_j n_j (x_j - \bar x)^2.\]</div>
+<p>Kontrola: četnosti počtu sourozenců z ukázky (0 sourozenců 1krát, 1 sourozenec 5krát,
+2 sourozenci 1krát, 3 sourozenci 2krát) dávají <span class="arithmatex">\(\bar x = 1{,}444\)</span> a <span class="arithmatex">\(s^2 = 1{,}028\)</span>
+jako funkce <code>mean</code> a <code>var</code> na původních hodnotách.</p>
+<h2 id="lokální-testování">Lokální testování<a class="headerlink" href="#lokální-testování" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="n">python</span> <span class="n">-m</span> <span class="n">pytest</span> <span class="n">-v</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Třída testů</th>
+<th>Co testuje</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TestSettings</code></td>
+<td>konstanty nastavení a odmítnutí neplatných hodnot se jménem konstanty</td>
+</tr>
+<tr>
+<td><code>TestData</code></td>
+<td>šablona a ukázková data, náhrada vlastních dat ukázkou, chybný soubor, data Palmer Penguins</td>
+</tr>
+<tr>
+<td><code>TestClean</code></td>
+<td>čištění dat (úkol 1)</td>
+</tr>
+<tr>
+<td><code>TestDescribe</code></td>
+<td>průměr, rozptyl, kvantily v obou konvencích, IQR a MAD (úkoly 2–6)</td>
+</tr>
+<tr>
+<td><code>TestExtensions</code></td>
+<td>rozšiřující úkoly R1–R3 (nepovinné)</td>
+</tr>
+<tr>
+<td><code>TestFunctionCheck</code></td>
+<td>kontrola funkcí (fáze 6): tolerance, stavy shoda, rozdíl, chyba a „není hotová“</td>
+</tr>
+<tr>
+<td><code>TestPipeline</code></td>
+<td>vstupní skript: oba zdroje dat, nastavení odlehlých hodnot, přeskočení přesně závislých fází při nedokončené funkci, chybná data, chybné nastavení</td>
+</tr>
+</tbody>
+</table>
+<p>Testy nedokončených úkolů a testy pipeline, které potřebují doplněné funkce, jsou
+označené <code>xfail</code>; po doplnění úkolů test projde (<code>XPASS</code>). <code>FAILED</code> znamená chybný
+výsledek. <code>ERROR</code> znamená, že se test nespustil, protože se nenačetl soubor
+<code>cviceni_01.py</code> (např. syntaktická chyba; <code>python cviceni_01.py</code> ji vypíše s číslem
+řádku). Testy porovnávají výsledky s hodnotami v <code>test_data/reference_cv01.npz</code>, které
+jsou spočítané přesně (racionální aritmetikou) podle vzorců ze sekcí 5.2–5.5 a ověřené
+proti <code>numpy</code> a <code>scipy</code>; tolerance je <span class="arithmatex">\(10^{-12}\)</span> relativně. Spusťte také
+<code>python cviceni_01.py</code> a ověřte, že nevypíše žádnou hlášku <code>[NENI HOTOVO]</code> ani
+<code>[CHYBA …]</code>.</p>
+<p>Očekávané výsledky výchozího nastavení (druh Adelie) a ukázky měření z hodiny
+(4 platné číslice; kvartily, které vyjdou přesně, jsou uvedené celé):</p>
+<table>
+<thead>
+<tr>
+<th>Veličina</th>
+<th>délka ploutve, Adelie</th>
+<th>hmotnost, Adelie</th>
+<th>délka chodidla, ukázka</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>záznamů; chybějících</td>
+<td>152; 1</td>
+<td>152; 1</td>
+<td>10; 0</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(n\)</span> po čištění</td>
+<td>151</td>
+<td>151</td>
+<td>10</td>
+</tr>
+<tr>
+<td>průměr</td>
+<td>190,0 mm</td>
+<td>3701 g</td>
+<td>26,20 cm</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(s\)</span></td>
+<td>6,539 mm</td>
+<td>458,6 g</td>
+<td>1,844 cm</td>
+</tr>
+<tr>
+<td>medián</td>
+<td>190 mm</td>
+<td>3700 g</td>
+<td>26 cm</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(Q_1\)</span>; <span class="arithmatex">\(Q_3\)</span> (<code>linear</code>)</td>
+<td>186; 195 mm</td>
+<td>3350; 4000 g</td>
+<td>24,625; 27,875 cm</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(Q_1\)</span>; <span class="arithmatex">\(Q_3\)</span> (<code>weibull</code>)</td>
+<td>186; 195 mm</td>
+<td>3350; 4000 g</td>
+<td>24,5; 28,5 cm</td>
+</tr>
+<tr>
+<td>IQR (<code>linear</code>)</td>
+<td>9 mm</td>
+<td>650 g</td>
+<td>3,25 cm</td>
+</tr>
+<tr>
+<td>MAD</td>
+<td>5 mm</td>
+<td>300 g</td>
+<td>1,5 cm</td>
+</tr>
+<tr>
+<td>odlehlé hodnoty (1,5·IQR, <code>linear</code>)</td>
+<td>172 a 210 mm</td>
+<td>žádné</td>
+<td>žádné</td>
+</tr>
+</tbody>
+</table>
+<p>Délka ploutve druhu Adelie je souměrně rozložená kolem 190 mm: průměr a medián se
+shodují a <span class="arithmatex">\(1{,}4826 \cdot \mathrm{MAD} = 7{,}413\)</span> mm je blízko <span class="arithmatex">\(s = 6{,}539\)</span> mm. Dvě
+označené hodnoty 172 a 210 mm leží těsně za mezemi 172,5 a 208,5 mm; jsou to možné
+délky, v datech zůstávají a pravidlo je jen označuje k ověření. U velkých výběrů se
+kvartily obou konvencí liší málo (u délky ploutve a hmotnosti vůbec), u ukázky s <span class="arithmatex">\(n = 10\)</span>
+se horní kvartil liší o 0,625 cm. Míry popisují tento výběr; zobecnění na populaci
+tučňáků (odhad s nejistotou) je tématem cvičení 3.</p>
+<h2 id="příklady-k-procvičení">Příklady k procvičení<a class="headerlink" href="#příklady-k-procvičení" title="Permanent link">&para;</a></h2>
+<p>K cvičení patří sada příkladů na papír a kalkulačku
+<a href="../../examples/ex01_descriptive_statistics/">Sada 1: Data a popisná statistika</a> (typy
+proměnných, průměr a rozptyl ze souhrnů, kvartily ve dvou konvencích, robustní míry,
+protokol čištění, čtení grafů a výstupu programu).</p>
+<h2 id="zdroje">Zdroje<a class="headerlink" href="#zdroje" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Horst, A. M., Hill, A. P., Gorman, K. B. (2020): palmerpenguins: Palmer Archipelago
+  (Antarctica) penguin data. R package version 0.1.0. doi:10.5281/zenodo.3960218.</li>
+<li>Gorman, K. B., Williams, T. D., Fraser, W. R. (2014): Ecological Sexual Dimorphism and
+  Environmental Variability within a Community of Antarctic Penguins (Genus
+  <em>Pygoscelis</em>). <em>PLoS ONE</em> 9(3): e90081, https://doi.org/10.1371/journal.pone.0090081.</li>
+<li>Hyndman, R. J., Fan, Y. (1996): Sample quantiles in statistical packages. <em>The
+  American Statistician</em> 50(4), s. 361–365,
+  https://doi.org/10.1080/00031305.1996.10473566 (klasifikace konvencí kvantilů).</li>
+<li>Metodika měření: materiály předmětu SPST.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Zkop\u00edrov\u00e1no do schr\u00e1nky", "clipboard.copy": "Kop\u00edrovat do schr\u00e1nky", "search.result.more.one": "1 dal\u0161\u00ed na t\u00e9to str\u00e1nce", "search.result.more.other": "# v\u00edce na t\u00e9to str\u00e1nce", "search.result.none": "Nenalezeny \u017e\u00e1dn\u00e9 dokumenty", "search.result.one": "Nalezen\u00fd dokument: 1", "search.result.other": "Nalezen\u00e9 dokumenty: #", "search.result.placeholder": "Pi\u0161te co se m\u00e1 vyhledat", "search.result.term.missing": "Chyb\u011bj\u00edc\u00ed", "select.version": "Vyberte verzi"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,58 @@
+# Cvičení 4: Jednovýběrové testy. Výchozí nastavení počítá t-test průměrného BMI
+# pacientů (Diabetes, scikit-learn) proti hranici nadváhy 25 kg/m² a χ² test rozptylu
+# vzdáleností hodu na terč. Výpočet t-testu na datech skoku z místa: data.source: board.
+# Vše nastavitelné je zde; chcete-li vyzkoušet jinou variantu, měňte tento soubor, ne kód.
+# Relativní cesty se počítají od adresáře, ve kterém leží tento soubor.
+
+seed: 20261208                # seed generátoru numpy.random.default_rng (simulace)
+
+paths:
+  jump_own_file: data/own/measurement_jump.csv          # skok z místa z tabule (git je ignoruje)
+  jump_example_file: data/measurement_jump_example.csv  # syntetická ukázka stejného tvaru
+  throw_own_file: data/own/measurement_throw.csv        # hod na terč z tabule (git je ignoruje)
+  throw_example_file: data/measurement_throw_example.csv
+  graphs_dir: graphs                                    # adresář grafů
+  reference_file: test_data/reference_cv04.npz          # uložená čísla pro kontrolu knihovny
+
+data:
+  source: public              # public = veřejná data níže; board = skok z místa (paths.jump_*)
+  dataset: diabetes           # sklearn.datasets.load_diabetes(scaled=False)
+  variable: bmi               # sloupec; bmi v kg/m² (age, bp, s1–s6 jen pro experimenty)
+
+mean_test:                    # jednovýběrový t-test H0: μ = μ0
+  alpha: 0.05                 # hladina významnosti α, interval (0; 1)
+  public:
+    mu0: 25.0                 # hranice nadváhy podle BMI [kg/m²] (WHO, README, Zdroje)
+    alternative: greater      # two-sided | less | greater (jako scipy); zdůvodnění v README
+  board:
+    mu0: 200.0                # [cm] ukázková hodnota, ne norma; μ0 z normových tabulek PŘED měřením
+    alternative: two-sided    # podle otázky zapsané před měřením
+
+variance_test:                # χ² test rozptylu H0: σ² = σ0² (hod na terč)
+  alpha: 0.05                 # hladina významnosti α, interval (0; 1)
+  var0: 100.0                 # ukázkový požadovaný rozptyl σ0² [cm²], σ0 = 10 cm; zapíše se PŘED měřením
+  alternative: greater        # H1: σ² > σ0² („je hráč méně přesný, než požaduje zadání?“)
+
+tables:                       # vlastní tabulka kritických hodnot
+  dist: t                     # norm | t | chi2
+  alternative: two-sided      # two-sided | less | greater
+  alphas: [0.10, 0.05, 0.01]  # hladiny významnosti (sloupce tabulky)
+  dfs: [5, 7, 9, 10, 15, 20, 30]   # stupně volnosti (řádky tabulky)
+
+simulation:                   # rozdělení p-hodnot t-testu při platné H0
+  distribution: normal        # normal | exponential (zešikmené rozdělení, porušená normalita)
+  n: 10                       # rozsah jednoho výběru
+  repetitions: 10000          # počet replikací N
+  mu0: 25.0                   # střední hodnota rozdělení = hodnota z H0
+  sigma: 4.4                  # směrodatná odchylka normálního rozdělení (exponential ji nepoužije)
+  alternative: two-sided      # two-sided | less | greater
+  alpha: 0.05                 # hladina, pro kterou se počítá podíl zamítnutí
+
+diagnostics:                  # prahy kontrol, které pipeline vypisuje
+  check_rtol: 1.0e-9          # kontrola knihovny: největší povolený relativní rozdíl
+  check_atol: 1.0e-12         # kontrola knihovny: menší rozdíl se počítá jako shoda (šum kolem nuly)
+  mc_tolerance: 4.0           # povolená odchylka podílu zamítnutí od α v násobcích Monte Carlo chyby
+
+plotting:
+  dpi: 120                    # rozlišení grafů [body na palec]
+  figsize: [8.0, 4.0]         # velikost grafů [palce]

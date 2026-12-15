@@ -1,0 +1,3122 @@
+
+<!doctype html>
+<html lang="cs" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://cesa-spst.github.io/spst-student/labs/cv10_linear_regression/">
+      
+      
+        <link rel="prev" href="../cv09_correlation/">
+      
+      
+        <link rel="next" href="../cv11_diagnostic_agreement/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Cvičení 10: Lineární regrese - SPST – Statistická analýza dat</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cvičení-10-lineární-regrese" class="md-skip">
+          Přeskočit obsah
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Záhlaví">
+    <a href="../.." title="SPST – Statistická analýza dat" class="md-header__button md-logo" aria-label="SPST – Statistická analýza dat" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            SPST – Statistická analýza dat
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Cvičení 10: Lineární regrese
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Hledat" placeholder="Hledat" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Vyhledávání">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Vyčistit" aria-label="Vyčistit" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializace vyhledávání
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/CESA-SPST/spst-student" title="Přejít do repozitáře" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    CESA-SPST/spst-student
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigace" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="SPST – Statistická analýza dat" class="md-nav__button md-logo" aria-label="SPST – Statistická analýza dat" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    SPST – Statistická analýza dat
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/CESA-SPST/spst-student" title="Přejít do repozitáře" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    CESA-SPST/spst-student
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rozcestník
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cvičení
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv01_descriptive_statistics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 1: Data a popisná statistika
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv02_outliers_normality/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 2: Odlehlé hodnoty, normalita, transformace
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv03_confidence_intervals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 3: Výběrová rozdělení a intervaly spolehlivosti
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv04_one_sample_tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 4: Testování hypotéz, jednovýběrové testy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv05_two_sample_tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 5: Dva výběry, parametrické testy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv06_power_multiple_testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 6: Síla testu a mnohonásobné testování
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv07_anova_nonparametric/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 7: ANOVA a neparametrické testy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv08_categorical_data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 8: Kategoriální data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv09_correlation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 9: Korelace
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 10: Lineární regrese
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 10: Lineární regrese
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Obsah">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Obsah
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#obsah" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Obsah
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cíle-cvičení" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cíle cvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#struktura-cvičení" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Struktura cvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#instalace-a-spuštění" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instalace a spuštění
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#knihovna-spst-lib" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Knihovna spst-lib
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teoretický-základ" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Teoretický základ
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Teoretický základ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-model-a-metoda-nejmenších-čtverců" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Model a metoda nejmenších čtverců
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.1 Model a metoda nejmenších čtverců">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#odvození-metoda-nejmenších-čtverců" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Odvození: metoda nejmenších čtverců
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-testy-koeficientů-a-koeficient-determinace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Testy koeficientů a koeficient determinace
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-interval-spolehlivosti-a-predikční-interval" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Interval spolehlivosti a predikční interval
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-diagnostika-reziduí" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Diagnostika reziduí
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-vícenásobná-regrese-a-kategorický-prediktor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 Vícenásobná regrese a kategorický prediktor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#56-kolinearita-a-inflační-faktor-rozptylu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6 Kolinearita a inflační faktor rozptylu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#57-mocninný-vztah-a-loglog-přímka" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7 Mocninný vztah a log–log přímka
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#58-přehled" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.8 Přehled
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#měření" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Měření
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Měření">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#délka-skoku-podle-délky-rozběhu-praxe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Délka skoku podle délky rozběhu (praxe)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#perioda-kyvadla-podle-délky-náhradní-měření-na-hodině" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Perioda kyvadla podle délky (náhradní měření na hodině)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#zápis-do-pythonu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zápis do Pythonu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#konfigurace-projektu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Konfigurace projektu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pokyny-k-vypracování" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pokyny k vypracování
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pokyny k vypracování">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#předpoklad-knihovna-spst-lib" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Předpoklad: knihovna spst-lib
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blok-1-regresní-přímka-v-spst_libregressionpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blok 1: regresní přímka v spst_lib/regression.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blok-2-intervaly-v-daném-bodě" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blok 2: intervaly v daném bodě
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blok-3-srcmultiplepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blok 3: src/multiple.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blok-4-srccollinearitypy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blok 4: src/collinearity.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blok-5-srcpower_lawpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blok 5: src/power_law.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#experimenty" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Experimenty
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rozšiřující-úkoly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rozšiřující úkoly
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lokální-testování" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lokální testování
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#příklady-k-procvičení" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Příklady k procvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#zdroje" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zdroje
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv11_diagnostic_agreement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 11: Diagnostické testy a shoda metod
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv12_mini_study/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 12: Mini-studie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Příklady
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Příklady
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex01_descriptive_statistics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 1: Data a popisná statistika
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex02_outliers_normality/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 2: Odlehlé hodnoty, normalita, transformace
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex03_confidence_intervals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 3: Intervaly spolehlivosti
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex04_one_sample_tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 4: Jednovýběrové testy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex05_two_sample_tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 5: Dva výběry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex06_power_multiple_testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 6: Síla testu a mnohonásobné testování
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex07_anova_nonparametric/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 7: ANOVA a neparametrické testy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex08_categorical_data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 8: Kategoriální data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex09_correlation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 9: Korelace
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex10_linear_regression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 10: Lineární regrese
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex11_diagnostic_agreement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 11: Diagnostické testy a shoda metod
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex12_mini_study/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 12: Souhrnná volba testu
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spst-lib/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Knihovna spst-lib
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mereni/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Praktická měření
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Obsah">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Obsah
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#obsah" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Obsah
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cíle-cvičení" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cíle cvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#struktura-cvičení" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Struktura cvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#instalace-a-spuštění" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instalace a spuštění
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#knihovna-spst-lib" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Knihovna spst-lib
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teoretický-základ" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Teoretický základ
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Teoretický základ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-model-a-metoda-nejmenších-čtverců" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Model a metoda nejmenších čtverců
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.1 Model a metoda nejmenších čtverců">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#odvození-metoda-nejmenších-čtverců" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Odvození: metoda nejmenších čtverců
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-testy-koeficientů-a-koeficient-determinace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Testy koeficientů a koeficient determinace
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-interval-spolehlivosti-a-predikční-interval" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Interval spolehlivosti a predikční interval
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-diagnostika-reziduí" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Diagnostika reziduí
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-vícenásobná-regrese-a-kategorický-prediktor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 Vícenásobná regrese a kategorický prediktor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#56-kolinearita-a-inflační-faktor-rozptylu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6 Kolinearita a inflační faktor rozptylu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#57-mocninný-vztah-a-loglog-přímka" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7 Mocninný vztah a log–log přímka
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#58-přehled" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.8 Přehled
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#měření" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Měření
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Měření">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#délka-skoku-podle-délky-rozběhu-praxe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Délka skoku podle délky rozběhu (praxe)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#perioda-kyvadla-podle-délky-náhradní-měření-na-hodině" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Perioda kyvadla podle délky (náhradní měření na hodině)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#zápis-do-pythonu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zápis do Pythonu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#konfigurace-projektu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Konfigurace projektu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pokyny-k-vypracování" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pokyny k vypracování
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pokyny k vypracování">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#předpoklad-knihovna-spst-lib" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Předpoklad: knihovna spst-lib
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blok-1-regresní-přímka-v-spst_libregressionpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blok 1: regresní přímka v spst_lib/regression.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blok-2-intervaly-v-daném-bodě" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blok 2: intervaly v daném bodě
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blok-3-srcmultiplepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blok 3: src/multiple.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blok-4-srccollinearitypy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blok 4: src/collinearity.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blok-5-srcpower_lawpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blok 5: src/power_law.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#experimenty" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Experimenty
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rozšiřující-úkoly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rozšiřující úkoly
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lokální-testování" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lokální testování
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#příklady-k-procvičení" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Příklady k procvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#zdroje" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zdroje
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="cvičení-10-lineární-regrese">Cvičení 10: Lineární regrese<a class="headerlink" href="#cvičení-10-lineární-regrese" title="Permanent link">&para;</a></h1>
+<p>Cvičení navazuje na korelaci ze cvičení 9: místo síly vztahu dvou proměnných popisuje,
+jak se v průměru mění jedna proměnná se změnou druhé. Prokládá se regresní přímka metodou
+nejmenších čtverců, testují se její koeficienty a v zadaném bodě <span class="arithmatex">\(x_0\)</span> se počítá interval
+spolehlivosti pro střední hodnotu a širší predikční interval pro jedno nové pozorování.
+Rezidua slouží ke kontrole předpokladů modelu. Na datech Diabetes se ukazuje vícenásobná
+regrese s kategorickým prediktorem, na datech Longley kolinearita a inflační faktor
+rozptylu VIF, na měření kyvadla mocninný vztah a log–log přímka. Simulace ukazuje, jak
+často intervaly obsahují skutečnou hodnotu. Data z měření jsou délka skoku do dálky podle
+délky rozběhu, náhradní měření na hodině perioda kyvadla podle jeho délky. Do knihovny
+<code>spst-lib</code> přibývá modul <code>regression</code>.</p>
+<h2 id="obsah">Obsah<a class="headerlink" href="#obsah" title="Permanent link">&para;</a></h2>
+<ol>
+<li><a href="#cíle-cvičení">Cíle cvičení</a></li>
+<li><a href="#struktura-cvičení">Struktura cvičení</a></li>
+<li><a href="#instalace-a-spuštění">Instalace a spuštění</a></li>
+<li><a href="#knihovna-spst-lib">Knihovna spst-lib</a></li>
+<li><a href="#teoretický-základ">Teoretický základ</a></li>
+<li><a href="#měření">Měření</a></li>
+<li><a href="#data">Data</a></li>
+<li><a href="#konfigurace-projektu">Konfigurace projektu</a></li>
+<li><a href="#pokyny-k-vypracování">Pokyny k vypracování</a></li>
+<li><a href="#lokální-testování">Lokální testování</a></li>
+<li><a href="#příklady-k-procvičení">Příklady k procvičení</a></li>
+<li><a href="#zdroje">Zdroje</a></li>
+</ol>
+<h2 id="cíle-cvičení">Cíle cvičení<a class="headerlink" href="#cíle-cvičení" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Metoda nejmenších čtverců.</strong> Spočítat regresní přímku <span class="arithmatex">\(\hat y = b_0 + b_1 x\)</span>
+   a vyložit směrnici jako průměrnou změnu <span class="arithmatex">\(y\)</span> při zvětšení <span class="arithmatex">\(x\)</span> o jednotku.</li>
+<li><strong>Testy koeficientů a <span class="arithmatex">\(R^2\)</span>.</strong> Otestovat <span class="arithmatex">\(H_0\colon \beta_1 = 0\)</span> t-testem, vysvětlit
+   souvislost koeficientu determinace <span class="arithmatex">\(R^2\)</span> s korelačním koeficientem <span class="arithmatex">\(r\)</span> ze cvičení 9
+   a rozdíl mezi statistickou významností a silou vztahu.</li>
+<li><strong>Interval spolehlivosti a predikční interval.</strong> Rozlišit interval pro střední hodnotu
+   <span class="arithmatex">\(y\)</span> v bodě <span class="arithmatex">\(x_0\)</span> od intervalu pro jedno nové pozorování a rozpoznat extrapolaci.</li>
+<li><strong>Diagnostika reziduí.</strong> Posoudit linearitu, normalitu a konstantní rozptyl z grafu
+   reziduí a Q-Q grafu a doplnit je testy.</li>
+<li><strong>Více prediktorů.</strong> Vyložit koeficienty vícenásobné regrese a umělé (dummy)
+   proměnné, porovnat vnořené modely F-testem a rozpoznat kolinearitu pomocí VIF.</li>
+<li><strong>Mocninný vztah.</strong> Převést vztah <span class="arithmatex">\(y = a\,x^b\)</span> logaritmováním na přímku, otestovat
+   exponent a z měření kyvadla odhadnout tíhové zrychlení <span class="arithmatex">\(g\)</span>.</li>
+</ol>
+<h2 id="struktura-cvičení">Struktura cvičení<a class="headerlink" href="#struktura-cvičení" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>cv10_linear_regression/
+├── cviceni_10.py              vstupní skript = jízdní řád (fáze 1–9 a main)
+├── config.yaml                veškeré nastavení (data, α, body x0, seed, prahy, …)
+├── README.md
+├── requirements.txt
+├── pytest.ini
+├── src/                       látka cvičení
+│   ├── __init__.py
+│   ├── analysis.py            postup jednoduché regrese, intervaly v bodech x0, pás
+│   ├── diagnostics.py         rezidua, Shapirův–Wilkův a Breuschův–Paganův test
+│   ├── multiple.py            vícenásobná regrese (statsmodels), F-test (úkol)
+│   ├── collinearity.py        modely Longley (statsmodels), VIF (úkol)
+│   ├── power_law.py           log–log model kyvadla, test směrnice (úkol)
+│   ├── coverage.py            simulace pokrytí intervalů
+│   └── extensions.py          rozšiřující úkoly (nepovinné)
+├── spst_lib/                  knihovna spst-lib
+│   ├── __init__.py
+│   ├── core.py                přepravky výsledků a kontroly vstupů
+│   ├── describe.py            průměr a rozptyl (ze cvičení 2)
+│   ├── tables.py              kvantil, kritické hodnoty, p-hodnota (ze cvičení 4 a 5)
+│   └── regression.py          přímka, testy, intervaly v bodě x0 (nový modul, úkoly)
+├── dataio/                    data, konfigurace, grafy (předvyplněné)
+│   ├── __init__.py
+│   ├── config_manager.py      dataclassy, load_config, validate_config
+│   ├── loader.py              data Diabetes a Longley, měření
+│   └── plotting.py            pás intervalů, rezidua a Q-Q graf, log–log graf
+├── utils/                     orchestrace pipeline (předvyplněné)
+│   ├── __init__.py
+│   ├── containers.py          přepravka dat mezi fázemi
+│   ├── library_check.py       kontrola funkcí spst_lib (fáze 9)
+│   └── reporting.py           bannery a hlášky [NENI HOTOVO], [CHYBA …]
+├── data/
+│   ├── measurement_runup_template.csv     skok a rozběh: šablona
+│   ├── measurement_runup_example.csv      skok a rozběh: syntetická ukázka
+│   ├── measurement_pendulum_template.csv  kyvadlo: šablona
+│   ├── measurement_pendulum_example.csv   kyvadlo: syntetická ukázka
+│   ├── make_example.py                    skript, který ukázky vyrobil
+│   └── own/                               vlastní měření (není v repozitáři)
+├── graphs/                    grafy z běhů pipeline
+│   └── .gitkeep
+├── test_cviceni_10.py
+└── test_data/
+    └── reference_cv10.npz     referenční hodnoty pro testy a fázi 9
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Soubor</th>
+<th>Obsah</th>
+<th>Úkol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>spst_lib/describe.py</code></td>
+<td><code>mean</code>, <code>var</code></td>
+<td>zkopírovat ze cvičení 2</td>
+</tr>
+<tr>
+<td><code>spst_lib/tables.py</code></td>
+<td><code>critical_value</code>, <code>p_value</code>; předvyplněné <code>distribution</code>, <code>quantile</code></td>
+<td>vložit dvě funkce ze cvičení 5 (<em>Předpoklad</em>)</td>
+</tr>
+<tr>
+<td><code>spst_lib/regression.py</code></td>
+<td><code>linregress</code>, <code>mean_interval</code>, <code>prediction_interval</code></td>
+<td>ano (bloky 1 a 2)</td>
+</tr>
+<tr>
+<td><code>src/multiple.py</code></td>
+<td><code>partial_f_test</code>; předvyplněné modely <code>statsmodels</code></td>
+<td>ano (blok 3)</td>
+</tr>
+<tr>
+<td><code>src/collinearity.py</code></td>
+<td><code>vif</code>; předvyplněné modely <code>statsmodels</code></td>
+<td>ano (blok 4)</td>
+</tr>
+<tr>
+<td><code>src/power_law.py</code></td>
+<td><code>slope_test</code>; předvyplněný log–log model a odhad <span class="arithmatex">\(g\)</span></td>
+<td>ano (blok 5)</td>
+</tr>
+<tr>
+<td><code>src/extensions.py</code></td>
+<td><code>working_hotelling</code>, <code>cooks_distance</code>, <code>breusch_pagan</code></td>
+<td>nepovinné (rozšiřující úkoly)</td>
+</tr>
+<tr>
+<td><code>src/analysis.py</code>, <code>src/diagnostics.py</code>, <code>src/coverage.py</code></td>
+<td>postup analýzy, diagnostika, simulace</td>
+<td>ne</td>
+</tr>
+<tr>
+<td><code>spst_lib/core.py</code></td>
+<td>přepravky výsledků</td>
+<td>ne</td>
+</tr>
+<tr>
+<td><code>dataio/</code>, <code>utils/</code>, <code>cviceni_10.py</code>, testy</td>
+<td>načtení dat, konfigurace, grafy, hlášky, kontrola knihovny</td>
+<td>ne</td>
+</tr>
+</tbody>
+</table>
+<p>Soubory <code>__init__.py</code> neupravujte. Neupravujte ani balíky <code>dataio/</code> a <code>utils/</code>, vstupní
+skript <code>cviceni_10.py</code> a testy.</p>
+<h2 id="instalace-a-spuštění">Instalace a spuštění<a class="headerlink" href="#instalace-a-spuštění" title="Permanent link">&para;</a></h2>
+<p>Windows (PowerShell), v adresáři cvičení:</p>
+<div class="highlight"><pre><span></span><code><span class="n">py</span> <span class="p">-</span><span class="n">3</span><span class="p">.</span><span class="n">12</span> <span class="n">-m</span> <span class="n">venv</span> <span class="p">.</span><span class="n">venv</span>
+<span class="p">.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">Activate</span><span class="p">.</span><span class="n">ps1</span>
+<span class="n">python</span> <span class="n">-m</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">-r</span> <span class="n">requirements</span><span class="p">.</span><span class="n">txt</span>
+<span class="n">python</span> <span class="n">cviceni_10</span><span class="p">.</span><span class="n">py</span>
+</code></pre></div>
+<p>Pokud PowerShell aktivaci zakáže, povolte skripty pro aktuálního uživatele příkazem
+<code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code>, nebo spouštějte interpret přímo:
+<code>.venv\Scripts\python cviceni_10.py</code>.</p>
+<p>Linux a macOS:</p>
+<div class="highlight"><pre><span></span><code>python3.12<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+<span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+python<span class="w"> </span>cviceni_10.py
+</code></pre></div>
+<p>Pipeline proběhne až do konce i s nedokončenými úkoly. Nedokončený úkol vypíše hlášku
+<code>[NENI HOTOVO] Úkol: …</code>; fáze, která funkci volá, a fáze na ní závislé se přeskočí
+(<code>[PRESKOCENO]</code>), nezávislé fáze pokračují. Výpočet, který potřebuje nedokončenou funkci,
+tedy neproběhne, dokud ji nedoplníte. Chyba v implementaci (jiná výjimka než
+<code>NotImplementedError</code>) se vypíše jako <code>[CHYBA IMPLEMENTACE] &lt;typ&gt;: &lt;zpráva&gt;</code>. Grafy se
+ukládají do <code>graphs/</code>. Čísla ve výpisu pipeline jsou s desetinnou tečkou (formát
+Pythonu), v grafech s desetinnou čárkou.</p>
+<h2 id="knihovna-spst-lib">Knihovna spst-lib<a class="headerlink" href="#knihovna-spst-lib" title="Permanent link">&para;</a></h2>
+<p>Princip knihovny <code>spst-lib</code> je popsán ve cvičení 2 a na stránce webu <em>Jak pracovat se
+šablonami a knihovnou spst-lib</em>. Toto cvičení volá dva moduly z předchozích cvičení
+a přidává jeden nový:</p>
+<table>
+<thead>
+<tr>
+<th>Modul</th>
+<th>Odkud</th>
+<th>Funkce, které cvičení volá</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>describe.py</code></td>
+<td>cvičení 2</td>
+<td><code>mean(x)</code><br><code>var(x, ddof=1)</code></td>
+</tr>
+<tr>
+<td><code>tables.py</code></td>
+<td>cvičení 4 a 5 (předvyplněná část jako ve cvičení 5)</td>
+<td><code>critical_value(dist, alpha, alternative, df)</code><br><code>p_value(dist, statistic, alternative, df)</code><br><code>quantile(dist, q, df)</code> (předvyplněná)</td>
+</tr>
+<tr>
+<td><code>regression.py</code></td>
+<td>nový</td>
+<td><code>linregress(x, y, alternative)</code><br><code>mean_interval(fit, x0, confidence_level, alternative)</code><br><code>prediction_interval(fit, x0, confidence_level, alternative)</code></td>
+</tr>
+</tbody>
+</table>
+<p>Moduly z předchozích cvičení jsou v šabloně jako stuby stejného tvaru; zkopírujte do nich
+své funkce (<em>Pokyny k vypracování</em>, <em>Předpoklad</em>). Cvičení potřebuje rozdělení t (testy
+koeficientů, intervaly) a F (F-test vnořených modelů), proto se funkce <code>p_value</code> kopíruje
+ze cvičení 5; verze ze cvičení 4 rozdělení F nezná.</p>
+<p>Funkce <code>linregress</code> má jméno, parametry a atributy výsledku jako
+<code>scipy.stats.linregress</code> (<code>slope</code>, <code>intercept</code>, <code>rvalue</code>, <code>pvalue</code>, <code>stderr</code>,
+<code>intercept_stderr</code>). Výsledek <code>LinregressResult</code> (přepravka v <code>spst_lib/core.py</code>) nese
+navíc p-hodnotu testu úseku (<code>intercept_pvalue</code>), reziduální směrodatnou odchylku <span class="arithmatex">\(s\)</span>
+(<code>residual_sd</code>), <span class="arithmatex">\(n\)</span>, <span class="arithmatex">\(\bar x\)</span> a <span class="arithmatex">\(S_{xx}\)</span> a má vlastnosti <code>df</code>, <code>rsquared</code>, <code>tvalue</code>
+a metodu <code>predict(x0)</code>. Rozdíl proti <code>scipy</code>: <code>scipy.stats.linregress</code> počítá p-hodnotu
+úseku jen oboustranně a nevrací <span class="arithmatex">\(s\)</span>; intervaly v bodě <span class="arithmatex">\(x_0\)</span> <code>scipy</code> nemá. Ve <code>statsmodels</code>
+je počítá <code>OLS(y, X).fit().get_prediction(x0).summary_frame(alpha)</code> (sloupce <code>mean_ci_*</code>
+a <code>obs_ci_*</code>), jen oboustranně. Intervaly vrací přepravka <code>ConfidenceInterval</code> (<code>low</code>,
+<code>high</code>); jednostranný interval má jednu mez nekonečnou.</p>
+<p>Pipeline počítá jednoduchou regresi vždy knihovnou <code>spst_lib</code>; záložní výpočet přes
+<code>scipy</code> není. Fáze 9 (<em>Kontrola knihovny</em>) spustí každou funkci knihovny na pevných
+vstupech uložených v <code>test_data/reference_cv10.npz</code> a porovná výsledek s hotovou funkcí:
+<code>mean</code> a <code>var</code> se <code>scipy.stats</code>, <code>linregress</code> se <code>scipy.stats.linregress</code> a s modelem
+<code>OLS</code> ze <code>statsmodels</code>, oboustranné intervaly s <code>get_prediction</code> ze <code>statsmodels</code>;
+jednostranné intervaly, jednostranné p-hodnoty úseku, <code>critical_value</code> a <code>p_value</code>
+s uloženými čísly. Intervaly dostanou regresi z uložených čísel, takže chyba v <code>linregress</code>
+se hlásí jen u ní. U každé funkce vypíše shodu, rozdíl nad tolerancí, nebo „není hotová“
+s textem úkolu, který chybí. Ve <code>spst_lib</code> se ze <code>scipy.stats</code> používají jen distribuční
+funkce a kvantily rozdělení (<code>cdf</code>, <code>sf</code>, <code>ppf</code>), nikoli hotová regrese.</p>
+<p>Vícenásobnou regresi (fáze 5) a modely dat Longley (fáze 6) počítá předvyplněný kód
+knihovnou <code>statsmodels</code>; úkolem je F-test a VIF, které z jejích výsledků vycházejí.
+Odhad více koeficientů vyžaduje maticový počet (sekce 5.5), který přesahuje rozsah
+cvičení; podstatné je umět výstup přečíst a vyložit.</p>
+<h2 id="teoretický-základ">Teoretický základ<a class="headerlink" href="#teoretický-základ" title="Permanent link">&para;</a></h2>
+<h3 id="51-model-a-metoda-nejmenších-čtverců">5.1 Model a metoda nejmenších čtverců<a class="headerlink" href="#51-model-a-metoda-nejmenších-čtverců" title="Permanent link">&para;</a></h3>
+<p>Pro <span class="arithmatex">\(n\)</span> dvojic <span class="arithmatex">\((x_i, y_i)\)</span> se předpokládá model</p>
+<div class="arithmatex">\[Y_i = \beta_0 + \beta_1 x_i + \varepsilon_i, \qquad \varepsilon_i \sim N(0;\ \sigma^2),\]</div>
+<p>kde náhodné složky <span class="arithmatex">\(\varepsilon_i\)</span> jsou nezávislé, <span class="arithmatex">\(\beta_0 + \beta_1 x\)</span> je střední
+hodnota <span class="arithmatex">\(Y\)</span> při dané hodnotě <span class="arithmatex">\(x\)</span>, <span class="arithmatex">\(\beta_1\)</span> je směrnice (průměrná změna <span class="arithmatex">\(Y\)</span> při zvětšení
+<span class="arithmatex">\(x\)</span> o jednotku) a <span class="arithmatex">\(\sigma\)</span> je směrodatná odchylka náhodné složky. Proměnná <span class="arithmatex">\(x\)</span>
+(vysvětlující, prediktor) se považuje za pevnou, změřenou bez chyby; náhodná je jen <span class="arithmatex">\(Y\)</span>
+(vysvětlovaná, odezva).</p>
+<p>Metoda nejmenších čtverců volí <span class="arithmatex">\(b_0\)</span>, <span class="arithmatex">\(b_1\)</span> tak, aby byl součet čtverců svislých
+odchylek bodů od přímky nejmenší. S označením</p>
+<div class="arithmatex">\[
+S_{xx} = \sum_{i=1}^{n} (x_i - \bar x)^2, \qquad
+S_{yy} = \sum_{i=1}^{n} (y_i - \bar y)^2, \qquad
+S_{xy} = \sum_{i=1}^{n} (x_i - \bar x)(y_i - \bar y)
+\]</div>
+<p>vychází</p>
+<div class="arithmatex">\[b_1 = \frac{S_{xy}}{S_{xx}}, \qquad b_0 = \bar y - b_1 \bar x.\]</div>
+<p>Při ručním výpočtu ze součtů se použije <span class="arithmatex">\(S_{xx} = \sum x_i^2 - \left(\sum x_i\right)^2/n\)</span>,
+<span class="arithmatex">\(S_{xy} = \sum x_i y_i - \sum x_i \sum y_i / n\)</span> a obdobně <span class="arithmatex">\(S_{yy}\)</span>. Přímka prochází
+bodem <span class="arithmatex">\((\bar x, \bar y)\)</span>. Rezidua <span class="arithmatex">\(e_i = y_i - \hat y_i\)</span>, kde <span class="arithmatex">\(\hat y_i = b_0 + b_1 x_i\)</span>,
+mají nulový součet a jejich součet čtverců je</p>
+<div class="arithmatex">\[\mathrm{SSE} = \sum_{i=1}^{n} e_i^2 = S_{yy} - b_1 S_{xy}, \qquad s = \sqrt{\frac{\mathrm{SSE}}{n-2}}.\]</div>
+<p>Reziduální směrodatná odchylka <span class="arithmatex">\(s\)</span> odhaduje <span class="arithmatex">\(\sigma\)</span>; dva stupně volnosti se spotřebují
+na odhad <span class="arithmatex">\(b_0\)</span> a <span class="arithmatex">\(b_1\)</span>. Regrese není symetrická: přímka <span class="arithmatex">\(y\)</span> na <span class="arithmatex">\(x\)</span> minimalizuje svislé
+odchylky, přímka <span class="arithmatex">\(x\)</span> na <span class="arithmatex">\(y\)</span> vodorovné a obecně jde o jiné přímky. Korelační koeficient
+ze cvičení 9 je symetrický.</p>
+<p><strong>Předpoklady modelu:</strong> (1) střední hodnota <span class="arithmatex">\(Y\)</span> závisí na <span class="arithmatex">\(x\)</span> lineárně, (2) pozorování
+jsou nezávislá, (3) náhodné složky mají normální rozdělení a (4) stejný rozptyl
+<span class="arithmatex">\(\sigma^2\)</span> pro všechna <span class="arithmatex">\(x\)</span> (homoskedasticita). Ověřují se z reziduí (sekce 5.4).</p>
+<h4 id="odvození-metoda-nejmenších-čtverců">Odvození: metoda nejmenších čtverců<a class="headerlink" href="#odvození-metoda-nejmenších-čtverců" title="Permanent link">&para;</a></h4>
+<p>Předpoklady: <span class="arithmatex">\(n \ge 3\)</span> dvojic <span class="arithmatex">\((x_i, y_i)\)</span>, mezi hodnotami <span class="arithmatex">\(x_i\)</span> aspoň dvě různé, takže
+<span class="arithmatex">\(S_{xx} &gt; 0\)</span>. Pro výpočet <span class="arithmatex">\(b_0\)</span> a <span class="arithmatex">\(b_1\)</span> se rozdělení náhodné složky nepředpokládá;
+normální rozdělení potřebují až testy a intervaly (sekce 5.2 a 5.3). Bez důkazu se
+přebírá, že za předpokladů (1), (2) a (4) je střední hodnota <span class="arithmatex">\(\mathrm{SSE}\)</span> rovna
+<span class="arithmatex">\((n - 2)\,\sigma^2\)</span> (krok 7).</p>
+<p><strong>Krok 1.</strong> Součet čtverců svislých odchylek bodů od přímky <span class="arithmatex">\(b_0 + b_1 x\)</span> je funkcí dvou
+neznámých:</p>
+<div class="arithmatex">\[S(b_0, b_1) = \sum_{i=1}^{n} (y_i - b_0 - b_1 x_i)^2.\]</div>
+<p><strong>Krok 2.</strong> V minimu jsou obě parciální derivace nulové:</p>
+<div class="arithmatex">\[
+\frac{\partial S}{\partial b_0} = -2 \sum_{i=1}^{n} (y_i - b_0 - b_1 x_i) = 0, \qquad
+\frac{\partial S}{\partial b_1} = -2 \sum_{i=1}^{n} x_i (y_i - b_0 - b_1 x_i) = 0.
+\]</div>
+<p><strong>Krok 3.</strong> Po vydělení <span class="arithmatex">\(-2\)</span> a roznásobení vzniknou normální rovnice, dvě lineární
+rovnice pro <span class="arithmatex">\(b_0\)</span> a <span class="arithmatex">\(b_1\)</span>:</p>
+<div class="arithmatex">\[
+n\,b_0 + b_1 \sum x_i = \sum y_i, \qquad
+b_0 \sum x_i + b_1 \sum x_i^2 = \sum x_i y_i.
+\]</div>
+<p><strong>Krok 4.</strong> První rovnice vydělená <span class="arithmatex">\(n\)</span> dává <span class="arithmatex">\(\bar y = b_0 + b_1 \bar x\)</span>: přímka prochází
+bodem <span class="arithmatex">\((\bar x, \bar y)\)</span> a</p>
+<div class="arithmatex">\[b_0 = \bar y - b_1 \bar x.\]</div>
+<p><strong>Krok 5.</strong> Po dosazení <span class="arithmatex">\(b_0\)</span> do druhé rovnice a úpravě pomocí <span class="arithmatex">\(\sum x_i = n \bar x\)</span>
+a <span class="arithmatex">\(\sum y_i = n \bar y\)</span> zůstane</p>
+<div class="arithmatex">\[b_1 \left(\sum x_i^2 - n \bar x^2\right) = \sum x_i y_i - n \bar x \bar y.\]</div>
+<p>Závorka vlevo je <span class="arithmatex">\(S_{xx}\)</span> a pravá strana <span class="arithmatex">\(S_{xy}\)</span> (vzorce pro ruční výpočet výše), tedy
+<span class="arithmatex">\(b_1 = S_{xy}/S_{xx}\)</span>.</p>
+<p><strong>Krok 6.</strong> Nalezený bod je minimum. Druhé parciální derivace jsou
+<span class="arithmatex">\(\partial^2 S/\partial b_0^2 = 2n\)</span>, <span class="arithmatex">\(\partial^2 S/\partial b_1^2 = 2 \sum x_i^2\)</span>
+a <span class="arithmatex">\(\partial^2 S/(\partial b_0\, \partial b_1) = 2 \sum x_i\)</span>, jejich determinant je</p>
+<div class="arithmatex">\[2n \cdot 2 \sum x_i^2 - \left(2 \sum x_i\right)^2 = 4n\, S_{xx} &gt; 0,\]</div>
+<p>takže <span class="arithmatex">\(S\)</span> je ryze konvexní kvadratická funkce s jediným minimem.</p>
+<p><strong>Krok 7.</strong> Rovnice z kroku 2 říkají, že rezidua <span class="arithmatex">\(e_i = y_i - b_0 - b_1 x_i\)</span> splňují
+dvě lineární podmínky:</p>
+<div class="arithmatex">\[\sum_{i=1}^{n} e_i = 0, \qquad \sum_{i=1}^{n} x_i e_i = 0.\]</div>
+<p>Volně se proto mění jen <span class="arithmatex">\(n - 2\)</span> reziduí, podobně jako se u výběrového rozptylu kvůli
+jediné podmínce <span class="arithmatex">\(\sum (x_i - \bar x) = 0\)</span> volně mění jen <span class="arithmatex">\(n - 1\)</span> odchylek (viz cvičení 1,
+výběrový rozptyl). Protože střední hodnota <span class="arithmatex">\(\mathrm{SSE}\)</span> je <span class="arithmatex">\((n - 2)\,\sigma^2\)</span>, je
+<span class="arithmatex">\(s^2 = \mathrm{SSE}/(n - 2)\)</span> nestranný odhad <span class="arithmatex">\(\sigma^2\)</span>; dva stupně volnosti se spotřebují
+na odhad dvou parametrů <span class="arithmatex">\(b_0\)</span> a <span class="arithmatex">\(b_1\)</span>.</p>
+<p>Koeficienty <span class="arithmatex">\(b_0\)</span>, <span class="arithmatex">\(b_1\)</span> a reziduální směrodatnou odchylku <span class="arithmatex">\(s\)</span> počítá úkol 1 (funkce
+<code>linregress</code>); <span class="arithmatex">\(n - 2\)</span> stupňů volnosti používají testy koeficientů (sekce 5.2)
+a intervaly (sekce 5.3).</p>
+<h3 id="52-testy-koeficientů-a-koeficient-determinace">5.2 Testy koeficientů a koeficient determinace<a class="headerlink" href="#52-testy-koeficientů-a-koeficient-determinace" title="Permanent link">&para;</a></h3>
+<p>Směrodatné chyby odhadů jsou</p>
+<div class="arithmatex">\[
+\mathrm{SE}(b_1) = \frac{s}{\sqrt{S_{xx}}}, \qquad
+\mathrm{SE}(b_0) = s\sqrt{\frac{1}{n} + \frac{\bar x^2}{S_{xx}}}.
+\]</div>
+<p>Test <span class="arithmatex">\(H_0\colon \beta_1 = 0\)</span> (střední hodnota <span class="arithmatex">\(Y\)</span> na <span class="arithmatex">\(x\)</span> nezávisí) používá statistiku</p>
+<div class="arithmatex">\[t = \frac{b_1}{\mathrm{SE}(b_1)}, \qquad \mathrm{df} = n - 2,\]</div>
+<p>která má při platné nulové hypotéze rozdělení <span class="arithmatex">\(t(n-2)\)</span>. Kritický obor a p-hodnota se
+určí jako u t-testů ve cvičení 4: oboustranně <span class="arithmatex">\(\lvert t \rvert \ge t_{1-\alpha/2}(n-2)\)</span>,
+pro alternativu <span class="arithmatex">\(\beta_1 &gt; 0\)</span> (<code>greater</code>) <span class="arithmatex">\(t \ge t_{1-\alpha}(n-2)\)</span>, pro <span class="arithmatex">\(\beta_1 &lt; 0\)</span>
+(<code>less</code>) <span class="arithmatex">\(t \le -t_{1-\alpha}(n-2)\)</span>. Obecně se hypotéza <span class="arithmatex">\(H_0\colon \beta_1 = \beta_{1,0}\)</span>
+testuje statistikou <span class="arithmatex">\(t = (b_1 - \beta_{1,0})/\mathrm{SE}(b_1)\)</span> (sekce 5.7) a interval
+spolehlivosti pro <span class="arithmatex">\(\beta_1\)</span> je <span class="arithmatex">\(b_1 \pm t_{1-\alpha/2}(n-2)\,\mathrm{SE}(b_1)\)</span>. Test
+úseku <span class="arithmatex">\(H_0\colon \beta_0 = 0\)</span> používá <span class="arithmatex">\(b_0/\mathrm{SE}(b_0)\)</span>; úsek je střední hodnota <span class="arithmatex">\(Y\)</span>
+při <span class="arithmatex">\(x = 0\)</span>, a pokud nula leží daleko od naměřených <span class="arithmatex">\(x\)</span>, jeho test nemá věcný smysl.</p>
+<p><strong>Koeficient determinace</strong> je podíl variability <span class="arithmatex">\(y\)</span> popsaný přímkou:</p>
+<div class="arithmatex">\[R^2 = 1 - \frac{\mathrm{SSE}}{S_{yy}}.\]</div>
+<p>V jednoduché regresi platí <span class="arithmatex">\(R^2 = r^2\)</span>, kde <span class="arithmatex">\(r\)</span> je Pearsonův korelační koeficient ze
+cvičení 9, a statistika <span class="arithmatex">\(t\)</span> testu <span class="arithmatex">\(\beta_1 = 0\)</span> je táž jako u testu <span class="arithmatex">\(\rho = 0\)</span>. Korelace
+popisuje sílu a směr lineárního vztahu; regrese navíc dává jeho velikost v jednotkách
+(<span class="arithmatex">\(b_1\)</span>) a předpověď <span class="arithmatex">\(y\)</span>.</p>
+<blockquote>
+<p><strong>Statisticky významná směrnice neznamená přesnou předpověď.</strong> V datech Diabetes
+(sekce <em>Lokální testování</em>) je p-hodnota testu směrnice řádově <span class="arithmatex">\(10^{-42}\)</span>, přímka
+přitom popisuje jen asi třetinu variability progrese (<span class="arithmatex">\(R^2\)</span>). Malá p-hodnota říká, že
+směrnice není nulová; jak dobře přímka předpovídá jednotlivé hodnoty, popisuje <span class="arithmatex">\(s\)</span>
+a predikční interval (sekce 5.3).</p>
+</blockquote>
+<h3 id="53-interval-spolehlivosti-a-predikční-interval">5.3 Interval spolehlivosti a predikční interval<a class="headerlink" href="#53-interval-spolehlivosti-a-predikční-interval" title="Permanent link">&para;</a></h3>
+<p>V bodě <span class="arithmatex">\(x_0\)</span> je odhad <span class="arithmatex">\(\hat y_0 = b_0 + b_1 x_0\)</span>. Lze se ptát na dvě různé věci:</p>
+<ul>
+<li><strong>interval spolehlivosti pro střední hodnotu</strong> <span class="arithmatex">\(\beta_0 + \beta_1 x_0\)</span> (průměr <span class="arithmatex">\(Y\)</span>
+  všech objektů s hodnotou <span class="arithmatex">\(x_0\)</span>),</li>
+<li><strong>predikční interval</strong> pro jedno nové pozorování <span class="arithmatex">\(Y_0\)</span> v bodě <span class="arithmatex">\(x_0\)</span>.</li>
+</ul>
+<p>Interval spolehlivosti pro střední hodnotu je</p>
+<div class="arithmatex">\[\hat y_0 \pm t_{1-\alpha/2}(n-2)\cdot s\sqrt{\frac{1}{n} + \frac{(x_0 - \bar x)^2}{S_{xx}}},\]</div>
+<p>predikční interval</p>
+<div class="arithmatex">\[\hat y_0 \pm t_{1-\alpha/2}(n-2)\cdot s\sqrt{1 + \frac{1}{n} + \frac{(x_0 - \bar x)^2}{S_{xx}}}.\]</div>
+<p>Jednička pod odmocninou predikčního intervalu odpovídá rozptylu <span class="arithmatex">\(\sigma^2\)</span> nového
+pozorování kolem přímky. S rostoucím <span class="arithmatex">\(n\)</span> se interval pro střední hodnotu zužuje k nule,
+predikční interval se blíží <span class="arithmatex">\(\hat y_0 \pm z_{1-\alpha/2}\,\sigma\)</span> a pod tuto šířku
+neklesne. Oba intervaly jsou nejužší v bodě <span class="arithmatex">\(x_0 = \bar x\)</span> a směrem od něj se rozšiřují;
+pro všechna <span class="arithmatex">\(x\)</span> tvoří v grafu pás ohraničený dvěma hyperbolami (<code>graphs/band_*.png</code>).
+Jednostranný interval se spolehlivostí <span class="arithmatex">\(1 - \alpha\)</span> má jednu mez nekonečnou a v druhé
+kvantil <span class="arithmatex">\(t_{1-\alpha}(n-2)\)</span>: <code>greater</code> dává <span class="arithmatex">\((\hat y_0 - t_{1-\alpha}\,\mathrm{SE};\ \infty)\)</span>,
+<code>less</code> dává <span class="arithmatex">\((-\infty;\ \hat y_0 + t_{1-\alpha}\,\mathrm{SE})\)</span>. Predikční interval
+předpokládá normální rozdělení náhodné složky přímo, nejen přibližně jako testy
+koeficientů pro velké <span class="arithmatex">\(n\)</span>.</p>
+<p><strong>Extrapolace.</strong> Bod <span class="arithmatex">\(x_0\)</span> mimo rozsah naměřených <span class="arithmatex">\(x\)</span> vyžaduje předpoklad, že přímka
+platí i tam, kde nic naměřeno nebylo. Vzorce intervalů tento předpoklad neověřují:
+rozšíření pásu vyjadřuje jen nejistotu odhadu <span class="arithmatex">\(b_0\)</span> a <span class="arithmatex">\(b_1\)</span>, ne chybu tvaru modelu.
+Pipeline extrapolaci ve fázi 3 vyznačí a v grafu ji zobrazí šedě.</p>
+<p><strong>Simulace pokrytí (fáze 8)</strong> opakuje celé měření z modelu se známými <span class="arithmatex">\(\beta_0\)</span>,
+<span class="arithmatex">\(\beta_1\)</span> a <span class="arithmatex">\(\sigma\)</span> a počítá, jak často interval obsahuje cíl. Interval pro střední
+hodnotu obsahuje <span class="arithmatex">\(\beta_0 + \beta_1 x_0\)</span> a predikční interval nové pozorování přibližně
+v podílu odpovídajícím spolehlivosti; interval pro střední hodnotu obsahuje nové
+pozorování výrazně méně často. Odchylka podílu od spolehlivosti se posuzuje v násobcích
+Monte Carlo chyby <span class="arithmatex">\(\sqrt{p(1-p)/N}\)</span>, kde <span class="arithmatex">\(N\)</span> je počet opakování.</p>
+<h3 id="54-diagnostika-reziduí">5.4 Diagnostika reziduí<a class="headerlink" href="#54-diagnostika-reziduí" title="Permanent link">&para;</a></h3>
+<p>Předpoklady modelu se posuzují z reziduí, nejdřív graficky (<code>graphs/residuals_*.png</code>):</p>
+<ul>
+<li><strong>rezidua proti <span class="arithmatex">\(\hat y\)</span>:</strong> body mají tvořit vodorovný pás kolem nuly bez struktury.
+  Oblouk znamená nelineární vztah, rozšiřující se „trychtýř“ rozptyl rostoucí s <span class="arithmatex">\(\hat y\)</span>
+  (heteroskedasticitu), několik vzdálených bodů odlehlá pozorování;</li>
+<li><strong>Q-Q graf reziduí:</strong> body mají ležet přibližně na přímce; zakřivené konce znamenají
+  těžké nebo lehké chvosty, prohnutí šikmost.</li>
+</ul>
+<p>Pipeline graf doplňuje testy: Shapirův–Wilkův test normality reziduí a Breuschův–Paganův
+test homoskedasticity (v Koenkerově variantě; statistika <span class="arithmatex">\(\mathrm{LM} = n R^2\)</span> pomocné
+regrese <span class="arithmatex">\(e_i^2\)</span> na <span class="arithmatex">\(x_i\)</span> má při <span class="arithmatex">\(H_0\)</span> přibližně rozdělení <span class="arithmatex">\(\chi^2(1)\)</span>). Vypisuje také
+počet reziduí s <span class="arithmatex">\(\lvert e_i \rvert &gt; 2s\)</span>; při normálním rozdělení jich je přibližně 5 %.
+Nezamítnutí <span class="arithmatex">\(H_0\)</span> předpoklad nedokazuje; při velkém <span class="arithmatex">\(n\)</span> naopak testy zamítnou i odchylku,
+která výsledek prakticky neovlivní. Rozhoduje proto graf spolu s testem.</p>
+<p>Nezávislost se z reziduí jednoduché regrese obvykle posoudit nedá; vyplývá z plánu
+měření (sekce <em>Měření</em>). Při porušení předpokladů pomáhá transformace (logaritmus,
+sekce 5.7), jiný tvar modelu nebo robustní směrodatné chyby; to přesahuje rozsah
+cvičení.</p>
+<h3 id="55-vícenásobná-regrese-a-kategorický-prediktor">5.5 Vícenásobná regrese a kategorický prediktor<a class="headerlink" href="#55-vícenásobná-regrese-a-kategorický-prediktor" title="Permanent link">&para;</a></h3>
+<p>Model s <span class="arithmatex">\(k\)</span> prediktory</p>
+<div class="arithmatex">\[Y_i = \beta_0 + \beta_1 x_{i1} + \dots + \beta_k x_{ik} + \varepsilon_i\]</div>
+<p>se odhaduje stejnou metodou nejmenších čtverců; výpočet vyžaduje maticový počet
+a v praxi se provádí softwarem (zde <code>statsmodels.formula.api.ols</code>). Koeficient <span class="arithmatex">\(b_j\)</span> je
+průměrná změna <span class="arithmatex">\(Y\)</span> při zvětšení <span class="arithmatex">\(x_j\)</span> o jednotku <strong>při stejných hodnotách ostatních
+prediktorů</strong>; proto se zpravidla liší od směrnice jednoduché regrese <span class="arithmatex">\(Y\)</span> na <span class="arithmatex">\(x_j\)</span>.
+Reziduální stupně volnosti jsou <span class="arithmatex">\(n - k - 1\)</span> a každý koeficient se testuje t-testem
+<span class="arithmatex">\(b_j/\mathrm{SE}(b_j)\)</span> jako v sekci 5.2 (výpis <code>summary()</code>). Koeficient determinace
+přidáním prediktoru nikdy neklesne, proto se modely s různým počtem prediktorů porovnávají
+upraveným koeficientem</p>
+<div class="arithmatex">\[R^2_{\mathrm{adj}} = 1 - (1 - R^2)\,\frac{n - 1}{n - k - 1}\]</div>
+<p>nebo F-testem.</p>
+<p><strong>Kategorický prediktor</strong> (pohlaví, druh, skupina) se do modelu nezadává jako číslo
+kódu. Pro kategorii s <span class="arithmatex">\(m\)</span> úrovněmi se vytvoří <span class="arithmatex">\(m - 1\)</span> umělých (dummy) proměnných
+s hodnotami 0 a 1; úroveň bez vlastní proměnné je referenční. V datech Diabetes má
+pohlaví kódy 1 a 2 a zápis <code>C(sex)</code> ve vzorci modelu vytvoří proměnnou <code>C(sex)[T.2.0]</code>
+rovnou 1 pro kód 2 a 0 pro kód 1. Její koeficient je rozdíl středních hodnot <span class="arithmatex">\(Y\)</span> mezi
+kódem 2 a kódem 1 <strong>při stejných hodnotách ostatních prediktorů</strong>. Takový rozdíl se může
+lišit od prostého rozdílu průměrů skupin, a to i znaménkem (fáze 5).</p>
+<p><strong>F-test vnořených modelů.</strong> Menší model (reziduální součet čtverců <span class="arithmatex">\(\mathrm{SSE}_r\)</span>,
+<span class="arithmatex">\(\mathrm{df}_r\)</span> stupňů volnosti) je vnořený do většího (<span class="arithmatex">\(\mathrm{SSE}_f\)</span>, <span class="arithmatex">\(\mathrm{df}_f\)</span>),
+pokud vznikne vypuštěním <span class="arithmatex">\(q = \mathrm{df}_r - \mathrm{df}_f\)</span> prediktorů. Hypotéza
+<span class="arithmatex">\(H_0\)</span>: koeficienty všech přidaných prediktorů jsou nulové, se testuje statistikou</p>
+<div class="arithmatex">\[F = \frac{(\mathrm{SSE}_r - \mathrm{SSE}_f)/q}{\mathrm{SSE}_f/\mathrm{df}_f},\]</div>
+<p>která má při <span class="arithmatex">\(H_0\)</span> rozdělení <span class="arithmatex">\(F(q;\ \mathrm{df}_f)\)</span>. Test je pravostranný: velký pokles
+SSE svědčí proti <span class="arithmatex">\(H_0\)</span>. Při jediném přidaném prediktoru (<span class="arithmatex">\(q = 1\)</span>) je <span class="arithmatex">\(F = t^2\)</span> jeho
+t-testu ve větším modelu a oba testy dávají tutéž p-hodnotu. F-test je nutný pro
+kategorii s více úrovněmi nebo pro skupinu prediktorů posuzovanou najednou.</p>
+<h3 id="56-kolinearita-a-inflační-faktor-rozptylu">5.6 Kolinearita a inflační faktor rozptylu<a class="headerlink" href="#56-kolinearita-a-inflační-faktor-rozptylu" title="Permanent link">&para;</a></h3>
+<p>Prediktory, které spolu silně lineárně souvisejí, nesou téměř tutéž informaci; model pak
+nedokáže oddělit jejich vliv. Odhady koeficientů mají velké směrodatné chyby, mohou mít
+nečekané znaménko a výrazně se mění při přidání nebo odebrání prediktoru, přestože model
+jako celek data popisuje dobře. Míru kolinearity <span class="arithmatex">\(j\)</span>-tého prediktoru udává inflační faktor
+rozptylu</p>
+<div class="arithmatex">\[\mathrm{VIF}_j = \frac{1}{1 - R_j^2},\]</div>
+<p>kde <span class="arithmatex">\(R_j^2\)</span> je koeficient determinace pomocné regrese <span class="arithmatex">\(x_j\)</span> na všech ostatních
+prediktorech. Směrodatná chyba <span class="arithmatex">\(b_j\)</span> je <span class="arithmatex">\(\sqrt{\mathrm{VIF}_j}\)</span>krát větší, než by byla
+při nekorelovaných prediktorech. Bez kolinearity je <span class="arithmatex">\(\mathrm{VIF}_j = 1\)</span>; hranice 10
+(odpovídá <span class="arithmatex">\(R_j^2 = 0{,}9\)</span>) je konvence, někdy se používá přísnější 5. Párová korelační
+matice kolinearitu nemusí odhalit, pokud prediktor závisí na kombinaci několika
+ostatních. Kolinearita se řeší vypuštěním nebo sloučením prediktorů nebo plánem, ve
+kterém se prediktory mění nezávisle; pro předpověď uvnitř rozsahu dat model použít lze.
+Fáze 6 ukazuje kolinearitu na ekonomických datech Longley.</p>
+<h3 id="57-mocninný-vztah-a-loglog-přímka">5.7 Mocninný vztah a log–log přímka<a class="headerlink" href="#57-mocninný-vztah-a-loglog-přímka" title="Permanent link">&para;</a></h3>
+<p>Vztah <span class="arithmatex">\(y = a\,x^b\)</span> s kladnými <span class="arithmatex">\(x\)</span>, <span class="arithmatex">\(y\)</span> a <span class="arithmatex">\(a\)</span> se logaritmováním převede na přímku</p>
+<div class="arithmatex">\[\ln y = \ln a + b \ln x,\]</div>
+<p>kterou lze proložit jako v sekci 5.1 na dvojicích <span class="arithmatex">\((\ln x_i, \ln y_i)\)</span>: směrnice je
+exponent <span class="arithmatex">\(b\)</span>, úsek <span class="arithmatex">\(\ln a\)</span>. Logaritmický model předpokládá, že náhodná složka působí
+na <span class="arithmatex">\(y\)</span> násobně (relativní chyba), a <span class="arithmatex">\(R^2\)</span> se týká logaritmů, ne původních hodnot. Zpětná
+transformace <span class="arithmatex">\(e^{\hat{\ln y}}\)</span> odhaduje medián <span class="arithmatex">\(y\)</span>, nikoli střední hodnotu.</p>
+<p><strong>Matematické kyvadlo.</strong> Pro malé výchylky je perioda kyvadla délky <span class="arithmatex">\(L\)</span> rovna
+<span class="arithmatex">\(T = 2\pi\sqrt{L/g}\)</span>, tj.</p>
+<div class="arithmatex">\[\ln T = \ln\frac{2\pi}{\sqrt g} + 0{,}5\,\ln L.\]</div>
+<p>Teorie předpovídá směrnici 0,5. Hypotéza <span class="arithmatex">\(H_0\colon \beta_1 = 0{,}5\)</span> se testuje
+statistikou <span class="arithmatex">\(t = (b_1 - 0{,}5)/\mathrm{SE}(b_1)\)</span> s <span class="arithmatex">\(n - 2\)</span> stupni volnosti; nezamítnutí
+znamená, že data jsou s teorií v souladu, ne že ji dokazují. Tíhové zrychlení plyne
+z úseku: <span class="arithmatex">\(g = (2\pi)^2 e^{-2 b_0}\)</span>. Pokud se směrnice pevně zvolí 0,5, je odhad úseku
+metodou nejmenších čtverců průměr hodnot <span class="arithmatex">\(\ln T_i - 0{,}5 \ln L_i\)</span>; fáze 7 vypisuje <span class="arithmatex">\(g\)</span>
+z volné přímky i z přímky s pevnou směrnicí. Pro <span class="arithmatex">\(g = 9{,}81\)</span> m/s² je <span class="arithmatex">\(2\pi/\sqrt g =
+2{,}006\)</span> s/m<span class="arithmatex">\(^{1/2}\)</span>, tedy <span class="arithmatex">\(T \approx 2\sqrt{L}\)</span> s délkou v metrech a periodou
+v sekundách.</p>
+<p>Vzorec platí přesně jen pro malé výchylky; při výchylce 10° je skutečná perioda delší
+přibližně o 0,2 %. Délka <span class="arithmatex">\(L\)</span> se měří od bodu závěsu do těžiště závaží. Přímka <span class="arithmatex">\(T\)</span>
+proti <span class="arithmatex">\(L\)</span> (bez logaritmů) má na stejných datech také vysoké <span class="arithmatex">\(R^2\)</span>, rezidua ale tvoří
+oblouk a předpovědi mimo naměřený rozsah jsou systematicky chybné (experiment
+v <em>Pokynech k vypracování</em>).</p>
+<h3 id="58-přehled">5.8 Přehled<a class="headerlink" href="#58-přehled" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Otázka</th>
+<th>Nástroj</th>
+<th>Předpoklady a jejich ověření</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>závisí <span class="arithmatex">\(Y\)</span> na <span class="arithmatex">\(x\)</span>, o kolik se změní</td>
+<td>přímka, t-test a interval pro <span class="arithmatex">\(\beta_1\)</span></td>
+<td>linearita, nezávislost, normalita, konstantní rozptyl (graf reziduí, Q-Q graf, testy)</td>
+</tr>
+<tr>
+<td>jak silný je lineární vztah</td>
+<td><span class="arithmatex">\(R^2 = r^2\)</span></td>
+<td>jako výše; <span class="arithmatex">\(R^2\)</span> neříká nic o tvaru vztahu</td>
+</tr>
+<tr>
+<td>průměr <span class="arithmatex">\(Y\)</span> v bodě <span class="arithmatex">\(x_0\)</span></td>
+<td>interval spolehlivosti pro střední hodnotu</td>
+<td>jako výše; <span class="arithmatex">\(x_0\)</span> uvnitř naměřeného rozsahu</td>
+</tr>
+<tr>
+<td>jedno nové pozorování v bodě <span class="arithmatex">\(x_0\)</span></td>
+<td>predikční interval</td>
+<td>jako výše, normalita přímo; <span class="arithmatex">\(x_0\)</span> uvnitř rozsahu</td>
+</tr>
+<tr>
+<td>vliv prediktoru při stejných ostatních</td>
+<td>vícenásobná regrese, t-test koeficientu</td>
+<td>jako výše; bez silné kolinearity (VIF)</td>
+</tr>
+<tr>
+<td>přispívá skupina prediktorů nebo kategorie</td>
+<td>F-test vnořených modelů</td>
+<td>jako výše</td>
+</tr>
+<tr>
+<td>mocninný vztah <span class="arithmatex">\(y = a\,x^b\)</span></td>
+<td>přímka v logaritmech, test exponentu</td>
+<td>předpoklady pro logaritmy; násobná chyba</td>
+</tr>
+</tbody>
+</table>
+<p>Výsledek se uvádí s odhadem, intervalem spolehlivosti, p-hodnotou a grafem s přímkou
+a rezidui. Nezamítnutí <span class="arithmatex">\(H_0\)</span> se formuluje „<span class="arithmatex">\(H_0\)</span> nezamítáme“, nikdy „<span class="arithmatex">\(Y\)</span> na <span class="arithmatex">\(x\)</span>
+nezávisí“. Regrese stejně jako korelace neprokazuje příčinnou souvislost, pokud hodnoty
+<span class="arithmatex">\(x\)</span> nebyly řízené pokusem.</p>
+<h2 id="měření">Měření<a class="headerlink" href="#měření" title="Permanent link">&para;</a></h2>
+<p>Ke cvičení patří měření s řízenou vysvětlující proměnnou: délka skoku do dálky podle
+délky rozběhu. Měří se na praktické výuce v týdnu před cvičením a naměřené hodnoty
+přinesete zapsané v šabloně CSV. Pokud data nepřinesete, na začátku cvičení proběhne
+náhradní měření: perioda kyvadla podle jeho délky. Skok do dálky ve třídě změřit nelze,
+proto má náhradní měření jiné veličiny a vlastní šablonu. Měření kyvadla se ve fázi 7
+použije i tehdy, když máte data skoku. Obecné zásady (souhlas měřené osoby, anonymizace,
+kvalita a zápis dat) uvádí stránka webu předmětu <em>Praktická měření v průběhu semestru</em>.</p>
+<p>Měří se jen osoby, které s měřením souhlasí. Do souboru se zapisuje jen pořadové číslo
+měření, žádná jména ani jiné údaje, podle kterých lze osobu určit. Naměřená data se
+nenahrávají do repozitáře ani jinam.</p>
+<h3 id="délka-skoku-podle-délky-rozběhu-praxe">Délka skoku podle délky rozběhu (praxe)<a class="headerlink" href="#délka-skoku-podle-délky-rozběhu-praxe" title="Permanent link">&para;</a></h3>
+<p><strong>Otázka a hypotézy (předem).</strong> Otázka zní: <em>Prodlužuje delší rozběh skok do dálky,
+a o kolik centimetrů na metr rozběhu?</em> Delší rozběh dovolí vyšší rychlost při odrazu,
+očekává se proto kladná směrnice: <span class="arithmatex">\(H_0\colon \beta_1 = 0\)</span>, <span class="arithmatex">\(H_1\colon \beta_1 &gt; 0\)</span>
+(<code>greater</code>). Velikost účinku popisuje odhad <span class="arithmatex">\(b_1\)</span> v cm/m s intervalem spolehlivosti.
+Směr se zapíše před měřením a nevolí se podle naměřených dat.</p>
+<p><strong>Měření na praxi.</strong> Jeden dobrovolník (skokan) na skupinu skáče z rozběhu dlouhého
+0, 2, 4, 6 a 8 m, z každé délky třikrát; celkem 15 skoků. Délka rozběhu je řízená
+proměnná: volí ji plán měření, ne skokan.</p>
+<ul>
+<li>Pomůcky: doskočiště s pískem, pásmo (alespoň 10 m), vyznačená odrazová čára, kužely
+  nebo značky na startu rozběhu ve vzdálenostech 2, 4, 6 a 8 m od odrazové čáry, hrábě.</li>
+<li><strong>Pořadí skoků</strong> se před měřením rozlosuje (15 lístků s délkami rozběhu, každá
+  třikrát), aby únava ani zlepšování během měření nezávisely na délce rozběhu.</li>
+<li><strong>Skok:</strong> skokan vybíhá od značky a odráží se jednonož z odrazové čáry; při rozběhu
+  0 m se odráží jednonož z postoje u čáry. Měří se kolmo od odrazové čáry k nejbližší
+  stopě v doskočišti s rozlišením 1 cm. Přešlap čáry je neplatný pokus, skok se
+  opakuje; zapisují se jen platné skoky.</li>
+<li>Mezi skoky je odpočinek; před měřením se skokan rozcvičí. Skáče se jen na suchém,
+  neklouzavém povrchu do zrytého písku.</li>
+<li>K datům si poznamenejte podmínky: povrch rozběhu, obuv, vítr a měřidlo.</li>
+</ul>
+<p><strong>Náhradní měření na hodině (15 minut).</strong> Perioda kyvadla (podsekce níže); skok
+s rozběhem ve třídě změřit nelze.</p>
+<p><strong>Jednotky a očekávaný rozsah.</strong> Délka rozběhu v metrech (jen hodnoty 0, 2, 4, 6, 8),
+skok v centimetrech (celá čísla). Skok pod 100 cm nebo nad 600 cm před zápisem ověřte.</p>
+<p><strong>Zdroje chyb.</strong> Odraz před čárou (měří se od čáry, ne od místa odrazu, skok se tak
+zkrátí), odečet stopy, únava a rozcvičení během měření, vítr. Skoky jednoho skokana
+popisují jen jeho; spojení skoků několika skokanů do jednoho souboru porušuje
+nezávislost (skoky téhož skokana jsou si podobnější) a rozdíly mezi skokany zvětší
+rozptyl. Skokana by bylo možné zařadit jako kategorický prediktor (sekce 5.5); pipeline
+pracuje s jedním souborem dvojic. Vztah nemusí být lineární v celém rozsahu: od určité
+délky rozběhu se skok už neprodlužuje.</p>
+<p><strong>Alternativní způsoby měření.</strong> Videozáznam doskočiště s měřítkem; odrazové pásmo
+místo čáry (měří se od skutečného místa odrazu).</p>
+<p><strong>Zápis:</strong> <code>data/measurement_runup_template.csv</code>, jeden řádek na skok:</p>
+<table>
+<thead>
+<tr>
+<th>Sloupec</th>
+<th>Obsah</th>
+<th>Jednotka</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>measurement_id</code></td>
+<td>pořadové číslo skoku (žádné jméno)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>run_up_m</code></td>
+<td>délka rozběhu</td>
+<td>m</td>
+</tr>
+<tr>
+<td><code>jump_cm</code></td>
+<td>délka platného skoku</td>
+<td>cm</td>
+</tr>
+</tbody>
+</table>
+<p>Každý skok má vlastní řádek, tři skoky z téže délky rozběhu se nezprůměrují: regrese
+pracuje s jednotlivými dvojicemi, reziduální rozptyl <span class="arithmatex">\(s^2\)</span> popisuje kolísání jednotlivých
+skoků a predikční interval se týká jednoho skoku. Průměry by kolísání skoků zmenšily
+a predikční interval by popisoval průměr tří skoků.</p>
+<h3 id="perioda-kyvadla-podle-délky-náhradní-měření-na-hodině">Perioda kyvadla podle délky (náhradní měření na hodině)<a class="headerlink" href="#perioda-kyvadla-podle-délky-náhradní-měření-na-hodině" title="Permanent link">&para;</a></h3>
+<p><strong>Otázka a hypotézy (předem).</strong> <em>Je perioda kyvadla úměrná druhé odmocnině jeho délky,
+jak předpovídá vztah <span class="arithmatex">\(T = 2\pi\sqrt{L/g}\)</span>, a jaké tíhové zrychlení z měření vychází?</em>
+Ve fázi 7 se testuje exponent: <span class="arithmatex">\(H_0\colon \beta_1 = 0{,}5\)</span>, <span class="arithmatex">\(H_1\colon \beta_1 \ne 0{,}5\)</span>
+(<code>two-sided</code>); odchylka je možná oběma směry. Přímka <span class="arithmatex">\(T\)</span> proti <span class="arithmatex">\(L\)</span> ve fázích 2 až 4
+(<code>data.measurement: pendulum</code>) testuje <span class="arithmatex">\(H_1\colon \beta_1 &gt; 0\)</span> (<code>greater</code>).</p>
+<p><strong>Náhradní měření na hodině (15 minut).</strong> Skupina 3–4 studentů, 5–6 délek kyvadla.</p>
+<ul>
+<li>Pomůcky: pevná nit nebo provázek dlouhý alespoň 1,5 m, malé těžké závaží (matice,
+  svazek klíčů), závěs (hák, okraj stolu s lepicí páskou), svinovací metr, stopky
+  (telefon) s rozlišením 0,01 s.</li>
+<li>Délky rozložte přibližně rovnoměrně v rozsahu 0,3 až 1,5 m, například po 0,2 m.
+  Délka se měří od bodu závěsu do těžiště závaží (středu tělesa) s rozlišením 0,5 cm.</li>
+<li>Závaží se vychýlí jen málo (do 10°, u délky 1 m asi 17 cm do strany) a pustí bez
+  postrčení; kmitá v jedné rovině, ne po elipse.</li>
+<li>Měří se doba 10 celých kmitů (tam i zpět), stopky se spouštějí a zastavují při průchodu
+  závaží nejnižší polohou. Perioda je <span class="arithmatex">\(T = t_{10}/10\)</span>.</li>
+</ul>
+<p><strong>Jednotky a očekávaný rozsah.</strong> Délka v metrech (desetinná tečka v CSV), perioda
+v sekundách na tři desetinná místa. Přibližně platí <span class="arithmatex">\(T \approx 2\sqrt{L}\)</span> (sekce 5.7);
+periodu, která se od tohoto odhadu liší o více než 10 %, změřte znovu.</p>
+<p><strong>Zdroje chyb.</strong> Reakční doba při spuštění a zastavení stopek (řádově desetiny sekundy;
+měření deseti kmitů ji na periodě zmenší desetkrát), chybně spočtené kmity (o jeden kmit
+navíc nebo méně znamená chybu periody 10 %), délka měřená k okraji závaží místo
+k těžišti, velká výchylka, pružný nebo kmitající závěs.</p>
+<p><strong>Alternativní způsoby měření.</strong> Videozáznam s počítáním snímků; aplikace telefonu
+s akcelerometrem, pokud telefon slouží jako závaží.</p>
+<p><strong>Zápis:</strong> <code>data/measurement_pendulum_template.csv</code>, jeden řádek na délku:</p>
+<table>
+<thead>
+<tr>
+<th>Sloupec</th>
+<th>Obsah</th>
+<th>Jednotka</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>measurement_id</code></td>
+<td>pořadové číslo měření</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>length_m</code></td>
+<td>délka kyvadla od závěsu k těžišti závaží</td>
+<td>m</td>
+</tr>
+<tr>
+<td><code>period_s</code></td>
+<td>perioda <span class="arithmatex">\(T = t_{10}/10\)</span></td>
+<td>s</td>
+</tr>
+</tbody>
+</table>
+<p>Do souboru se zapisuje perioda, ne doba deseti kmitů: model pracuje s periodou a tvar
+souboru je stejný jako u ukázkových dat.</p>
+<h3 id="zápis-do-pythonu">Zápis do Pythonu<a class="headerlink" href="#zápis-do-pythonu" title="Permanent link">&para;</a></h3>
+<p>Zkopírujte šablonu do adresáře <code>data\own\</code> pod názvem <code>measurement_runup.csv</code>
+(kyvadlo: <code>measurement_pendulum.csv</code>) a doplňte hodnoty:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">New-Item</span> <span class="n">-ItemType</span> <span class="n">Directory</span> <span class="n">-Force</span> <span class="n">data</span><span class="p">\</span><span class="n">own</span>
+<span class="nb">Copy-Item</span> <span class="n">data</span><span class="p">\</span><span class="n">measurement_runup_template</span><span class="p">.</span><span class="n">csv</span> <span class="n">data</span><span class="p">\</span><span class="n">own</span><span class="p">\</span><span class="n">measurement_runup</span><span class="p">.</span><span class="n">csv</span>
+<span class="nb">Copy-Item</span> <span class="n">data</span><span class="p">\</span><span class="n">measurement_pendulum_template</span><span class="p">.</span><span class="n">csv</span> <span class="n">data</span><span class="p">\</span><span class="n">own</span><span class="p">\</span><span class="n">measurement_pendulum</span><span class="p">.</span><span class="n">csv</span>
+</code></pre></div>
+<p>V <code>config.yaml</code> nastavte <code>data.source: board</code> a druh měření <code>data.measurement: runup</code>,
+nebo <code>pendulum</code>; směr alternativy a body <span class="arithmatex">\(x_0\)</span> jsou v <code>regression.board.runup</code>, resp.
+<code>regression.board.pendulum</code>. Fáze 7 použije soubor kyvadla vždy, nezávisle na
+<code>data.source</code>. Dokud vlastní soubor neexistuje, použije se syntetická ukázka
+s upozorněním. Výsledek pipeline porovnejte s výpočtem na cvičení. Adresář <code>data\own\</code>
+je v <code>.gitignore</code>.</p>
+<p>Kontrola zpracování: bez vlastních souborů vypíše fáze 2 s <code>data.source: board</code> pro
+ukázku skoku přímku <span class="arithmatex">\(\hat y = 173{,}8 + 12{,}08\,x\)</span> a fáze 7 pro ukázku kyvadla směrnici
+log–log přímky <span class="arithmatex">\(b_1 = 0{,}5037\)</span>. Ukázková data jsou syntetická a jejich parametry
+(úsek, směrnice, rozptyl) jsou zvolené; nepředpovídají výsledek vlastního měření.</p>
+<h2 id="data">Data<a class="headerlink" href="#data" title="Permanent link">&para;</a></h2>
+<p><strong>Diabetes</strong> (<code>sklearn.datasets.load_diabetes(scaled=False)</code>, balík <code>scikit-learn</code>
+1.9.1, data jsou jeho součástí): 442 pacientů s diabetem, u každého jedno měření věku
+(<code>age</code>, roky), pohlaví (<code>sex</code>, kódy 1 a 2), indexu tělesné hmotnosti (<code>bmi</code>, kg/m²),
+průměrného krevního tlaku (<code>bp</code>), šesti krevních testů (<code>s1</code> až <code>s6</code>) a ukazatele
+progrese nemoci po roce (<code>target</code>). Cvičení používá hodnoty v původních jednotkách
+(<code>scaled=False</code>). Popis dat neuvádí jednotky krevního tlaku a krevních testů, stupnici
+ukazatele progrese ani to, které pohlaví má který kód; pohlaví se proto vykládá jen jako
+dvě skupiny.</p>
+<ul>
+<li><strong>Citace</strong> (v rozsahu, v jakém ji uvádí stránka zdroje dat): Efron, B., Hastie, T.,
+  Johnstone, I., Tibshirani, R. (2004): Least Angle Regression. <em>Annals of Statistics</em>,
+  s. 407–499. Zdroj dat podle popisu v balíku: stránka B. Boose na NCSU
+  (<code>www4.stat.ncsu.edu/~boos/var.select/diabetes.html</code>).</li>
+<li><strong>Licence:</strong> primární zdroj licenci neuvádí. Data se v tomto repozitáři nešíří,
+  načítají se z nainstalovaného balíku <code>scikit-learn</code> a používají se s citací.</li>
+</ul>
+<p><strong>Otázka a směr alternativy.</strong> Výchozí otázka zní: <em>Souvisí progrese onemocnění po roce
+s BMI na začátku sledování?</em> Otázka nepředjímá směr, proto <span class="arithmatex">\(H_0\colon \beta_1 = 0\)</span>,
+<span class="arithmatex">\(H_1\colon \beta_1 \ne 0\)</span> (<code>two-sided</code>). Body <span class="arithmatex">\(x_0\)</span> jsou BMI 25 kg/m² (hranice nadváhy)
+a 45 kg/m², které leží mimo naměřený rozsah (extrapolace). Pacienti nejsou náhodným
+výběrem z populace; závěr platí pro populaci, kterou tento soubor reprezentuje.
+Vícenásobná regrese (fáze 5) přidává krevní tlak a pohlaví.</p>
+<p><strong>Longley</strong> (<code>statsmodels.datasets.longley</code>, balík <code>statsmodels</code> 0.15.0, data jsou jeho
+součástí): 16 ročních hodnot (1947–1962) makroekonomických ukazatelů USA: celková
+zaměstnanost (<code>TOTEMP</code>, vysvětlovaná proměnná), cenový deflátor HNP (<code>GNPDEFL</code>), hrubý
+národní produkt (<code>GNP</code>), počet nezaměstnaných (<code>UNEMP</code>), velikost ozbrojených sil
+(<code>ARMED</code>), počet obyvatel (<code>POP</code>) a rok (<code>YEAR</code>). Prediktory spolu silně souvisejí;
+data slouží k ověřování přesnosti programů pro metodu nejmenších čtverců.</p>
+<ul>
+<li><strong>Citace:</strong> Longley, J. W. (1967): An appraisal of least squares programs for the
+  electronic computer from the point of view of the user. <em>Journal of the American
+  Statistical Association</em>, 62(319), 819–841. doi:10.2307/2283673. Certifikované hodnoty
+  regrese jsou v referenčních datech NIST Statistical Reference Datasets, <em>Longley</em>
+  (<a href="https://itl.nist.gov/div898/strd/lls/data/Longley.shtml">https://itl.nist.gov/div898/strd/lls/data/Longley.shtml</a>).</li>
+<li><strong>Licence:</strong> podle balíku <code>statsmodels</code> jde o volné dílo (<em>public domain</em>).</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Soubor</th>
+<th>Obsah</th>
+<th>Původ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>data/measurement_runup_example.csv</code></td>
+<td>15 syntetických skoků, délka rozběhu (m) a délka skoku (cm)</td>
+<td><code>data/make_example.py</code>, seed 20270119, rozběh 0, 2, 4, 6 a 8 m, na každé délce 3 skoky v losovaném pořadí, skok 170 cm + 13 cm/m · rozběh plus N(0; 14²), zaokrouhlení na 1 cm</td>
+</tr>
+<tr>
+<td><code>data/measurement_pendulum_example.csv</code></td>
+<td>6 syntetických délek kyvadla 0,25 až 1,25 m po 0,2 m a perioda (s)</td>
+<td><code>data/make_example.py</code>, seed 20270119, perioda <span class="arithmatex">\(2\pi\sqrt{L/9{,}81}\)</span> plus N(0; 0,008²), zaokrouhlení na 0,001 s</td>
+</tr>
+<tr>
+<td><code>data/own/</code></td>
+<td>vlastní měření</td>
+<td>není v repozitáři</td>
+</tr>
+</tbody>
+</table>
+<h2 id="konfigurace-projektu">Konfigurace projektu<a class="headerlink" href="#konfigurace-projektu" title="Permanent link">&para;</a></h2>
+<p>Veškeré nastavení je v <code>config.yaml</code>; chcete-li vyzkoušet jinou variantu, měňte
+konfiguraci, ne kód. Relativní cesty se počítají od adresáře, ve kterém <code>config.yaml</code>
+leží.</p>
+<table>
+<thead>
+<tr>
+<th>Klíč</th>
+<th>Význam</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>seed</code></td>
+<td>seed generátoru <code>numpy.random.default_rng</code> pro simulaci pokrytí</td>
+</tr>
+<tr>
+<td><code>paths</code></td>
+<td>vlastní a ukázkové soubory obou měření, adresář grafů, soubor <code>.npz</code> pro kontrolu knihovny</td>
+</tr>
+<tr>
+<td><code>data</code></td>
+<td>zdroj dat jednoduché regrese (<code>source</code>: <code>public</code>, <code>board</code>), proměnné Diabetes (<code>x_variable</code>, <code>y_variable</code>) a druh měření (<code>measurement</code>: <code>runup</code>, <code>pendulum</code>)</td>
+</tr>
+<tr>
+<td><code>regression</code></td>
+<td><code>alpha</code>, směr intervalů v bodech <span class="arithmatex">\(x_0\)</span> (<code>interval_alternative</code>) a pro veřejná data (<code>public</code>) i každé měření (<code>board</code>) směr alternativy testů a body <span class="arithmatex">\(x_0\)</span></td>
+</tr>
+<tr>
+<td><code>multiple</code></td>
+<td>prediktory menšího modelu (<code>reduced</code>) a přidané prediktory většího modelu (<code>added</code>)</td>
+</tr>
+<tr>
+<td><code>collinearity</code></td>
+<td>prediktory modelu Longley, prediktor, jehož směrnici fáze 6 sleduje (<code>focus</code>), a hranice VIF</td>
+</tr>
+<tr>
+<td><code>power_law</code></td>
+<td>směrnice podle teorie (<code>slope0</code>), směr alternativy jejího testu a srovnávací hodnota <span class="arithmatex">\(g\)</span></td>
+</tr>
+<tr>
+<td><code>coverage</code></td>
+<td>počet opakování simulace, hodnoty <span class="arithmatex">\(x\)</span> a počet opakování na každé z nich, skutečné <span class="arithmatex">\(\beta_0\)</span>, <span class="arithmatex">\(\beta_1\)</span>, <span class="arithmatex">\(\sigma\)</span> a bod <span class="arithmatex">\(x_0\)</span></td>
+</tr>
+<tr>
+<td><code>diagnostics</code></td>
+<td>relativní (<code>check_rtol</code>) a absolutní (<code>check_atol</code>) tolerance kontroly knihovny ve fázi 9; povolená odchylka simulace v násobcích Monte Carlo chyby</td>
+</tr>
+<tr>
+<td><code>plotting</code></td>
+<td>rozlišení a velikost grafů</td>
+</tr>
+</tbody>
+</table>
+<p>Konfiguraci načte <code>dataio/config_manager.py</code> do stromu typovaných dataclass:</p>
+<div class="highlight"><pre><span></span><code>ExperimentConfig     (vlastnost hypothesis: public, nebo board.runup / board.pendulum)
+├── seed: int
+├── paths: PathsConfig
+├── data: DataConfig
+├── regression: RegressionConfig
+│   ├── public: RegressionHypothesis
+│   └── board: BoardHypotheses
+│       ├── runup: RegressionHypothesis
+│       └── pendulum: RegressionHypothesis
+├── multiple: MultipleConfig
+├── collinearity: CollinearityConfig
+├── power_law: PowerLawConfig
+├── coverage: CoverageConfig
+├── diagnostics: DiagnosticsConfig
+└── plotting: PlottingConfig
+</code></pre></div>
+<p>K hodnotám se přistupuje přes atributy (<code>cfg.regression.alpha</code>), ne přes slovníkové
+klíče (<code>cfg["regression"]["alpha"]</code>): editor odhalí překlep v názvu atributu ihned,
+chybějící klíč slovníku by se projevil až za běhu. Neznámý nebo chybějící klíč, hodnota
+nesprávného typu a nepřípustná hodnota ukončí pipeline hláškou <code>[CHYBA KONFIGURACE] …</code> se
+jménem klíče.</p>
+<h2 id="pokyny-k-vypracování">Pokyny k vypracování<a class="headerlink" href="#pokyny-k-vypracování" title="Permanent link">&para;</a></h2>
+<h3 id="předpoklad-knihovna-spst-lib">Předpoklad: knihovna spst-lib<a class="headerlink" href="#předpoklad-knihovna-spst-lib" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Zkopírujte svůj soubor <code>spst_lib\describe.py</code> ze cvičení 2 přes stub
+   <code>spst_lib\describe.py</code> (cvičení volá <code>mean</code> a <code>var</code>).</li>
+<li><strong>Soubor <code>spst_lib\tables.py</code> nepřepisujte.</strong> Otevřete svůj <code>tables.py</code> ze cvičení 5,
+   zkopírujte z něj jen celé funkce <code>critical_value</code> a <code>p_value</code> a nahraďte jimi stejně
+   pojmenované stuby v <code>spst_lib\tables.py</code> tohoto cvičení. Ostatní funkce
+   (<code>distribution</code>, <code>quantile</code>) jsou předvyplněné. Funkce ze cvičení 4 nestačí, protože
+   neznají rozdělení F.</li>
+<li>Spusťte <code>python -m pytest -v -k "Describe or Tables"</code>: testy převzatých funkcí mají
+   skončit <code>XPASS</code>.</li>
+</ol>
+<p>Bez zkopírovaných modulů pipeline proběhne až do konce, ale fáze, které převzaté funkce
+volají, se přeskočí; fáze 9 vypíše převzaté funkce jako „není hotová“.</p>
+<h3 id="blok-1-regresní-přímka-v-spst_libregressionpy">Blok 1: regresní přímka v <code>spst_lib/regression.py</code><a class="headerlink" href="#blok-1-regresní-přímka-v-spst_libregressionpy" title="Permanent link">&para;</a></h3>
+<p><strong>Úkol 1 – funkce <code>linregress</code>.</strong> Součty <span class="arithmatex">\(S_{xx}\)</span>, <span class="arithmatex">\(S_{yy}\)</span>, <span class="arithmatex">\(S_{xy}\)</span>, koeficienty <span class="arithmatex">\(b_0\)</span>,
+<span class="arithmatex">\(b_1\)</span>, <span class="arithmatex">\(r\)</span>, <span class="arithmatex">\(s\)</span> a směrodatné chyby podle sekcí 5.1 a 5.2. Průměry počítejte funkcí
+<code>describe.mean</code>, <span class="arithmatex">\(S_{xx}\)</span> a <span class="arithmatex">\(S_{yy}\)</span> z <code>describe.var</code> (<span class="arithmatex">\(S_{xx} = (n-1)\,s_x^2\)</span>),
+p-hodnoty obou testů funkcí <code>tables.p_value</code> s rozdělením <code>"t"</code>. Vraťte
+<code>LinregressResult</code> s poli v pořadí z docstringu.</p>
+<p>Po doplnění úkolu 1 vypíše fáze 2 přímku, testy koeficientů a <span class="arithmatex">\(R^2\)</span>, fáze 4 diagnostiku
+reziduí a fáze 7 log–log přímku kyvadla a odhad <span class="arithmatex">\(g\)</span>.</p>
+<h3 id="blok-2-intervaly-v-daném-bodě">Blok 2: intervaly v daném bodě<a class="headerlink" href="#blok-2-intervaly-v-daném-bodě" title="Permanent link">&para;</a></h3>
+<p><strong>Úkol 2 – funkce <code>mean_interval</code>.</strong> Interval spolehlivosti pro střední hodnotu podle
+sekce 5.3; kvantil funkcí <code>tables.quantile("t", q, fit.df)</code>, odhad <span class="arithmatex">\(\hat y_0\)</span> metodou
+<code>fit.predict(x0)</code>. Jednostranné intervaly mají jednu mez <code>math.inf</code> nebo <code>-math.inf</code>.</p>
+<p><strong>Úkol 3 – funkce <code>prediction_interval</code>.</strong> Predikční interval podle sekce 5.3, se stejnou
+konvencí jako <code>mean_interval</code>.</p>
+<p>Po doplnění bloku 2 vypíše fáze 3 intervaly v bodech <span class="arithmatex">\(x_0\)</span> a uloží graf pásu
+<code>graphs/band_&lt;zdroj&gt;.png</code>; fáze 8 spustí simulaci pokrytí.</p>
+<h3 id="blok-3-srcmultiplepy">Blok 3: <code>src/multiple.py</code><a class="headerlink" href="#blok-3-srcmultiplepy" title="Permanent link">&para;</a></h3>
+<p><strong>Úkol 4 – funkce <code>partial_f_test</code>.</strong> F-test vnořených modelů podle sekce 5.5 ze
+součtů čtverců a stupňů volnosti, které dodá předvyplněný kód ze <code>statsmodels</code>;
+p-hodnota funkcí <code>tables.p_value("f", F, "greater", (q, df_f))</code>. Fáze 5 vypíše oba modely,
+tabulku koeficientů, výklad umělé proměnné a F-test.</p>
+<h3 id="blok-4-srccollinearitypy">Blok 4: <code>src/collinearity.py</code><a class="headerlink" href="#blok-4-srccollinearitypy" title="Permanent link">&para;</a></h3>
+<p><strong>Úkol 5 – funkce <code>vif</code>.</strong> Inflační faktor rozptylu podle sekce 5.6 z pomocných regresí
+každého sloupce na ostatních sloupcích s absolutním členem (<code>numpy.linalg.lstsq</code>). Fáze 6
+vypíše VIF všech prediktorů modelu Longley a označí hodnoty nad hranicí.</p>
+<h3 id="blok-5-srcpower_lawpy">Blok 5: <code>src/power_law.py</code><a class="headerlink" href="#blok-5-srcpower_lawpy" title="Permanent link">&para;</a></h3>
+<p><strong>Úkol 6 – funkce <code>slope_test</code>.</strong> t-test hypotézy <span class="arithmatex">\(H_0\colon \beta_1 = \beta_{1,0}\)</span>
+podle sekcí 5.2 a 5.7. Fáze 7 jím testuje, zda je exponent log–log přímky kyvadla 0,5.</p>
+<p>Assert-hinty <code># assert  Ověřte, že …</code> u každé funkce odkomentujte a doplňte jako skutečný
+příkaz <code>assert</code>.</p>
+<h3 id="experimenty">Experimenty<a class="headerlink" href="#experimenty" title="Permanent link">&para;</a></h3>
+<p>Každý řádek je samostatná změna výchozího <code>config.yaml</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Změna v <code>config.yaml</code></th>
+<th>Co sledovat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>data.source: board</code></td>
+<td>ukázka skoku (<span class="arithmatex">\(n = 15\)</span>, <code>greater</code>): <span class="arithmatex">\(b_1 = 12{,}08\)</span> cm/m, <span class="arithmatex">\(\mathrm{SE} = 1{,}310\)</span>, <span class="arithmatex">\(t = 9{,}224\)</span>, kritický obor <span class="arithmatex">\(t \ge 1{,}771\)</span>, <span class="arithmatex">\(R^2 = 0{,}8675\)</span>; v bodě 5 m interval pro střední hodnotu <span class="arithmatex">\((225{,}7;\ 242{,}7)\)</span> a predikční interval <span class="arithmatex">\((202{,}1;\ 266{,}4)\)</span>; bod 12 m je extrapolace</td>
+</tr>
+<tr>
+<td><code>data.source: board</code>, <code>data.measurement: pendulum</code></td>
+<td>přímka <span class="arithmatex">\(T\)</span> proti <span class="arithmatex">\(L\)</span> pro ukázku kyvadla: <span class="arithmatex">\(R^2 = 0{,}9857\)</span>, ale v bodě 2 m dává predikční interval <span class="arithmatex">\((2{,}907;\ 3{,}540)\)</span> s, který neobsahuje teoretickou periodu 2,837 s; porovnejte s log–log přímkou ve fázi 7</td>
+</tr>
+<tr>
+<td><code>data.x_variable: bp</code>, <code>regression.public.x0: [80.0, 140.0]</code></td>
+<td>krevní tlak místo BMI: <span class="arithmatex">\(R^2 = 0{,}1949\)</span> místo <span class="arithmatex">\(0{,}3439\)</span>; predikční interval v bodě 80 má zápornou dolní mez <span class="arithmatex">\(-20{,}34\)</span>, protože model nezná omezení hodnot <span class="arithmatex">\(y\)</span></td>
+</tr>
+<tr>
+<td><code>regression.interval_alternative: greater</code></td>
+<td>jednostranné intervaly: v bodě 25 kg/m² dolní mez <span class="arithmatex">\(132{,}9\)</span> (pro střední hodnotu) a <span class="arithmatex">\(34{,}88\)</span> (predikční)</td>
+</tr>
+<tr>
+<td><code>multiple.added: [bp]</code></td>
+<td>jediný přidaný prediktor: <span class="arithmatex">\(F = 37{,}85\)</span>, df = (1; 439), <span class="arithmatex">\(F = t^2\)</span> koeficientu <code>bp</code> (<span class="arithmatex">\(t = 6{,}152\)</span>), stejná p-hodnota</td>
+</tr>
+<tr>
+<td><code>multiple.added: [sex]</code></td>
+<td>samotné pohlaví: <span class="arithmatex">\(F = 0{,}05035\)</span>, <span class="arithmatex">\(p = 0{,}8226\)</span>, <span class="arithmatex">\(H_0\)</span> nezamítáme</td>
+</tr>
+<tr>
+<td><code>collinearity.predictors: [GNP, UNEMP, ARMED]</code></td>
+<td>bez silně souvisejících prediktorů: VIF 3,141; 2,597; 2,059 a směrnice <code>GNP</code> <span class="arithmatex">\(0{,}04079\)</span> (<span class="arithmatex">\(\mathrm{SE} = 0{,}002207\)</span>) blízká jednoduché regresi</td>
+</tr>
+<tr>
+<td><code>coverage.x0: 12.0</code></td>
+<td>bod mimo hodnoty <span class="arithmatex">\(x\)</span> simulace: pokrytí <span class="arithmatex">\(0{,}9480\)</span> a <span class="arithmatex">\(0{,}9485\)</span> zůstává blízko 0,95, protože simulovaná data jsou přesně lineární</td>
+</tr>
+</tbody>
+</table>
+<h3 id="rozšiřující-úkoly">Rozšiřující úkoly<a class="headerlink" href="#rozšiřující-úkoly" title="Permanent link">&para;</a></h3>
+<p>Nepovinné úkoly pro ty, kdo mají bloky 1–5 hotové. Funkce jsou v <code>src/extensions.py</code>;
+pipeline je nevolá, ověřují je testy třídy <code>TestExtensions</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="n">python</span> <span class="n">-m</span> <span class="n">pytest</span> <span class="n">-v</span> <span class="n">-k</span> <span class="n">Extensions</span>
+</code></pre></div>
+<p>Nedoplněný rozšiřující úkol skončí v testech jako <code>xfailed</code> a výsledek ostatních testů
+neovlivní; chybně doplněný skončí <code>FAILED</code>.</p>
+<p><strong>Úkol R1 – funkce <code>working_hotelling</code>.</strong> Simultánní pás spolehlivosti podle Workinga
+a Hotellinga, který se zadanou spolehlivostí pokrývá celou přímku <span class="arithmatex">\(\beta_0 + \beta_1 x\)</span>
+najednou:</p>
+<div class="arithmatex">\[\hat y_0 \pm W s\sqrt{\frac{1}{n} + \frac{(x_0 - \bar x)^2}{S_{xx}}}, \qquad W = \sqrt{2 F_{1-\alpha}(2;\ n-2)}.\]</div>
+<p>Kontrola: ukázka skoku, bod 5 m, spolehlivost 0,95: <span class="arithmatex">\((223{,}4;\ 245{,}1)\)</span> místo bodového
+intervalu <span class="arithmatex">\((225{,}7;\ 242{,}7)\)</span>.</p>
+<p><strong>Úkol R2 – funkce <code>cooks_distance</code>.</strong> Cookova vzdálenost</p>
+<div class="arithmatex">\[D_i = \frac{e_i^2}{2 s^2}\cdot\frac{h_i}{(1 - h_i)^2}, \qquad h_i = \frac{1}{n} + \frac{(x_i - \bar x)^2}{S_{xx}},\]</div>
+<p>měří, jak se změní přímka po vynechání <span class="arithmatex">\(i\)</span>-tého bodu; <span class="arithmatex">\(h_i\)</span> je páka bodu. Kontrola:
+v ukázce skoku má největší vzdálenost skok 4 (rozběh 8 m, 300 cm), <span class="arithmatex">\(D = 0{,}6618\)</span>.</p>
+<p><strong>Úkol R3 – funkce <code>breusch_pagan</code>.</strong> Breuschův–Paganův test ze sekce 5.4 vlastním
+výpočtem: <span class="arithmatex">\(\mathrm{LM} = n R^2\)</span> pomocné regrese <span class="arithmatex">\(e_i^2\)</span> na <span class="arithmatex">\(x_i\)</span> funkcí <code>linregress</code>,
+p-hodnota z rozdělení <span class="arithmatex">\(\chi^2(1)\)</span>. Kontrola: pro data Diabetes stejné hodnoty jako ve
+fázi 4.</p>
+<h2 id="lokální-testování">Lokální testování<a class="headerlink" href="#lokální-testování" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="n">python</span> <span class="n">-m</span> <span class="n">pytest</span> <span class="n">-v</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Třída testů</th>
+<th>Co testuje</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TestConfig</code></td>
+<td>načtení <code>config.yaml</code>, přepnutí zdroje a měření, odmítnutí neplatných hodnot a neplatného YAML se jménem klíče nebo souboru</td>
+</tr>
+<tr>
+<td><code>TestData</code></td>
+<td>šablony a ukázková data obou měření, náhrada vlastních dat ukázkou, data Diabetes a Longley</td>
+</tr>
+<tr>
+<td><code>TestCore</code></td>
+<td>kontroly vstupů a přepravky v <code>spst_lib/core.py</code></td>
+</tr>
+<tr>
+<td><code>TestDescribe</code>, <code>TestTables</code></td>
+<td>moduly ze cvičení 2, 4 a 5 (předpoklad)</td>
+</tr>
+<tr>
+<td><code>TestRegression</code></td>
+<td>přímka a testy koeficientů, intervaly v bodě <span class="arithmatex">\(x_0\)</span> (úkoly 1–3)</td>
+</tr>
+<tr>
+<td><code>TestAnalysis</code></td>
+<td>postup regrese, kritický obor, intervaly v bodech <span class="arithmatex">\(x_0\)</span>, diagnostika reziduí</td>
+</tr>
+<tr>
+<td><code>TestMultiple</code></td>
+<td>F-test vnořených modelů (úkol 4), modely <code>statsmodels</code></td>
+</tr>
+<tr>
+<td><code>TestCollinearity</code></td>
+<td>VIF (úkol 5), modely Longley</td>
+</tr>
+<tr>
+<td><code>TestPowerLaw</code></td>
+<td>test směrnice (úkol 6), odhad <span class="arithmatex">\(g\)</span></td>
+</tr>
+<tr>
+<td><code>TestCoverage</code></td>
+<td>simulace pokrytí intervalů</td>
+</tr>
+<tr>
+<td><code>TestExtensions</code></td>
+<td>rozšiřující úkoly R1–R3 (nepovinné)</td>
+</tr>
+<tr>
+<td><code>TestLibraryCheck</code></td>
+<td>kontrola knihovny (fáze 9): tolerance, stavy shoda, rozdíl, chyba a „není hotová“</td>
+</tr>
+<tr>
+<td><code>TestPipeline</code></td>
+<td>vstupní skript: oba zdroje a obě měření, hodnoty z konfigurace, přeskočení přesně závislých fází při nedokončené funkci, chybná data, chybná konfigurace</td>
+</tr>
+</tbody>
+</table>
+<p>Testy nedokončených úkolů a testy pipeline, které potřebují doplněné funkce, jsou
+označené <code>xfail</code>; po doplnění úkolů test projde (<code>XPASS</code>).
+<code>FAILED</code> znamená chybný výsledek. <code>ERROR</code> znamená, že se test nespustil, protože se
+nenačetl modul (např. syntaktická chyba v souboru knihovny; <code>python cviceni_10.py</code> ji
+vypíše jako <code>[CHYBA IMPORTU]</code> s číslem řádku). Testy porovnávají výsledky s hodnotami
+v <code>test_data/reference_cv10.npz</code>, které pocházejí ze <code>scipy.stats.linregress</code>,
+ze <code>statsmodels</code> (model <code>OLS</code>, <code>get_prediction</code>, <code>variance_inflation_factor</code>,
+<code>compare_f_test</code>); jednostranná mez intervalu je mez oboustranného intervalu
+<code>get_prediction</code> se spolehlivostí <span class="arithmatex">\(1 - 2\alpha\)</span>. Relativní tolerance je <span class="arithmatex">\(10^{-10}\)</span>.
+Simulace se posuzuje v násobcích Monte Carlo chyby. Spusťte také <code>python cviceni_10.py</code>
+a ověřte, že nevypíše žádnou hlášku <code>[NENI HOTOVO]</code> ani <code>[CHYBA …]</code>.</p>
+<p>Očekávané výsledky výchozí konfigurace (4 platné číslice, kritické hodnoty na 3 desetinná
+místa). Jednoduchá regrese progrese (<code>target</code>) na BMI, data Diabetes (<span class="arithmatex">\(n = 442\)</span>,
+naměřené BMI 18,0 až 42,2 kg/m²):</p>
+<table>
+<thead>
+<tr>
+<th>Veličina</th>
+<th>Hodnota</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>přímka</td>
+<td><span class="arithmatex">\(\hat y = -117{,}8 + 10{,}23\,x\)</span></td>
+</tr>
+<tr>
+<td>směrnice</td>
+<td><span class="arithmatex">\(b_1 = 10{,}23\)</span>, <span class="arithmatex">\(\mathrm{SE} = 0{,}6738\)</span>, <span class="arithmatex">\(t = 15{,}19\)</span>, df = 440, <span class="arithmatex">\(p = 3{,}466 \cdot 10^{-42}\)</span></td>
+</tr>
+<tr>
+<td>úsek</td>
+<td><span class="arithmatex">\(b_0 = -117{,}8\)</span>, <span class="arithmatex">\(\mathrm{SE} = 18{,}02\)</span>, <span class="arithmatex">\(t = -6{,}536\)</span>, <span class="arithmatex">\(p = 1{,}752 \cdot 10^{-10}\)</span></td>
+</tr>
+<tr>
+<td>kritický obor</td>
+<td><span class="arithmatex">\(\lvert t \rvert \ge 1{,}965\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(R^2\)</span>, <span class="arithmatex">\(r\)</span>, <span class="arithmatex">\(s\)</span></td>
+<td><span class="arithmatex">\(R^2 = 0{,}3439\)</span>, <span class="arithmatex">\(r = 0{,}5865\)</span>, <span class="arithmatex">\(s = 62{,}52\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(x_0 = 25\)</span> kg/m²</td>
+<td><span class="arithmatex">\(\hat y_0 = 138{,}1\)</span>; interval pro střední hodnotu <span class="arithmatex">\((131{,}9;\ 144{,}2)\)</span>; predikční interval <span class="arithmatex">\((15{,}04;\ 261{,}1)\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(x_0 = 45\)</span> kg/m² (extrapolace)</td>
+<td><span class="arithmatex">\(\hat y_0 = 342{,}7\)</span>; interval pro střední hodnotu <span class="arithmatex">\((317{,}4;\ 368{,}1)\)</span>; predikční interval <span class="arithmatex">\((217{,}3;\ 468{,}2)\)</span></td>
+</tr>
+<tr>
+<td>rezidua</td>
+<td><span class="arithmatex">\(\lvert e_i \rvert &gt; 2s\)</span>: 12 z 442; Shapirův–Wilkův test <span class="arithmatex">\(p = 0{,}005421\)</span>; Breuschův–Paganův test <span class="arithmatex">\(\mathrm{LM} = 11{,}12\)</span>, <span class="arithmatex">\(p = 0{,}0008534\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Směrnice je kladná a <span class="arithmatex">\(H_0\colon \beta_1 = 0\)</span> zamítáme; BMI však popisuje jen asi třetinu
+variability progrese a predikční interval je široký. Normalitu i homoskedasticitu reziduí
+testy zamítají; při <span class="arithmatex">\(n = 442\)</span> jsou testy koeficientů přibližně platné, predikční interval
+je ale nutné brát jako aproximaci.</p>
+<p>Vícenásobná regrese <code>target ~ bmi + bp + C(sex)</code>: <span class="arithmatex">\(R^2\)</span> vzroste z 0,3439 (upravené
+0,3424) na 0,3998 (upravené 0,3957); F-test přidaných prediktorů <code>bp</code> a <code>sex</code>:
+<span class="arithmatex">\(F = 20{,}39\)</span>, df = (2; 438), <span class="arithmatex">\(p = 3{,}421 \cdot 10^{-9}\)</span>.</p>
+<table>
+<thead>
+<tr>
+<th>Koeficient</th>
+<th>Odhad</th>
+<th>SE</th>
+<th><span class="arithmatex">\(t\)</span></th>
+<th><span class="arithmatex">\(p\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Intercept</code></td>
+<td>−207,0</td>
+<td>22,28</td>
+<td>−9,290</td>
+<td><span class="arithmatex">\(7{,}290 \cdot 10^{-19}\)</span></td>
+</tr>
+<tr>
+<td><code>C(sex)[T.2.0]</code></td>
+<td>−9,807</td>
+<td>5,886</td>
+<td>−1,666</td>
+<td>0,09641</td>
+</tr>
+<tr>
+<td><code>bmi</code></td>
+<td>8,510</td>
+<td>0,7033</td>
+<td>12,10</td>
+<td><span class="arithmatex">\(2{,}818 \cdot 10^{-29}\)</span></td>
+</tr>
+<tr>
+<td><code>bp</code></td>
+<td>1,471</td>
+<td>0,2306</td>
+<td>6,381</td>
+<td><span class="arithmatex">\(4{,}478 \cdot 10^{-10}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Průměrná progrese je 149,0 u kódu 1 a 155,7 u kódu 2 (rozdíl 6,645), při stejném BMI
+a krevním tlaku je ale odhad rozdílu kódu 2 proti kódu 1 záporný (<span class="arithmatex">\(-9{,}807\)</span>) a jeho
+test <span class="arithmatex">\(H_0\)</span> nezamítá.</p>
+<p>Kolinearita, data Longley (<span class="arithmatex">\(n = 16\)</span>, <code>TOTEMP</code> na šesti prediktorech): nejsilnější párová
+korelace je mezi <code>GNP</code> a <code>YEAR</code> (<span class="arithmatex">\(r = 0{,}9953\)</span>). Směrnice <code>GNP</code> je v jednoduché regresi
+<span class="arithmatex">\(0{,}03475\)</span> (<span class="arithmatex">\(\mathrm{SE} = 0{,}001706\)</span>, <span class="arithmatex">\(p = 8{,}363 \cdot 10^{-12}\)</span>), ve vícenásobné
+regresi <span class="arithmatex">\(-0{,}03582\)</span> (<span class="arithmatex">\(\mathrm{SE} = 0{,}03349\)</span>, <span class="arithmatex">\(p = 0{,}3127\)</span>), přestože vícenásobný
+model má <span class="arithmatex">\(R^2 = 0{,}9955\)</span>. VIF: <code>GNPDEFL</code> 135,5; <code>GNP</code> 1789; <code>UNEMP</code> 33,62; <code>ARMED</code> 3,589;
+<code>POP</code> 399,2; <code>YEAR</code> 759,0.</p>
+<p>Kyvadlo, ukázková data (<span class="arithmatex">\(n = 6\)</span>): <span class="arithmatex">\(\ln T = 0{,}6983 + 0{,}5037 \ln L\)</span>,
+<span class="arithmatex">\(\mathrm{SE}(b_1) = 0{,}002067\)</span>, <span class="arithmatex">\(R^2 &gt; 0{,}9999\)</span>; test <span class="arithmatex">\(H_0\colon \beta_1 = 0{,}5\)</span>:
+<span class="arithmatex">\(t = 1{,}768\)</span>, df = 4, <span class="arithmatex">\(p = 0{,}1518\)</span>, <span class="arithmatex">\(H_0\)</span> nezamítáme. Odhad <span class="arithmatex">\(g\)</span> je 9,768 m/s²
+z volné přímky a 9,798 m/s² z přímky se směrnicí 0,5.</p>
+<p>Simulace pokrytí (model <span class="arithmatex">\(y = 200 + 12x + N(0;\ 15^2)\)</span>, <span class="arithmatex">\(x\)</span> = 0, 2, 4, 6 a 8, každé
+třikrát, <span class="arithmatex">\(x_0 = 5\)</span>, 2000 opakování, seed 20270119): interval pro střední hodnotu obsahuje
+<span class="arithmatex">\(\beta_0 + \beta_1 x_0\)</span> v podílu 0,9405 a predikční interval nové pozorování v podílu
+0,9445 (Monte Carlo chyba 0,004873, odchylka od 0,95 tedy 1,9 a 1,1 násobku);
+interval pro střední hodnotu obsahuje nové pozorování jen v podílu 0,4120.</p>
+<h2 id="příklady-k-procvičení">Příklady k procvičení<a class="headerlink" href="#příklady-k-procvičení" title="Permanent link">&para;</a></h2>
+<p>K cvičení patří sada příkladů na papír a kalkulačku
+<a href="../../examples/ex10_linear_regression/">Sada 10: Lineární regrese</a> (regresní přímka
+ze součtů, test směrnice, interval spolehlivosti a predikční interval, log–log přímka
+kyvadla, výklad výstupu softwaru s umělou proměnnou, VIF, diagnostika reziduí,
+extrapolace).</p>
+<h2 id="zdroje">Zdroje<a class="headerlink" href="#zdroje" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Efron, B., Hastie, T., Johnstone, I., Tibshirani, R. (2004): Least Angle Regression.
+  <em>Annals of Statistics</em>, s. 407–499 (data Diabetes; citace podle stránky zdroje dat).</li>
+<li>Longley, J. W. (1967): An appraisal of least squares programs for the electronic
+  computer from the point of view of the user. <em>Journal of the American Statistical
+  Association</em>, 62(319), 819–841. doi:10.2307/2283673 (data Longley).</li>
+<li>NIST Statistical Reference Datasets: <em>Longley</em> (certifikované hodnoty regrese),
+  <a href="https://itl.nist.gov/div898/strd/lls/data/Longley.shtml">https://itl.nist.gov/div898/strd/lls/data/Longley.shtml</a>.</li>
+<li>Metodika měření: materiály předmětu SPST.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Zkop\u00edrov\u00e1no do schr\u00e1nky", "clipboard.copy": "Kop\u00edrovat do schr\u00e1nky", "search.result.more.one": "1 dal\u0161\u00ed na t\u00e9to str\u00e1nce", "search.result.more.other": "# v\u00edce na t\u00e9to str\u00e1nce", "search.result.none": "Nenalezeny \u017e\u00e1dn\u00e9 dokumenty", "search.result.one": "Nalezen\u00fd dokument: 1", "search.result.other": "Nalezen\u00e9 dokumenty: #", "search.result.placeholder": "Pi\u0161te co se m\u00e1 vyhledat", "search.result.term.missing": "Chyb\u011bj\u00edc\u00ed", "select.version": "Vyberte verzi"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

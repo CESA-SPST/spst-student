@@ -1,0 +1,3055 @@
+
+<!doctype html>
+<html lang="cs" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://cesa-spst.github.io/spst-student/labs/cv07_anova_nonparametric/">
+      
+      
+        <link rel="prev" href="../cv06_power_multiple_testing/">
+      
+      
+        <link rel="next" href="../cv08_categorical_data/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Cvičení 7: ANOVA a neparametrické testy - SPST – Statistická analýza dat</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cvičení-7-anova-a-neparametrické-testy" class="md-skip">
+          Přeskočit obsah
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Záhlaví">
+    <a href="../.." title="SPST – Statistická analýza dat" class="md-header__button md-logo" aria-label="SPST – Statistická analýza dat" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            SPST – Statistická analýza dat
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Cvičení 7: ANOVA a neparametrické testy
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Hledat" placeholder="Hledat" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Vyhledávání">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Vyčistit" aria-label="Vyčistit" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializace vyhledávání
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/CESA-SPST/spst-student" title="Přejít do repozitáře" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    CESA-SPST/spst-student
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigace" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="SPST – Statistická analýza dat" class="md-nav__button md-logo" aria-label="SPST – Statistická analýza dat" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    SPST – Statistická analýza dat
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/CESA-SPST/spst-student" title="Přejít do repozitáře" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    CESA-SPST/spst-student
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rozcestník
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cvičení
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv01_descriptive_statistics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 1: Data a popisná statistika
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv02_outliers_normality/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 2: Odlehlé hodnoty, normalita, transformace
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv03_confidence_intervals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 3: Výběrová rozdělení a intervaly spolehlivosti
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv04_one_sample_tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 4: Testování hypotéz, jednovýběrové testy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv05_two_sample_tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 5: Dva výběry, parametrické testy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv06_power_multiple_testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 6: Síla testu a mnohonásobné testování
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 7: ANOVA a neparametrické testy
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 7: ANOVA a neparametrické testy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Obsah">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Obsah
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#obsah" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Obsah
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cíle-cvičení" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cíle cvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#struktura-cvičení" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Struktura cvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#instalace-a-spuštění" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instalace a spuštění
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#knihovna-spst-lib" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Knihovna spst-lib
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teoretický-základ" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Teoretický základ
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Teoretický základ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-jednofaktorová-analýza-rozptylu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Jednofaktorová analýza rozptylu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-tabulka-analýzy-rozptylu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Tabulka analýzy rozptylu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-míra-účinku-η²" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Míra účinku η²
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-předpoklady-analýzy-rozptylu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Předpoklady analýzy rozptylu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-tukeyho-metoda-mnohonásobného-porovnání" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 Tukeyho metoda mnohonásobného porovnání
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#56-pořadí-a-shody" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6 Pořadí a shody
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#57-znaménkový-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7 Znaménkový test
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#58-wilcoxonův-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.8 Wilcoxonův test
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#59-mannůvwhitneyův-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.9 Mannův–Whitneyův test
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#510-kruskalůvwallisův-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.10 Kruskalův–Wallisův test
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#511-kdy-volit-neparametrický-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.11 Kdy volit neparametrický test
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#měření" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Měření
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Měření">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hod-míčkem-třemi-technikami-analýza-rozptylu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hod míčkem třemi technikami (analýza rozptylu)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#zápis-do-pythonu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zápis do Pythonu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#konfigurace-projektu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Konfigurace projektu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pokyny-k-vypracování" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pokyny k vypracování
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pokyny k vypracování">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#předpoklad-knihovna-spst-lib" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Předpoklad: knihovna spst-lib
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blok-1-tabulka-anova-v-spst_libanovapy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blok 1: tabulka ANOVA v spst_lib/anova.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blok-2-pořadí-v-spst_libnonparametricpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blok 2: pořadí v spst_lib/nonparametric.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blok-3-pořadové-testy-v-spst_libnonparametricpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blok 3: pořadové testy v spst_lib/nonparametric.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blok-4-simulace-v-srcsimulationpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blok 4: simulace v src/simulation.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#experimenty" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Experimenty
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rozšiřující-úkoly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rozšiřující úkoly
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lokální-testování" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lokální testování
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#příklady-k-procvičení" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Příklady k procvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#zdroje" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zdroje
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv08_categorical_data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 8: Kategoriální data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv09_correlation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 9: Korelace
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv10_linear_regression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 10: Lineární regrese
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv11_diagnostic_agreement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 11: Diagnostické testy a shoda metod
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv12_mini_study/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 12: Mini-studie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Příklady
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Příklady
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex01_descriptive_statistics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 1: Data a popisná statistika
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex02_outliers_normality/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 2: Odlehlé hodnoty, normalita, transformace
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex03_confidence_intervals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 3: Intervaly spolehlivosti
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex04_one_sample_tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 4: Jednovýběrové testy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex05_two_sample_tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 5: Dva výběry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex06_power_multiple_testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 6: Síla testu a mnohonásobné testování
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex07_anova_nonparametric/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 7: ANOVA a neparametrické testy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex08_categorical_data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 8: Kategoriální data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex09_correlation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 9: Korelace
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex10_linear_regression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 10: Lineární regrese
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex11_diagnostic_agreement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 11: Diagnostické testy a shoda metod
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex12_mini_study/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 12: Souhrnná volba testu
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spst-lib/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Knihovna spst-lib
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mereni/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Praktická měření
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Obsah">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Obsah
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#obsah" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Obsah
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cíle-cvičení" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cíle cvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#struktura-cvičení" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Struktura cvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#instalace-a-spuštění" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instalace a spuštění
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#knihovna-spst-lib" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Knihovna spst-lib
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teoretický-základ" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Teoretický základ
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Teoretický základ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-jednofaktorová-analýza-rozptylu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Jednofaktorová analýza rozptylu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-tabulka-analýzy-rozptylu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Tabulka analýzy rozptylu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-míra-účinku-η²" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Míra účinku η²
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-předpoklady-analýzy-rozptylu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Předpoklady analýzy rozptylu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-tukeyho-metoda-mnohonásobného-porovnání" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 Tukeyho metoda mnohonásobného porovnání
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#56-pořadí-a-shody" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6 Pořadí a shody
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#57-znaménkový-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7 Znaménkový test
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#58-wilcoxonův-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.8 Wilcoxonův test
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#59-mannůvwhitneyův-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.9 Mannův–Whitneyův test
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#510-kruskalůvwallisův-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.10 Kruskalův–Wallisův test
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#511-kdy-volit-neparametrický-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.11 Kdy volit neparametrický test
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#měření" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Měření
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Měření">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hod-míčkem-třemi-technikami-analýza-rozptylu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hod míčkem třemi technikami (analýza rozptylu)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#zápis-do-pythonu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zápis do Pythonu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#konfigurace-projektu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Konfigurace projektu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pokyny-k-vypracování" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pokyny k vypracování
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pokyny k vypracování">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#předpoklad-knihovna-spst-lib" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Předpoklad: knihovna spst-lib
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blok-1-tabulka-anova-v-spst_libanovapy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blok 1: tabulka ANOVA v spst_lib/anova.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blok-2-pořadí-v-spst_libnonparametricpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blok 2: pořadí v spst_lib/nonparametric.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blok-3-pořadové-testy-v-spst_libnonparametricpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blok 3: pořadové testy v spst_lib/nonparametric.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blok-4-simulace-v-srcsimulationpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blok 4: simulace v src/simulation.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#experimenty" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Experimenty
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rozšiřující-úkoly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rozšiřující úkoly
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lokální-testování" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lokální testování
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#příklady-k-procvičení" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Příklady k procvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#zdroje" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zdroje
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="cvičení-7-anova-a-neparametrické-testy">Cvičení 7: ANOVA a neparametrické testy<a class="headerlink" href="#cvičení-7-anova-a-neparametrické-testy" title="Permanent link">&para;</a></h1>
+<p>Cvičení navazuje na dvouvýběrové testy ze cvičení 5 a na mnohonásobné testování ze
+cvičení 6. Porovnává střední hodnotu jedné veličiny ve více skupinách jednofaktorovou
+analýzou rozptylu (ANOVA): tabulka součtů čtverců, F-test, míra účinku <span class="arithmatex">\(\eta^2\)</span>, ověření
+předpokladů a Tukeyho metoda pro dvojice skupin. Druhá polovina cvičení zavádí pořadové
+(neparametrické) testy: pořadí se shodami, znaménkový test, Wilcoxonův test
+jednovýběrový a párový, Mannův–Whitneyův test a Kruskalův–Wallisův test, a simulací
+ukazuje, kdy je neparametrický test vhodnější než t-test. Data jsou hmotnost tří druhů
+tučňáků (Palmer Penguins), rozměry květů kosatců (Iris) a vlastní měření doletu ve třech
+skupinách. Do knihovny <code>spst-lib</code> přibývají moduly <code>anova</code> a <code>nonparametric</code>.</p>
+<h2 id="obsah">Obsah<a class="headerlink" href="#obsah" title="Permanent link">&para;</a></h2>
+<ol>
+<li><a href="#cíle-cvičení">Cíle cvičení</a></li>
+<li><a href="#struktura-cvičení">Struktura cvičení</a></li>
+<li><a href="#instalace-a-spuštění">Instalace a spuštění</a></li>
+<li><a href="#knihovna-spst-lib">Knihovna spst-lib</a></li>
+<li><a href="#teoretický-základ">Teoretický základ</a></li>
+<li><a href="#měření">Měření</a></li>
+<li><a href="#data">Data</a></li>
+<li><a href="#konfigurace-projektu">Konfigurace projektu</a></li>
+<li><a href="#pokyny-k-vypracování">Pokyny k vypracování</a></li>
+<li><a href="#lokální-testování">Lokální testování</a></li>
+<li><a href="#příklady-k-procvičení">Příklady k procvičení</a></li>
+<li><a href="#zdroje">Zdroje</a></li>
+</ol>
+<h2 id="cíle-cvičení">Cíle cvičení<a class="headerlink" href="#cíle-cvičení" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Analýza rozptylu.</strong> Rozložit celkovou variabilitu na část mezi skupinami a uvnitř
+   skupin, sestavit tabulku ANOVA (SS, df, MS, F, p) i ze souhrnů skupin a rozhodnout
+   o shodě středních hodnot.</li>
+<li><strong>Míra účinku a předpoklady.</strong> Spočítat <span class="arithmatex">\(\eta^2\)</span>, ověřit normalitu ve skupinách a na
+   reziduích a shodu rozptylů a posoudit, co porušení předpokladů znamená.</li>
+<li><strong>Párová porovnání.</strong> Vyložit Tukeyho metodu a rozdíl mezi celkovým F-testem
+   a porovnáním dvojic skupin.</li>
+<li><strong>Pořadí a shody.</strong> Přidělit pořadí s průměrnými pořadími shod a vysvětlit, proč
+   pořadové testy nezávisí na tvaru rozdělení.</li>
+<li><strong>Pořadové testy.</strong> Provést znaménkový test, Wilcoxonův test jednovýběrový a párový,
+   Mannův–Whitneyův a Kruskalův–Wallisův test s přesným rozdělením i normální
+   aproximací a rozlišit konvence statistik.</li>
+<li><strong>Volba testu.</strong> Simulací porovnat hladinu a sílu t-testu, Wilcoxonova a znaménkového
+   testu pro normální rozdělení a rozdělení s těžšími chvosty.</li>
+</ol>
+<h2 id="struktura-cvičení">Struktura cvičení<a class="headerlink" href="#struktura-cvičení" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>cv07_anova_nonparametric/
+├── cviceni_07.py              vstupní skript = jízdní řád (fáze 1–6 a main)
+├── config.yaml                veškeré nastavení (data, α, simulace, seed, …)
+├── README.md
+├── requirements.txt
+├── pytest.ini
+├── src/                       látka cvičení
+│   ├── __init__.py
+│   ├── anova_analysis.py      souhrny skupin, předpoklady, ANOVA, Tukey
+│   ├── rank_analysis.py       Kruskal–Wallis, párové Mannovy–Whitneyovy testy
+│   ├── simulation.py          t-test proti pořadovým testům simulací (úkol)
+│   └── extensions.py          rozšiřující úkoly (nepovinné)
+├── spst_lib/                  knihovna spst-lib
+│   ├── __init__.py
+│   ├── core.py                přepravky výsledků a kontroly vstupů
+│   ├── describe.py            průměr a rozptyl (ze cvičení 2)
+│   ├── tables.py              kritické hodnoty a p-hodnota (ze cvičení 5)
+│   ├── onesample.py           jednovýběrový t-test (ze cvičení 4)
+│   ├── power.py               binomický test (ze cvičení 6)
+│   ├── anova.py               tabulka ANOVA a η² (nový modul, úkoly)
+│   └── nonparametric.py       pořadí a pořadové testy (nový modul, úkoly)
+├── dataio/                    data, konfigurace, grafy (předvyplněné)
+│   ├── __init__.py
+│   ├── config_manager.py      dataclassy, load_config, validate_config
+│   ├── loader.py              Palmer Penguins, Iris, dolet ve skupinách
+│   └── plotting.py            skupiny, Q-Q graf reziduí, podíly zamítnutí
+├── utils/                     orchestrace pipeline (předvyplněné)
+│   ├── __init__.py
+│   ├── containers.py          přepravka výsledku simulace
+│   ├── library_check.py       kontrola funkcí spst_lib (fáze 6)
+│   └── reporting.py           bannery a hlášky [NENI HOTOVO], [CHYBA …]
+├── data/
+│   ├── measurement_template.csv   šablona: skupina a dolet
+│   ├── measurement_example.csv    syntetická ukázka (3 skupiny po 4)
+│   ├── make_example.py            skript, který ukázku vyrobil
+│   └── own/                       vlastní měření (není v repozitáři)
+├── graphs/                    grafy z běhů pipeline
+│   └── .gitkeep
+├── test_cviceni_07.py
+└── test_data/
+    └── reference_cv07.npz     referenční hodnoty pro testy a fázi 6
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Soubor</th>
+<th>Obsah</th>
+<th>Úkol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>spst_lib/describe.py</code></td>
+<td><code>mean</code>, <code>var</code></td>
+<td>zkopírovat ze cvičení 2</td>
+</tr>
+<tr>
+<td><code>spst_lib/tables.py</code></td>
+<td><code>critical_value</code>, <code>p_value</code>; předvyplněné <code>distribution</code>, <code>quantile</code>, <code>critical_table</code>, <code>format_critical_table</code></td>
+<td>zkopírovat ze cvičení 5</td>
+</tr>
+<tr>
+<td><code>spst_lib/onesample.py</code></td>
+<td><code>ttest_1samp</code></td>
+<td>zkopírovat ze cvičení 4</td>
+</tr>
+<tr>
+<td><code>spst_lib/power.py</code></td>
+<td><code>binomtest</code>; předvyplněné <code>binom_pmf</code></td>
+<td>zkopírovat ze cvičení 6</td>
+</tr>
+<tr>
+<td><code>spst_lib/anova.py</code></td>
+<td><code>sum_of_squares</code>, <code>f_test</code>, <code>eta_squared</code>; předvyplněné <code>anova_summary</code>, <code>f_oneway</code>, <code>format_anova_table</code></td>
+<td>ano (blok 1)</td>
+</tr>
+<tr>
+<td><code>spst_lib/nonparametric.py</code></td>
+<td><code>rankdata</code>, <code>sign_test</code>, <code>wilcoxon</code>, <code>mannwhitneyu</code>, <code>kruskal</code>; předvyplněné <code>tie_term</code>, <code>signed_rank_pmf</code>, <code>rank_sum_pmf</code>, <code>exact_pvalue</code>, <code>normal_pvalue</code></td>
+<td>ano (bloky 2 a 3)</td>
+</tr>
+<tr>
+<td><code>src/simulation.py</code></td>
+<td><code>LocationStudy.replicate</code>; předvyplněné <code>draw</code>, <code>exact_levels</code></td>
+<td>ano (blok 4)</td>
+</tr>
+<tr>
+<td><code>src/extensions.py</code></td>
+<td><code>welch_anova</code>, <code>dunn</code>, <code>friedman</code></td>
+<td>nepovinné (rozšiřující úkoly)</td>
+</tr>
+<tr>
+<td><code>src/anova_analysis.py</code>, <code>src/rank_analysis.py</code>, <code>spst_lib/core.py</code></td>
+<td>postup analýzy, přepravky výsledků</td>
+<td>ne</td>
+</tr>
+<tr>
+<td><code>dataio/</code>, <code>utils/</code>, <code>cviceni_07.py</code>, testy</td>
+<td>načtení dat, konfigurace, grafy, hlášky, kontrola knihovny</td>
+<td>ne</td>
+</tr>
+</tbody>
+</table>
+<p>Soubory <code>__init__.py</code> neupravujte. Neupravujte ani balíky <code>dataio/</code> a <code>utils/</code>, vstupní
+skript <code>cviceni_07.py</code> a testy.</p>
+<h2 id="instalace-a-spuštění">Instalace a spuštění<a class="headerlink" href="#instalace-a-spuštění" title="Permanent link">&para;</a></h2>
+<p>Windows (PowerShell), v adresáři cvičení:</p>
+<div class="highlight"><pre><span></span><code><span class="n">py</span> <span class="p">-</span><span class="n">3</span><span class="p">.</span><span class="n">12</span> <span class="n">-m</span> <span class="n">venv</span> <span class="p">.</span><span class="n">venv</span>
+<span class="p">.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">Activate</span><span class="p">.</span><span class="n">ps1</span>
+<span class="n">python</span> <span class="n">-m</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">-r</span> <span class="n">requirements</span><span class="p">.</span><span class="n">txt</span>
+<span class="n">python</span> <span class="n">cviceni_07</span><span class="p">.</span><span class="n">py</span>
+</code></pre></div>
+<p>Pokud PowerShell aktivaci zakáže, povolte skripty pro aktuálního uživatele příkazem
+<code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code>, nebo spouštějte interpret přímo:
+<code>.venv\Scripts\python cviceni_07.py</code>.</p>
+<p>Linux a macOS:</p>
+<div class="highlight"><pre><span></span><code>python3.12<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+<span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+python<span class="w"> </span>cviceni_07.py
+</code></pre></div>
+<p>Pipeline proběhne až do konce i s nedokončenými úkoly. Nedokončený úkol vypíše hlášku
+<code>[NENI HOTOVO] Úkol: …</code>; fáze, která funkci volá, a fáze na ní závislé se přeskočí
+(<code>[PRESKOCENO]</code>), nezávislé fáze pokračují. Výpočet, který potřebuje nedokončenou funkci,
+tedy neproběhne, dokud ji nedoplníte. Chyba v implementaci (jiná výjimka než
+<code>NotImplementedError</code>) se vypíše jako <code>[CHYBA IMPLEMENTACE] &lt;typ&gt;: &lt;zpráva&gt;</code>. Grafy se
+ukládají do <code>graphs/</code>. Čísla ve výpisu pipeline jsou s desetinnou tečkou (formát
+Pythonu), v grafech s desetinnou čárkou. Simulace s výchozím nastavením trvá několik
+sekund.</p>
+<h2 id="knihovna-spst-lib">Knihovna spst-lib<a class="headerlink" href="#knihovna-spst-lib" title="Permanent link">&para;</a></h2>
+<p>Princip knihovny <code>spst-lib</code> je popsán ve cvičení 2 a na stránce webu <em>Jak pracovat se
+šablonami a knihovnou spst-lib</em>. Toto cvičení volá čtyři moduly z předchozích cvičení
+a přidává dva nové:</p>
+<table>
+<thead>
+<tr>
+<th>Modul</th>
+<th>Odkud</th>
+<th>Funkce, které cvičení volá</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>describe.py</code></td>
+<td>cvičení 2</td>
+<td><code>mean(x)</code><br><code>var(x, ddof=1)</code></td>
+</tr>
+<tr>
+<td><code>tables.py</code></td>
+<td>cvičení 5 (s rozdělením F)</td>
+<td><code>critical_value(dist, alpha, alternative, df)</code><br><code>p_value(dist, statistic, alternative, df)</code></td>
+</tr>
+<tr>
+<td><code>onesample.py</code></td>
+<td>cvičení 4</td>
+<td><code>ttest_1samp(x, popmean, alternative)</code></td>
+</tr>
+<tr>
+<td><code>power.py</code></td>
+<td>cvičení 6</td>
+<td><code>binomtest(k, n, p, alternative)</code></td>
+</tr>
+<tr>
+<td><code>anova.py</code></td>
+<td>nový</td>
+<td><code>sum_of_squares(nobs, means, variances)</code><br><code>f_test(ss_between, ss_within, n_groups, n_total)</code><br><code>eta_squared(ss_between, ss_within)</code><br><code>f_oneway(*groups)</code></td>
+</tr>
+<tr>
+<td><code>nonparametric.py</code></td>
+<td>nový</td>
+<td><code>rankdata(x)</code><br><code>sign_test(x, y, alternative)</code><br><code>wilcoxon(x, y, alternative, method)</code><br><code>mannwhitneyu(x, y, alternative, method)</code><br><code>kruskal(*groups)</code></td>
+</tr>
+</tbody>
+</table>
+<p>Moduly z předchozích cvičení jsou v šabloně jako stuby stejného tvaru; zkopírujte do nich
+své funkce (<em>Pokyny k vypracování</em>, <em>Předpoklad</em>). Funkci <code>rankdata</code> budete potřebovat
+znovu ve cvičení 9 (Spearmanův koeficient).</p>
+<p>Funkce nových modulů mají výsledky jako <code>scipy.stats</code>: <code>f_oneway</code> vrací přepravku
+<code>AnovaTable</code> se statistikou a p-hodnotou jako <code>scipy.stats.f_oneway</code> a navíc se součty
+čtverců a stupni volnosti; pořadové testy vracejí <code>RankTestResult</code> (<code>statistic</code>,
+<code>pvalue</code>) jako <code>scipy.stats.wilcoxon</code> a <code>mannwhitneyu</code>, znaménkový test
+<code>BinomTestResult</code> binomického testu a Kruskalův–Wallisův test <code>HypothesisResult</code>
+(<code>statistic</code>, <code>df</code>, <code>pvalue</code>). Konvence statistik a p-hodnot popisují sekce 5.8 až 5.10.
+Přepravky jsou v <code>spst_lib/core.py</code>.</p>
+<p>Pipeline počítá vždy knihovnou <code>spst_lib</code>; záložní výpočet přes <code>scipy</code> není. Fáze 6
+(<em>Kontrola knihovny</em>) spustí každou funkci knihovny na pevných vstupech uložených
+v <code>test_data/reference_cv07.npz</code> a porovná výsledek s hotovou funkcí <code>scipy.stats</code>, kde
+ji <code>scipy</code> má (<code>tmean</code>, <code>tvar</code>, <code>ttest_1samp</code>, <code>binomtest</code>, <code>f_oneway</code>, <code>rankdata</code>,
+<code>wilcoxon</code>, <code>mannwhitneyu</code>, <code>kruskal</code>), jinak s uloženými čísly (kritické hodnoty
+a p-hodnoty; součty čtverců, F-test a <span class="arithmatex">\(\eta^2\)</span> ze <code>statsmodels</code>). U každé funkce vypíše
+shodu, rozdíl nad tolerancí, nebo „není hotová“ s textem úkolu, který chybí. Ve
+<code>spst_lib</code> se ze <code>scipy.stats</code> používají jen distribuční funkce, kvantily
+a pravděpodobnosti binomického rozdělení, nikoli hotové testy.</p>
+<h2 id="teoretický-základ">Teoretický základ<a class="headerlink" href="#teoretický-základ" title="Permanent link">&para;</a></h2>
+<h3 id="51-jednofaktorová-analýza-rozptylu">5.1 Jednofaktorová analýza rozptylu<a class="headerlink" href="#51-jednofaktorová-analýza-rozptylu" title="Permanent link">&para;</a></h3>
+<p>Veličina se měří v <span class="arithmatex">\(k\)</span> skupinách (úrovních jednoho faktoru): skupina <span class="arithmatex">\(j\)</span> má <span class="arithmatex">\(n_j\)</span> hodnot
+<span class="arithmatex">\(x_{1j}, \dots, x_{n_j j}\)</span>, celkem je <span class="arithmatex">\(N = \sum_j n_j\)</span> hodnot. Model předpokládá, že
+hodnoty skupiny <span class="arithmatex">\(j\)</span> jsou nezávislé a mají rozdělení <span class="arithmatex">\(N(\mu_j; \sigma^2)\)</span> se stejným
+rozptylem ve všech skupinách. Hypotézy jsou</p>
+<div class="arithmatex">\[H_0\colon \mu_1 = \mu_2 = \dots = \mu_k, \qquad H_1\colon \text{aspoň dvě střední hodnoty se liší}.\]</div>
+<p>Proč ne <span class="arithmatex">\(\binom{k}{2}\)</span> dvouvýběrových t-testů: každý test má hladinu <span class="arithmatex">\(\alpha\)</span> a pro tři
+skupiny jsou to tři testy, takže pravděpodobnost aspoň jednoho chybného zamítnutí
+přesáhne <span class="arithmatex">\(\alpha\)</span> (cvičení 6). Analýza rozptylu odpoví jedním testem na otázku, zda se
+střední hodnoty liší vůbec; které dvojice se liší, řeší až párová porovnání (sekce 5.5).
+Pro dvě skupiny je analýza rozptylu totéž co Studentův t-test: <span class="arithmatex">\(F = t^2\)</span> a p-hodnoty se
+rovnají.</p>
+<h3 id="52-tabulka-analýzy-rozptylu">5.2 Tabulka analýzy rozptylu<a class="headerlink" href="#52-tabulka-analýzy-rozptylu" title="Permanent link">&para;</a></h3>
+<p>Celkový průměr je <span class="arithmatex">\(\bar x = \frac{1}{N}\sum_j n_j \bar x_j\)</span>, kde <span class="arithmatex">\(\bar x_j\)</span> je průměr
+skupiny <span class="arithmatex">\(j\)</span>. Celková variabilita se rozkládá na dvě části:</p>
+<div class="arithmatex">\[\underbrace{\sum_j \sum_i (x_{ij} - \bar x)^2}_{SS_T} = \underbrace{\sum_j n_j (\bar x_j - \bar x)^2}_{SS_A} + \underbrace{\sum_j \sum_i (x_{ij} - \bar x_j)^2}_{SS_E}.\]</div>
+<p><span class="arithmatex">\(SS_A\)</span> (součet čtverců mezi skupinami, faktor A) měří, jak se liší průměry skupin,
+<span class="arithmatex">\(SS_E\)</span> (uvnitř skupin, reziduální) rozptýlení hodnot kolem průměru vlastní skupiny.
+Protože <span class="arithmatex">\(\sum_i (x_{ij} - \bar x_j)^2 = (n_j - 1) s_j^2\)</span>, stačí ke všemu souhrny skupin
+<span class="arithmatex">\(n_j\)</span>, <span class="arithmatex">\(\bar x_j\)</span> a <span class="arithmatex">\(s_j^2\)</span>:</p>
+<div class="arithmatex">\[SS_E = \sum_j (n_j - 1)\, s_j^2.\]</div>
+<p>Součty čtverců se dělí stupni volnosti (pojem vysvětluje cvičení 1, sekce 5.3, podsekce
+<em>Stupně volnosti</em>) a vznikají střední čtverce (MS):</p>
+<table>
+<thead>
+<tr>
+<th>Zdroj variability</th>
+<th>SS</th>
+<th>df</th>
+<th>MS</th>
+<th>F</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>mezi skupinami (A)</td>
+<td><span class="arithmatex">\(SS_A\)</span></td>
+<td><span class="arithmatex">\(k - 1\)</span></td>
+<td><span class="arithmatex">\(MS_A = SS_A/(k-1)\)</span></td>
+<td><span class="arithmatex">\(F = MS_A/MS_E\)</span></td>
+</tr>
+<tr>
+<td>uvnitř skupin (E)</td>
+<td><span class="arithmatex">\(SS_E\)</span></td>
+<td><span class="arithmatex">\(N - k\)</span></td>
+<td><span class="arithmatex">\(MS_E = SS_E/(N-k)\)</span></td>
+<td></td>
+</tr>
+<tr>
+<td>celkem (T)</td>
+<td><span class="arithmatex">\(SS_T\)</span></td>
+<td><span class="arithmatex">\(N - 1\)</span></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><span class="arithmatex">\(MS_E\)</span> je sdružený odhad rozptylu <span class="arithmatex">\(\sigma^2\)</span> (zobecnění sdruženého rozptylu ze cvičení 5)
+a platí vždy; <span class="arithmatex">\(MS_A\)</span> odhaduje <span class="arithmatex">\(\sigma^2\)</span> jen při platné <span class="arithmatex">\(H_0\)</span>, jinak je v průměru větší.
+Při platné <span class="arithmatex">\(H_0\)</span> má statistika <span class="arithmatex">\(F\)</span> Fisherovo–Snedecorovo rozdělení <span class="arithmatex">\(F(k-1;\ N-k)\)</span>.
+Test je pravostranný: <span class="arithmatex">\(H_0\)</span> se zamítá pro velké <span class="arithmatex">\(F\)</span>, tj. pro <span class="arithmatex">\(F \ge F_{1-\alpha}(k-1;\ N-k)\)</span>,
+p-hodnota je <span class="arithmatex">\(P(F \ge F_{\text{poz}})\)</span>. Malé <span class="arithmatex">\(F\)</span> (průměry skupin bližší, než odpovídá
+rozptylu uvnitř skupin) žádnou alternativu nepodporuje.</p>
+<h3 id="53-míra-účinku-η²">5.3 Míra účinku η²<a class="headerlink" href="#53-míra-účinku-η²" title="Permanent link">&para;</a></h3>
+<p>Výsledek F-testu závisí na rozsahu skupin: při velkém <span class="arithmatex">\(N\)</span> vyjde významný i zanedbatelný
+rozdíl. Velikost účinku popisuje podíl variability vysvětlený skupinami</p>
+<div class="arithmatex">\[\eta^2 = \frac{SS_A}{SS_T} = \frac{SS_A}{SS_A + SS_E}, \qquad 0 \le \eta^2 \le 1.\]</div>
+<p><span class="arithmatex">\(\eta^2 = 0\)</span>, když mají všechny skupiny stejný průměr; <span class="arithmatex">\(\eta^2 = 1\)</span>, když jsou hodnoty
+uvnitř každé skupiny stejné. Výběrové <span class="arithmatex">\(\eta^2\)</span> účinek v populaci mírně nadhodnocuje,
+zvlášť u malých skupin. Výsledek analýzy rozptylu se uvádí s <span class="arithmatex">\(F\)</span>, oběma stupni volnosti,
+p-hodnotou a <span class="arithmatex">\(\eta^2\)</span>, například <span class="arithmatex">\(F(2;\ 339) = 343{,}6\)</span>, <span class="arithmatex">\(p &lt; 0{,}001\)</span>, <span class="arithmatex">\(\eta^2 = 0{,}6697\)</span>.</p>
+<h3 id="54-předpoklady-analýzy-rozptylu">5.4 Předpoklady analýzy rozptylu<a class="headerlink" href="#54-předpoklady-analýzy-rozptylu" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Předpoklad</th>
+<th>Jak se ověří</th>
+<th>Co při porušení</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>nezávislá pozorování</td>
+<td>z plánu měření (každá hodnota jiná osoba, jiný předmět)</td>
+<td>test nelze zachránit výpočtem</td>
+</tr>
+<tr>
+<td>normalita v každé skupině</td>
+<td>Shapirův–Wilkův test a Q-Q graf ve skupinách, u malých skupin na reziduích <span class="arithmatex">\(e_{ij} = x_{ij} - \bar x_j\)</span></td>
+<td>při větších <span class="arithmatex">\(n_j\)</span> málo citlivé; jinak Kruskalův–Wallisův test</td>
+</tr>
+<tr>
+<td>shoda rozptylů</td>
+<td>Leveneův test (varianta s mediánem), poměr největší a nejmenší směrodatné odchylky</td>
+<td>Welchova analýza rozptylu (rozšiřující úkol R1)</td>
+</tr>
+</tbody>
+</table>
+<p>Rezidua všech skupin mají při platném modelu rozdělení <span class="arithmatex">\(N(0; \sigma^2)\)</span>, proto se
+normalita u malých skupin posuzuje na všech <span class="arithmatex">\(N\)</span> reziduích najednou: tři skupiny po
+čtyřech hodnotách dají 12 reziduí, ve skupině jsou jen 4 hodnoty. Leveneův test je
+analýza rozptylu absolutních odchylek <span class="arithmatex">\(|x_{ij} - \tilde x_j|\)</span> od mediánu skupiny
+(<code>scipy.stats.levene</code> s <code>center="median"</code>). Shapirův–Wilkův i Leveneův test počítá
+pipeline hotovými funkcemi <code>scipy.stats</code>; jsou jen kontrolou, knihovna je nemá.</p>
+<blockquote>
+<p>Nezamítnutí <span class="arithmatex">\(H_0\)</span> testu normality ani testu shody rozptylů předpoklad nedokazuje:
+u malých skupin mají tyto testy malou sílu, u velkých zamítnou i nepodstatnou odchylku.
+Rozhoduje plán měření, graf a velikost odchylky, ne jen p-hodnota.</p>
+</blockquote>
+<h3 id="55-tukeyho-metoda-mnohonásobného-porovnání">5.5 Tukeyho metoda mnohonásobného porovnání<a class="headerlink" href="#55-tukeyho-metoda-mnohonásobného-porovnání" title="Permanent link">&para;</a></h3>
+<p>Zamítne-li analýza rozptylu <span class="arithmatex">\(H_0\)</span>, následuje otázka, které dvojice skupin se liší. Tukeyho
+metoda (HSD, <em>honestly significant difference</em>) porovná všechny dvojice <span class="arithmatex">\((i, j)\)</span> tak,
+aby pravděpodobnost aspoň jednoho chybného zamítnutí ve všech porovnáních byla nejvýše
+<span class="arithmatex">\(\alpha\)</span>. Pro dvojici spočítá rozdíl průměrů <span class="arithmatex">\(\bar x_i - \bar x_j\)</span> a simultánní interval
+spolehlivosti</p>
+<div class="arithmatex">\[\bar x_i - \bar x_j \pm q_{1-\alpha}(k;\ N-k)\, \sqrt{\frac{MS_E}{2}\left(\frac{1}{n_i} + \frac{1}{n_j}\right)},\]</div>
+<p>kde <span class="arithmatex">\(q_{1-\alpha}\)</span> je kvantil studentizovaného rozpětí. Interval, který neobsahuje nulu,
+odpovídá upravené p-hodnotě nejvýše <span class="arithmatex">\(\alpha\)</span>. Pipeline volá hotovou funkci
+<code>scipy.stats.tukey_hsd</code>; cvičení metodu jen vykládá. Celkový F-test a Tukeyho porovnání
+se nemusejí shodovat: F-test může zamítnout, i když žádná dvojice samostatně nevyjde, a
+naopak.</p>
+<h3 id="56-pořadí-a-shody">5.6 Pořadí a shody<a class="headerlink" href="#56-pořadí-a-shody" title="Permanent link">&para;</a></h3>
+<p>Pořadové testy nepracují s hodnotami, ale s jejich pořadím. Výběr se seřadí vzestupně,
+nejmenší hodnota dostane pořadí 1 a největší <span class="arithmatex">\(n\)</span>. Shodné hodnoty (shody, <em>ties</em>) dostanou
+průměr pořadí, která by jinak obsadily: hodnoty 3, 5, 5, 8 mají pořadí 1; 2,5; 2,5; 4.
+Součet pořadí je vždy <span class="arithmatex">\(n(n+1)/2\)</span>.</p>
+<p>Pořadí se nezmění žádnou rostoucí transformací dat (logaritmus, převod jednotek), proto
+pořadové testy nezávisí na tvaru rozdělení a odlehlá hodnota je ovlivní nejvýš tím, že
+dostane krajní pořadí. Za tuto odolnost se platí ztrátou části informace: o kolik je
+hodnota větší, test nevidí.</p>
+<p>Shody mění rozptyl pořadových statistik. Korekce se počítá ze součtu</p>
+<div class="arithmatex">\[\sum (t^3 - t)\]</div>
+<p>přes všechny skupiny shodných hodnot, kde <span class="arithmatex">\(t\)</span> je počet hodnot ve skupině shod; hodnoty
+3, 5, 5, 8 mají jednu skupinu <span class="arithmatex">\(t = 2\)</span> a součet <span class="arithmatex">\(2^3 - 2 = 6\)</span>. Bez shod je součet 0.</p>
+<h3 id="57-znaménkový-test">5.7 Znaménkový test<a class="headerlink" href="#57-znaménkový-test" title="Permanent link">&para;</a></h3>
+<p>Znaménkový test je nejjednodušší test o mediánu. Pro párová data <span class="arithmatex">\((x_i, y_i)\)</span> se
+počítají rozdíly <span class="arithmatex">\(d_i = x_i - y_i\)</span>, pro jeden výběr přímo hodnoty <span class="arithmatex">\(d_i = x_i\)</span>. Hypotéza
+<span class="arithmatex">\(H_0\)</span>: medián rozdílů je 0, tj. kladný a záporný rozdíl jsou stejně pravděpodobné.
+Nulové rozdíly se vynechají; z <span class="arithmatex">\(n\)</span> nenulových rozdílů je <span class="arithmatex">\(k\)</span> kladných. Při platné <span class="arithmatex">\(H_0\)</span>
+má <span class="arithmatex">\(k\)</span> binomické rozdělení <span class="arithmatex">\(\mathrm{Bi}(n; 1/2)\)</span>, test je tedy binomický test ze
+cvičení 6 s <span class="arithmatex">\(p_0 = 0{,}5\)</span>. Alternativa <code>greater</code> znamená medián rozdílů větší než 0.</p>
+<p>Test předpokládá jen nezávislé páry a spojitou veličinu (nulové rozdíly jsou výjimkou).
+Nevyužívá velikost rozdílů, jen jejich znaménko, proto má ze tří testů této sekce
+nejmenší sílu, pokud jsou data přibližně normální.</p>
+<h3 id="58-wilcoxonův-test">5.8 Wilcoxonův test<a class="headerlink" href="#58-wilcoxonův-test" title="Permanent link">&para;</a></h3>
+<p>Wilcoxonův test (jednovýběrový, pro párová data na rozdílech) využije i velikost
+rozdílů. Nulové rozdíly se vynechají, <span class="arithmatex">\(n\)</span> je počet nenulových rozdílů. Absolutní hodnoty
+<span class="arithmatex">\(|d_i|\)</span> dostanou pořadí (sekce 5.6) a</p>
+<div class="arithmatex">\[T^+ = \sum_{d_i &gt; 0} \text{pořadí}(|d_i|), \qquad T^- = \sum_{d_i &lt; 0} \text{pořadí}(|d_i|), \qquad T^+ + T^- = \frac{n(n+1)}{2}.\]</div>
+<p><span class="arithmatex">\(H_0\)</span>: rozdělení rozdílů je symetrické kolem 0. Při platné <span class="arithmatex">\(H_0\)</span> má každé pořadí
+nezávisle s pravděpodobností 1/2 kladné znaménko. Z toho plyne <strong>přesné rozdělení</strong>
+<span class="arithmatex">\(T^+\)</span> (bez shod; funkce <code>signed_rank_pmf</code>) a jeho střední hodnota a rozptyl:</p>
+<div class="arithmatex">\[E(T^+) = \frac{n(n+1)}{4}, \qquad D(T^+) = \frac{n(n+1)(2n+1)}{24} - \frac{\sum (t^3 - t)}{48}.\]</div>
+<p>Druhý člen rozptylu je korekce na shody v <span class="arithmatex">\(|d_i|\)</span>. p-hodnota se počítá z <span class="arithmatex">\(T^+\)</span>:
+pro alternativu <code>greater</code> (posun nad 0) <span class="arithmatex">\(P(T^+ \ge t^+)\)</span>, pro <code>less</code> <span class="arithmatex">\(P(T^+ \le t^+)\)</span>,
+oboustranně dvojnásobek menšího z obou chvostů (rozdělení je symetrické), nejvýše 1.</p>
+<ul>
+<li><strong>Přesné rozdělení</strong> (<code>method="exact"</code>) platí jen bez shod; při shodách funkce vyvolá
+  <code>ValueError</code>.</li>
+<li><strong>Normální aproximace</strong> (<code>method="asymptotic"</code>) použije
+  <span class="arithmatex">\(z = (T^+ - E(T^+) - 0{,}5\,c)/\sqrt{D(T^+)}\)</span>, kde <span class="arithmatex">\(c = 1\)</span> pro <code>greater</code>, <span class="arithmatex">\(c = -1\)</span>
+  pro <code>less</code> a <span class="arithmatex">\(c\)</span> je znaménko <span class="arithmatex">\(T^+ - E(T^+)\)</span> oboustranně. Posun o 0,5 je <strong>korekce na
+  spojitost</strong>: statistika je diskrétní a posun k <span class="arithmatex">\(E(T^+)\)</span> p-hodnotu mírně zvětší. Výpočet
+  dělá předvyplněná funkce <code>normal_pvalue</code> přes vaši <code>tables.p_value</code>.</li>
+</ul>
+<p><strong>Konvence statistiky.</strong> Funkce vrací statistiku jako <code>scipy.stats.wilcoxon</code>:
+oboustranně <span class="arithmatex">\(\min(T^+, T^-)\)</span>, jednostranně <span class="arithmatex">\(T^+\)</span>. Statistické tabulky kritických hodnot
+uvádějí <span class="arithmatex">\(T = \min(T^+, T^-)\)</span> a zamítají pro malé <span class="arithmatex">\(T\)</span>. Porovnání se <code>scipy</code> platí pro
+<code>scipy.stats.wilcoxon(x, y, zero_method="wilcox", correction=True, method=…)</code>; pozor,
+výchozí nastavení <code>scipy</code> je <code>correction=False</code> a <code>method="auto"</code>.</p>
+<p>Test předpokládá nezávislé páry a symetrické rozdělení rozdílů. Je-li rozdělení
+nesymetrické, test může zamítat <span class="arithmatex">\(H_0\)</span> i při mediánu 0, a pak je vhodnější znaménkový
+test.</p>
+<h3 id="59-mannůvwhitneyův-test">5.9 Mannův–Whitneyův test<a class="headerlink" href="#59-mannůvwhitneyův-test" title="Permanent link">&para;</a></h3>
+<p>Mannův–Whitneyův test (také Wilcoxonův test pořadových součtů) porovnává dva nezávislé
+výběry <span class="arithmatex">\(x\)</span> (<span class="arithmatex">\(n_1\)</span> hodnot) a <span class="arithmatex">\(y\)</span> (<span class="arithmatex">\(n_2\)</span> hodnot). Všech <span class="arithmatex">\(N = n_1 + n_2\)</span> hodnot dostane
+společná pořadí, <span class="arithmatex">\(R_1\)</span> je součet pořadí výběru <span class="arithmatex">\(x\)</span> a</p>
+<div class="arithmatex">\[U_1 = R_1 - \frac{n_1(n_1+1)}{2}, \qquad U_2 = n_1 n_2 - U_1.\]</div>
+<p><span class="arithmatex">\(U_1\)</span> je počet dvojic <span class="arithmatex">\((x_i, y_j)\)</span> s <span class="arithmatex">\(x_i &gt; y_j\)</span> (shoda se počítá jako 1/2). <span class="arithmatex">\(H_0\)</span>: oba
+výběry pocházejí ze stejného rozdělení; alternativa <code>greater</code> znamená, že hodnoty <span class="arithmatex">\(x\)</span>
+bývají větší než hodnoty <span class="arithmatex">\(y\)</span>. Při platné <span class="arithmatex">\(H_0\)</span>:</p>
+<div class="arithmatex">\[E(U_1) = \frac{n_1 n_2}{2}, \qquad D(U_1) = \frac{n_1 n_2}{12}\left((N + 1) - \frac{\sum (t^3 - t)}{N(N-1)}\right),\]</div>
+<p>součet je přes skupiny shod všech <span class="arithmatex">\(N\)</span> hodnot. Přesné rozdělení <span class="arithmatex">\(U_1\)</span> (bez shod) dává
+předvyplněná funkce <code>rank_sum_pmf</code>, normální aproximace s korekcí na spojitost je
+stejná jako v sekci 5.8.</p>
+<p><strong>Konvence statistiky.</strong> Funkce vrací <span class="arithmatex">\(U_1\)</span> prvního výběru pro každý směr alternativy
+(jako <code>scipy.stats.mannwhitneyu(x, y, use_continuity=True, method=…)</code>). Statistické
+tabulky uvádějí <span class="arithmatex">\(\min(U_1, U_2)\)</span> a zamítají pro malé hodnoty.</p>
+<p>Mannův–Whitneyův test není testem shody mediánů bez dalšího předpokladu: zamítnutí
+znamená, že hodnoty jednoho výběru bývají větší. O mediánech vypovídá, jen když mají obě
+rozdělení stejný tvar a liší se posunem.</p>
+<h3 id="510-kruskalůvwallisův-test">5.10 Kruskalův–Wallisův test<a class="headerlink" href="#510-kruskalůvwallisův-test" title="Permanent link">&para;</a></h3>
+<p>Kruskalův–Wallisův test je pořadová obdoba analýzy rozptylu pro <span class="arithmatex">\(k\)</span> nezávislých skupin.
+Všech <span class="arithmatex">\(N\)</span> hodnot dostane společná pořadí, <span class="arithmatex">\(R_j\)</span> je součet pořadí ve skupině <span class="arithmatex">\(j\)</span>:</p>
+<div class="arithmatex">\[H = \frac{12}{N(N+1)} \sum_j \frac{R_j^2}{n_j} - 3(N+1), \qquad C = 1 - \frac{\sum (t^3 - t)}{N^3 - N}.\]</div>
+<p>Statistika s korekcí na shody je <span class="arithmatex">\(H/C\)</span> (bez shod <span class="arithmatex">\(C = 1\)</span>). <span class="arithmatex">\(H_0\)</span>: všechny skupiny
+pocházejí ze stejného rozdělení. Velké <span class="arithmatex">\(H\)</span> znamená, že se průměrná pořadí skupin
+<span class="arithmatex">\(R_j/n_j\)</span> liší víc, než odpovídá náhodě. Při platné <span class="arithmatex">\(H_0\)</span> a ne příliš malých skupinách
+má <span class="arithmatex">\(H\)</span> přibližně rozdělení <span class="arithmatex">\(\chi^2(k - 1)\)</span>; zamítá se pro
+<span class="arithmatex">\(H \ge \chi^2_{1-\alpha}(k - 1)\)</span>. Pro velmi malé skupiny (např. tři skupiny po čtyřech)
+je aproximace jen přibližná a statistické tabulky uvádějí přesné kritické hodnoty.
+Výsledek pipeline se proto označuje jako aproximace. Pro dvě skupiny je <span class="arithmatex">\(H\)</span> druhá
+mocnina z-statistiky Mannova–Whitneyova testu bez korekce na spojitost.</p>
+<p>Pipeline vždy vypíše i párová porovnání dvojic skupin Mannovým–Whitneyovým testem na
+Bonferroniho hladině <span class="arithmatex">\(\alpha/m\)</span>, kde <span class="arithmatex">\(m = k(k-1)/2\)</span> je počet dvojic (cvičení 6); vykládají
+se jen po zamítnutí <span class="arithmatex">\(H_0\)</span> Kruskalovým–Wallisovým testem.
+Rozšiřující úkol R2 ukazuje Dunnův test, který k tomu používá pořadí ze společného
+pořadí všech skupin.</p>
+<h3 id="511-kdy-volit-neparametrický-test">5.11 Kdy volit neparametrický test<a class="headerlink" href="#511-kdy-volit-neparametrický-test" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Situace</th>
+<th>Parametrický test</th>
+<th>Pořadový test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>jeden výběr, párová data</td>
+<td>t-test (cvičení 4, 5)</td>
+<td>Wilcoxonův test, znaménkový test</td>
+</tr>
+<tr>
+<td>dva nezávislé výběry</td>
+<td>Studentův, Welchův t-test (cvičení 5)</td>
+<td>Mannův–Whitneyův test</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(k\)</span> nezávislých skupin</td>
+<td>analýza rozptylu</td>
+<td>Kruskalův–Wallisův test</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(k\)</span> podmínek u týchž subjektů</td>
+<td>analýza rozptylu s opakovaným měřením (mimo cvičení)</td>
+<td>Friedmanův test (R3)</td>
+</tr>
+</tbody>
+</table>
+<p>Pořadový test je na místě, když je veličina pořadová (stupnice hodnocení), když jsou
+v datech odlehlé hodnoty, které nelze vyloučit, nebo když je rozdělení zjevně
+nenormální a skupiny jsou malé (u velkých skupin jsou t-test a analýza rozptylu díky
+centrální limitní větě přibližně platné i bez normality). Při normálních datech má
+pořadový test o něco menší sílu než parametrický.</p>
+<p>Fáze 5 to ukazuje simulací. Výběr <span class="arithmatex">\(n = 18\)</span> hodnot se střední hodnotou <span class="arithmatex">\(\delta\sigma\)</span>
+a <span class="arithmatex">\(\sigma = 1\)</span> z normálního rozdělení, nebo z Laplaceova rozdělení (oboustranně
+exponenciální, těžší chvosty), se testuje třemi testy <span class="arithmatex">\(H_0\)</span>: medián je 0. Podíl
+zamítnutí při <span class="arithmatex">\(\delta = 0\)</span> odhaduje skutečnou hladinu, jinak sílu. Wilcoxonův
+a znaménkový test mají diskrétní statistiku, a proto skutečnou hladinu menší než
+<span class="arithmatex">\(\alpha\)</span>; pro <span class="arithmatex">\(n = 18\)</span> oboustranně 0,04828 a 0,03088 (<code>exact_levels</code>). Výsledek fáze 5
+(2000 replikací, seed 20261229) je v sekci <em>Lokální testování</em>: pro normální rozdělení
+a <span class="arithmatex">\(\delta = 0{,}5\)</span> je t-test nejsilnější (0,5185), Wilcoxonův test jen o málo slabší
+(0,4960) a znaménkový test výrazně slabší (0,2940). Pro Laplaceovo rozdělení je
+Wilcoxonův test silnější než t-test (0,6010 proti 0,5430).</p>
+<p>Teorie to vyjadřuje asymptotickou relativní eficiencí (poměr rozsahů výběru potřebných
+ke stejné síle pro velké <span class="arithmatex">\(n\)</span>): Wilcoxonův test proti t-testu má pro normální rozdělení
+eficienci <span class="arithmatex">\(3/\pi = 0{,}9549\)</span>, pro Laplaceovo 1,5; znaménkový test <span class="arithmatex">\(2/\pi = 0{,}6366\)</span>
+a 2. Pro <span class="arithmatex">\(n = 18\)</span> je znaménkový test u Laplaceova rozdělení dokonce slabší
+než t-test (0,5130 proti 0,5430), mimo jiné proto, že jeho skutečná hladina je jen
+0,03088.</p>
+<h2 id="měření">Měření<a class="headerlink" href="#měření" title="Permanent link">&para;</a></h2>
+<p>Ke cvičení patří jedno měření: dolet ve třech skupinách (hod míčkem třemi technikami na
+praxi, náhradou papírové vlaštovky tří konstrukcí na hodině). Na praktické výuce
+v týdnu před cvičením se měří dolet hodu míčkem; naměřená data přinesete zapsaná
+v šabloně CSV. Pokud data nepřinesete, na začátku cvičení proběhne náhradní měření
+s papírovými vlaštovkami. Obě měření mají stejný tvar dat (skupina A, B, nebo C a dolet
+v metrech), proto používají jednu šablonu. Obecné zásady (souhlas měřené osoby,
+anonymizace, kvalita a zápis dat) uvádí stránka webu předmětu <em>Praktická měření
+v průběhu semestru</em>.</p>
+<p>Měří se jen osoby, které s měřením souhlasí. Do souboru se zapisuje jen pořadové číslo
+měření, skupina a dolet, žádná jména ani jiné údaje, podle kterých lze osobu určit.
+Naměřená data se nenahrávají do repozitáře ani jinam. Výsledek slouží jen jako příklad
+k výpočtu, nehodnotí se.</p>
+<h3 id="hod-míčkem-třemi-technikami-analýza-rozptylu">Hod míčkem třemi technikami (analýza rozptylu)<a class="headerlink" href="#hod-míčkem-třemi-technikami-analýza-rozptylu" title="Permanent link">&para;</a></h3>
+<p><strong>Otázka a hypotézy (předem).</strong> <em>Liší se střední dolet hodu míčkem při třech technikách
+hodu?</em> Techniky se stanoví před měřením, například A hod z místa čelně, B hod z místa
+z postavení bokem, C hod ze tří kroků rozběhu. <span class="arithmatex">\(H_0\colon \mu_A = \mu_B = \mu_C\)</span>,
+<span class="arithmatex">\(H_1\)</span>: aspoň dvě střední hodnoty se liší; <span class="arithmatex">\(\alpha = 0{,}05\)</span>. Kruskalův–Wallisův test se
+na stejných datech ptá, zda dolety některé skupiny bývají větší nebo menší.</p>
+<p><strong>Měření na praxi.</strong> Celá skupina na hřišti nebo v tělocvičně, alespoň 12 házejících
+(3 × 4, více je lepší).</p>
+<ul>
+<li>Pomůcky: tenisový míček (všichni házejí stejným), pásmo, páska na čáru hodu.</li>
+<li>Každý házející hází jen jednou technikou; techniku přidělí los tak, aby skupiny měly
+  stejný počet osob. Různí házející dělají skupiny nezávislými.</li>
+<li>Každý provede dva zkušební hody a jeden měřený hod; zapisuje se jen měřený hod
+  (jedna hodnota na osobu).</li>
+<li>Dolet se měří od čáry hodu k místu prvního dopadu kolmo na čáru, s rozlišením 10 cm.
+  Přešlap čáry znamená opakování hodu.</li>
+<li>Hází se jen na volné ploše ve vyznačeném směru; kdo nehází ani neměří, stojí za čárou
+  hodu.</li>
+</ul>
+<p><strong>Náhradní měření na hodině (15 minut).</strong> Dolet papírových vlaštovek tří konstrukcí A, B,
+C, z každé 4 vlaštovky, každá vlaštovka jeden hod (3 × 4 = 12 hodnot). Skupina složí
+12 vlaštovek ze stejného papíru A4 a očísluje je. Všechny tři konstrukce vycházejí ze
+stejné šipky, takže se liší jen jedním prvkem:</p>
+<ul>
+<li><strong>A – šipka:</strong> list A4 na výšku přeložit podélně napůl a rozložit; oba horní rohy
+  přehnout ke středové čáře; vzniklé šikmé hrany přehnout ještě jednou ke středové
+  čáře; vlaštovku složit podél středové čáry; obě křídla přehnout dolů tak, aby jejich
+  hrana byla rovnoběžná se spodní hranou trupu ve výšce asi 2 cm.</li>
+<li><strong>B – šipka s ohnutými konci křídel:</strong> jako A, navíc se zadní 2 cm každého křídla
+  (u odtokové hrany) ohnou nahoru o přibližně 45°.</li>
+<li><strong>C – šipka se zatíženou špičkou:</strong> jako A, navíc se na špičku trupu nasune jedna
+  kancelářská sponka.</li>
+</ul>
+<p>Pořadí hodů se určí losem, aby se konstrukce nestřídaly pravidelně. Hází jeden student ze
+stejného místa, ve stejné výšce a se stejnou silou. Dolet se měří od čáry hodu k místu
+prvního dopadu s rozlišením 10 cm a zapisuje do stejné šablony CSV. Každá vlaštovka je
+samostatná experimentální jednotka: čtyři hody jedné vlaštovky by nebyly nezávislá
+opakování.</p>
+<p><strong>Jednotky a očekávaný rozsah.</strong> Dolet v metrech s jedním desetinným místem (rozlišení
+0,1 m). Hod míčkem zhruba 10–60 m, vlaštovka zhruba 2–12 m; hodnotu mimo rozsah
+před zápisem ověřte.</p>
+<p><strong>Zdroje chyb.</strong> Rozdíly v síle a zručnosti házejících (u míčku hlavní zdroj variability
+uvnitř skupin), únava, vítr a proudění vzduchu, kvalita skládání vlaštovek, odečet místa
+dopadu (míček se odrazí, vlaštovka sklouzne). Rozlišení 10 cm vytváří shody, proto
+pipeline u pořadových testů počítá s korekcí na shody. Při čtyřech hodnotách ve skupině
+nelze normalitu ve skupinách prakticky ověřit; posuzuje se na reziduích (sekce 5.4).</p>
+<p><strong>Pomůcky (vlaštovky):</strong> 12 listů stejného papíru A4, 4 kancelářské sponky, svinovací
+metr, lepicí páska na čáru hodu.</p>
+<p><strong>Alternativní způsoby měření.</strong> Hod do dálky jinými předměty (frisbee, papírová koule),
+skok z místa třemi způsoby odrazu; jiný počet skupin nebo jiný rozsah skupin pipeline
+zpracuje bez změny kódu.</p>
+<p><strong>Zápis:</strong> <code>data/measurement_template.csv</code>, jeden řádek na hod:</p>
+<table>
+<thead>
+<tr>
+<th>Sloupec</th>
+<th>Obsah</th>
+<th>Jednotka</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>measurement_id</code></td>
+<td>pořadové číslo měření (žádné jméno)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>group</code></td>
+<td>skupina: technika hodu nebo konstrukce vlaštovky (<code>A</code>, <code>B</code>, <code>C</code>)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>distance_m</code></td>
+<td>dolet</td>
+<td>m</td>
+</tr>
+</tbody>
+</table>
+<h3 id="zápis-do-pythonu">Zápis do Pythonu<a class="headerlink" href="#zápis-do-pythonu" title="Permanent link">&para;</a></h3>
+<p>Zkopírujte šablonu do adresáře <code>data\own\</code> pod názvem <code>measurement.csv</code> a doplňte
+naměřené hodnoty:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">New-Item</span> <span class="n">-ItemType</span> <span class="n">Directory</span> <span class="n">-Force</span> <span class="n">data</span><span class="p">\</span><span class="n">own</span>
+<span class="nb">Copy-Item</span> <span class="n">data</span><span class="p">\</span><span class="n">measurement_template</span><span class="p">.</span><span class="n">csv</span> <span class="n">data</span><span class="p">\</span><span class="n">own</span><span class="p">\</span><span class="n">measurement</span><span class="p">.</span><span class="n">csv</span>
+</code></pre></div>
+<p>V <code>config.yaml</code> nastavte <code>data.source: board</code>. Fáze 1 pak čte soubor
+<code>data\own\measurement.csv</code>, a dokud neexistuje, syntetickou ukázku s upozorněním.
+Výsledek pipeline porovnejte s výpočtem na cvičení. Adresář <code>data\own\</code> je
+v <code>.gitignore</code>.</p>
+<p>Kontrola zpracování: bez vlastního souboru vypíše pipeline s <code>data.source: board</code> pro
+ukázku <span class="arithmatex">\(F = 8{,}003\)</span>, <span class="arithmatex">\(p = 0{,}01007\)</span> a <span class="arithmatex">\(H = 7{,}758\)</span>, <span class="arithmatex">\(p = 0{,}02067\)</span>.</p>
+<h2 id="data">Data<a class="headerlink" href="#data" title="Permanent link">&para;</a></h2>
+<p><strong>Palmer Penguins</strong> (<code>palmerpenguins.load_penguins()</code>, balík <code>palmerpenguins</code> 0.1.6, data
+jsou jeho součástí): 344 tučňáků tří druhů (Adelie, Chinstrap, Gentoo) ze tří ostrovů
+souostroví Palmer v Antarktidě, roky 2007–2009. Pro každého tučňáka délka a hloubka zobáku
+(mm), délka ploutve (mm), hmotnost (g) a pohlaví. Skupiny jsou druhy; tučňáci bez
+hodnoty zvolené proměnné se vynechají a pipeline jejich počet vypíše (u hmotnosti 2).</p>
+<ul>
+<li><strong>Citace:</strong> Horst, A. M., Hill, A. P., Gorman, K. B. (2020): palmerpenguins: Palmer
+  Archipelago (Antarctica) penguin data. R package version 0.1.0.
+  doi:10.5281/zenodo.3960218. Data: Gorman, K. B., Williams, T. D., Fraser, W. R.
+  (2014): Ecological sexual dimorphism and environmental variability within a community
+  of Antarctic penguins (genus <em>Pygoscelis</em>). <em>PLoS ONE</em> 9(3): e90081,
+  https://doi.org/10.1371/journal.pone.0090081.</li>
+<li><strong>Licence:</strong> data jsou k dispozici pod licencí CC0 v souladu s pravidly Palmer Station
+  LTER; balík <code>palmerpenguins</code> má licenci MIT.</li>
+</ul>
+<p><strong>Iris</strong> (<code>sklearn.datasets.load_iris()</code>, balík <code>scikit-learn</code> 1.9.1, data jsou jeho
+součástí): 150 květů kosatců tří druhů (setosa, versicolor, virginica), 50 od každého
+druhu; délka a šířka kališního lístku (<code>sepal_length</code>, <code>sepal_width</code>) a korunního
+lístku (<code>petal_length</code>, <code>petal_width</code>), vše v cm.</p>
+<ul>
+<li><strong>Citace:</strong> Fisher, R. A. (1936). The use of multiple measurements in taxonomic
+  problems. <em>Annals of Eugenics</em>, 7(2), 179–188.
+  https://doi.org/10.1111/j.1469-1809.1936.tb02137.x (popis dat v balíku uvádí
+  název časopisu chybně jako „Annual Eugenics“).</li>
+<li><strong>Licence:</strong> CC BY 4.0 (UCI Machine Learning Repository, DOI 10.24432/C56C76); balík
+  <code>scikit-learn</code> má licenci BSD-3-Clause. Data se v tomto repozitáři nešíří, načítají se
+  z nainstalovaného balíku <code>scikit-learn</code>.</li>
+</ul>
+<p><strong>Otázka a směr alternativy.</strong> Výchozí otázka zní: <em>Liší se střední hmotnost tří druhů
+tučňáků?</em> <span class="arithmatex">\(H_0\colon \mu_{\text{Adelie}} = \mu_{\text{Chinstrap}} = \mu_{\text{Gentoo}}\)</span>,
+<span class="arithmatex">\(H_1\)</span>: aspoň dvě střední hodnoty se liší. Analýza rozptylu ani Kruskalův–Wallisův test
+směr nemají; směr rozdílu dvojic ukazují až párová porovnání.</p>
+<table>
+<thead>
+<tr>
+<th>Soubor</th>
+<th>Obsah</th>
+<th>Původ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>data/measurement_example.csv</code></td>
+<td>12 syntetických hodů: skupiny A, B, C po 4, dolet v m</td>
+<td><code>data/make_example.py</code>, seed 20261229, normální rozdělení se středními hodnotami 4,5 m, 6,0 m a 5,0 m a <span class="arithmatex">\(\sigma = 0{,}8\)</span> m, zaokrouhleno na 0,1 m</td>
+</tr>
+<tr>
+<td><code>data/own/</code></td>
+<td>vlastní měření</td>
+<td>není v repozitáři</td>
+</tr>
+</tbody>
+</table>
+<p>Ukázka má průměry skupin 3,825 m, 6,425 m a 4,725 m; ve skupině A je hodnota 1,9 m,
+výrazně menší než ostatní, a dvě shodné hodnoty 4,2 m. Pořadí středních hodnot
+ukázky (B &gt; C &gt; A) je zvolené pro generátor; o tom, která konstrukce nebo technika ve
+skutečném měření doletí dál, nevypovídá.</p>
+<h2 id="konfigurace-projektu">Konfigurace projektu<a class="headerlink" href="#konfigurace-projektu" title="Permanent link">&para;</a></h2>
+<p>Veškeré nastavení je v <code>config.yaml</code>; chcete-li vyzkoušet jinou variantu, měňte
+konfiguraci, ne kód. Relativní cesty se počítají od adresáře, ve kterém <code>config.yaml</code>
+leží.</p>
+<table>
+<thead>
+<tr>
+<th>Klíč</th>
+<th>Význam</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>seed</code></td>
+<td>seed generátoru <code>numpy.random.default_rng</code> pro simulaci</td>
+</tr>
+<tr>
+<td><code>paths</code></td>
+<td>vlastní a ukázkový soubor měření, adresář grafů, soubor <code>.npz</code> pro kontrolu knihovny</td>
+</tr>
+<tr>
+<td><code>data</code></td>
+<td>zdroj dat <code>source</code> (<code>public</code>, nebo <code>board</code>), veřejná data <code>dataset</code> (<code>penguins</code>, <code>iris</code>) a proměnná <code>variable</code></td>
+</tr>
+<tr>
+<td><code>anova</code></td>
+<td>hladina <span class="arithmatex">\(\alpha\)</span> F-testu; Tukeyho intervaly mají spolehlivost <span class="arithmatex">\(1 - \alpha\)</span></td>
+</tr>
+<tr>
+<td><code>rank_tests</code></td>
+<td>hladina <span class="arithmatex">\(\alpha\)</span> Kruskalova–Wallisova testu a metoda párových Mannových–Whitneyových testů (<code>auto</code>, <code>exact</code>, <code>asymptotic</code>)</td>
+</tr>
+<tr>
+<td><code>simulation</code></td>
+<td>rozsah výběru, posuny <span class="arithmatex">\(\delta\)</span>, rozdělení (<code>normal</code>, <code>laplace</code>), <span class="arithmatex">\(\alpha\)</span>, alternativa a počet replikací simulace ve fázi 5</td>
+</tr>
+<tr>
+<td><code>diagnostics</code></td>
+<td>relativní (<code>check_rtol</code>) a absolutní (<code>check_atol</code>) tolerance kontroly knihovny ve fázi 6; povolená odchylka simulace v násobcích Monte Carlo chyby</td>
+</tr>
+<tr>
+<td><code>plotting</code></td>
+<td>rozlišení a velikost grafů</td>
+</tr>
+</tbody>
+</table>
+<p>Volba <code>auto</code> použije přesné rozdělení <span class="arithmatex">\(U\)</span>, když dvojice skupin nemá shody a obsahuje
+nejvýše 50 hodnot, jinak normální aproximaci. Konfiguraci načte
+<code>dataio/config_manager.py</code> do stromu typovaných dataclass:</p>
+<div class="highlight"><pre><span></span><code>ExperimentConfig
+├── seed: int
+├── paths: PathsConfig
+├── data: DataConfig
+├── anova: AnovaConfig
+├── rank_tests: RankTestsConfig
+├── simulation: SimulationConfig
+├── diagnostics: DiagnosticsConfig
+└── plotting: PlottingConfig
+</code></pre></div>
+<p>K hodnotám se přistupuje přes atributy (<code>cfg.anova.alpha</code>), ne přes slovníkové klíče
+(<code>cfg["anova"]["alpha"]</code>): editor odhalí překlep v názvu atributu ihned, chybějící
+klíč slovníku by se projevil až za běhu. Neznámý nebo chybějící klíč, hodnota nesprávného
+typu a nepřípustná hodnota ukončí pipeline hláškou <code>[CHYBA KONFIGURACE] …</code> se jménem
+klíče.</p>
+<h2 id="pokyny-k-vypracování">Pokyny k vypracování<a class="headerlink" href="#pokyny-k-vypracování" title="Permanent link">&para;</a></h2>
+<h3 id="předpoklad-knihovna-spst-lib">Předpoklad: knihovna spst-lib<a class="headerlink" href="#předpoklad-knihovna-spst-lib" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Zkopírujte svůj soubor <code>spst_lib\describe.py</code> ze cvičení 2 přes stub
+   <code>spst_lib\describe.py</code> (cvičení volá <code>mean</code> a <code>var</code>).</li>
+<li>Zkopírujte svůj soubor <code>spst_lib\tables.py</code> ze cvičení 5 přes stub
+   <code>spst_lib\tables.py</code> (cvičení volá <code>critical_value</code> a <code>p_value</code> rozdělení F, <span class="arithmatex">\(\chi^2\)</span>,
+   normálního a t).</li>
+<li>Zkopírujte svou funkci <code>ttest_1samp</code> ze cvičení 4 do <code>spst_lib\onesample.py</code>.</li>
+<li>Zkopírujte svou funkci <code>binomtest</code> ze cvičení 6 do <code>spst_lib\power.py</code> (soubor
+   v tomto cvičení nese jen binomický test; celý soubor ze cvičení 6 lze zkopírovat také).</li>
+<li>Spusťte <code>python -m pytest -v -k "Describe or Tables or Onesample or Binomtest"</code>: testy
+   převzatých funkcí mají skončit <code>XPASS</code>.</li>
+</ol>
+<p>Bez zkopírovaných modulů pipeline proběhne až do konce, ale fáze, které převzaté funkce
+volají, se přeskočí; fáze 6 vypíše převzaté funkce jako „není hotová“.</p>
+<h3 id="blok-1-tabulka-anova-v-spst_libanovapy">Blok 1: tabulka ANOVA v <code>spst_lib/anova.py</code><a class="headerlink" href="#blok-1-tabulka-anova-v-spst_libanovapy" title="Permanent link">&para;</a></h3>
+<p><strong>Úkol 1 – funkce <code>sum_of_squares</code>.</strong> Součty čtverců <span class="arithmatex">\(SS_A\)</span> a <span class="arithmatex">\(SS_E\)</span> ze souhrnů skupin
+podle sekce 5.2; vstupy jsou pole <span class="arithmatex">\(n_j\)</span>, <span class="arithmatex">\(\bar x_j\)</span> a <span class="arithmatex">\(s_j^2\)</span>.</p>
+<p><strong>Úkol 2 – funkce <code>f_test</code>.</strong> Stupně volnosti, střední čtverce a statistika <span class="arithmatex">\(F\)</span> podle
+sekce 5.2; p-hodnota je <code>tables.p_value("f", F, "greater", (df1, df2))</code>. Vraťte
+<code>FTestResult(statistic, df1, df2, pvalue)</code>.</p>
+<p><strong>Úkol 3 – funkce <code>eta_squared</code>.</strong> Vzorec ze sekce 5.3.</p>
+<p>Předvyplněná funkce <code>anova_summary</code> volá úkoly 1 a 2 a výsledek uloží do <code>AnovaTable</code>;
+<code>f_oneway</code> spočítá souhrny surových dat vašimi funkcemi <code>describe.mean</code> a <code>describe.var</code>.
+Po doplnění bloku 1 vypíše fáze 3 tabulku ANOVA, <span class="arithmatex">\(\eta^2\)</span>, kritickou hodnotu a Tukeyho
+porovnání. Kontrola: tři skupiny po čtyřech hodnotách s průměry 2, 3 a 7 a rozptyly 1,
+2 a 3 dávají <span class="arithmatex">\(SS_A = 56\)</span>, <span class="arithmatex">\(SS_E = 18\)</span>, <span class="arithmatex">\(F = 14\)</span>, <span class="arithmatex">\(p = 0{,}001727\)</span> a <span class="arithmatex">\(\eta^2 = 0{,}7568\)</span>.</p>
+<h3 id="blok-2-pořadí-v-spst_libnonparametricpy">Blok 2: pořadí v <code>spst_lib/nonparametric.py</code><a class="headerlink" href="#blok-2-pořadí-v-spst_libnonparametricpy" title="Permanent link">&para;</a></h3>
+<p><strong>Úkol 4 – funkce <code>rankdata</code>.</strong> Pořadí s průměrnými pořadími shod podle sekce 5.6.
+Pomůže <code>numpy.argsort(x, kind="stable")</code> (pozice hodnot v seřazeném výběru): projděte
+seřazené hodnoty, najděte úsek shodných hodnot a všem jeho pozicím přiřaďte průměr
+pořadí úseku. Pořadí vraťte ve stejném pořadí jako vstup. Funkci budete potřebovat
+i ve cvičení 9. Fáze 4 vypíše součty a průměrná pořadí skupin.</p>
+<h3 id="blok-3-pořadové-testy-v-spst_libnonparametricpy">Blok 3: pořadové testy v <code>spst_lib/nonparametric.py</code><a class="headerlink" href="#blok-3-pořadové-testy-v-spst_libnonparametricpy" title="Permanent link">&para;</a></h3>
+<p><strong>Úkol 5 – funkce <code>sign_test</code>.</strong> Znaménkový test podle sekce 5.7: vynechejte nulové
+rozdíly a zavolejte <code>power.binomtest(k, n, 0.5, alternative)</code>.</p>
+<p><strong>Úkol 6 – funkce <code>wilcoxon</code>.</strong> Wilcoxonův test podle sekce 5.8. Součet
+<span class="arithmatex">\(\sum (t^3 - t)\)</span> dává předvyplněná funkce <code>tie_term</code>, přesné rozdělení
+<code>signed_rank_pmf(n)</code>, p-hodnotu <code>exact_pvalue(pmf, T⁺, alternative)</code> nebo
+<code>normal_pvalue(T⁺, E, D, alternative)</code>. Statistiku vraťte podle konvence <code>scipy</code>.</p>
+<p><strong>Úkol 7 – funkce <code>mannwhitneyu</code>.</strong> Mannův–Whitneyův test podle sekce 5.9; přesné
+rozdělení dává <code>rank_sum_pmf(n1, n2)</code>.</p>
+<p><strong>Úkol 8 – funkce <code>kruskal</code>.</strong> Kruskalův–Wallisův test podle sekce 5.10; p-hodnota je
+<code>tables.p_value("chi2", H, "greater", k - 1)</code>. Vraťte <code>HypothesisResult(H, k - 1, p)</code>.</p>
+<p>Po doplnění bloku 3 vypíše fáze 4 Kruskalův–Wallisův test a párová porovnání. Kontrola:
+pro <span class="arithmatex">\(d = 1, -2, 3, 4\)</span> je <span class="arithmatex">\(T^+ = 8\)</span>, <span class="arithmatex">\(T^- = 2\)</span>, oboustranná statistika 2 a přesná
+p-hodnota 0,3750.</p>
+<h3 id="blok-4-simulace-v-srcsimulationpy">Blok 4: simulace v <code>src/simulation.py</code><a class="headerlink" href="#blok-4-simulace-v-srcsimulationpy" title="Permanent link">&para;</a></h3>
+<p><strong>Úkol 9 – metoda <code>LocationStudy.replicate</code>.</strong> Jedna replikace podle sekce 5.11
+a docstringu: jeden výběr <code>draw(rng, distribution, shift, nobs)</code> a na něm tři testy
+(t-test, Wilcoxonův test s přesným rozdělením, znaménkový test); výsledek je pole tří
+čísel 1.0 (zamítnutí), nebo 0.0. Funkce testů dostane studie hotové (vaše funkce
+<code>spst_lib</code>). Fáze 5 vypíše podíly zamítnutí, porovná je při <span class="arithmatex">\(\delta = 0\)</span> s přesnou
+hladinou a uloží <code>graphs/rejection_rates.png</code>.</p>
+<p>Assert-hinty <code># assert  Ověřte, že …</code> u každé funkce odkomentujte a doplňte jako skutečný
+příkaz <code>assert</code>.</p>
+<h3 id="experimenty">Experimenty<a class="headerlink" href="#experimenty" title="Permanent link">&para;</a></h3>
+<p>Každý řádek je samostatná změna výchozího <code>config.yaml</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Změna v <code>config.yaml</code></th>
+<th>Co sledovat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>data.source: board</code></td>
+<td>ukázka měření (3 × 4): <span class="arithmatex">\(F(2;\ 9) = 8{,}003\)</span>, <span class="arithmatex">\(p = 0{,}01007\)</span>, <span class="arithmatex">\(\eta^2 = 0{,}6401\)</span>; Kruskal–Wallis <span class="arithmatex">\(H = 7{,}758\)</span>, <span class="arithmatex">\(p = 0{,}02067\)</span>; Tukeyho metoda odliší jen dvojici A – B (<span class="arithmatex">\(p = 0{,}008606\)</span>), párové Mannovy–Whitneyovy testy na hladině 0,01667 žádnou</td>
+</tr>
+<tr>
+<td><code>data.dataset: iris</code> a <code>data.variable: sepal_width</code></td>
+<td><span class="arithmatex">\(F = 49{,}16\)</span>, <span class="arithmatex">\(\eta^2 = 0{,}4008\)</span>; Leveneův test <span class="arithmatex">\(p = 0{,}5555\)</span>; Tukeyho metoda odliší všechny tři dvojice, nejslabší versicolor – virginica (<span class="arithmatex">\(p = 0{,}008780\)</span>)</td>
+</tr>
+<tr>
+<td><code>data.dataset: iris</code> a <code>data.variable: petal_length</code></td>
+<td>poměr směrodatných odchylek 3,178, Leveneův test <span class="arithmatex">\(p = 3{,}129 \cdot 10^{-8}\)</span>: rozptyly se liší, vhodná je Welchova analýza rozptylu (R1)</td>
+</tr>
+<tr>
+<td><code>data.variable: flipper_length_mm</code></td>
+<td>Shapirův–Wilkův test zamítá normalitu ve skupině Gentoo (<span class="arithmatex">\(p = 0{,}001620\)</span>), na reziduích ne (<span class="arithmatex">\(p = 0{,}2609\)</span>); <span class="arithmatex">\(\eta^2 = 0{,}7782\)</span></td>
+</tr>
+<tr>
+<td><code>simulation.nobs: 40</code></td>
+<td>normální rozdělení, <span class="arithmatex">\(\delta = 0{,}5\)</span>: síla t-testu 0,8650, Wilcoxonova testu 0,8490, znaménkového 0,6525; Laplaceovo rozdělení: 0,8530, 0,9260 a 0,8910</td>
+</tr>
+</tbody>
+</table>
+<h3 id="rozšiřující-úkoly">Rozšiřující úkoly<a class="headerlink" href="#rozšiřující-úkoly" title="Permanent link">&para;</a></h3>
+<p>Nepovinné úkoly pro ty, kdo mají bloky 1–4 hotové. Funkce jsou v <code>src/extensions.py</code>;
+pipeline je nevolá, ověřují je testy třídy <code>TestExtensions</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="n">python</span> <span class="n">-m</span> <span class="n">pytest</span> <span class="n">-v</span> <span class="n">-k</span> <span class="n">Extensions</span>
+</code></pre></div>
+<p>Nedoplněný rozšiřující úkol skončí v testech jako <code>xfailed</code> a výsledek ostatních testů
+neovlivní; chybně doplněný skončí <code>FAILED</code>.</p>
+<p><strong>Úkol R1 – funkce <code>welch_anova</code>.</strong> Welchova analýza rozptylu nepředpokládá shodu
+rozptylů; každá skupina má váhu <span class="arithmatex">\(w_j = n_j/s_j^2\)</span> a stupně volnosti jmenovatele vycházejí
+neceločíselné (vzorce v docstringu; jako <code>scipy.stats.f_oneway(*groups,
+equal_var=False)</code>). Kontrola: hmotnost tří druhů tučňáků dává <span class="arithmatex">\(F = 317{,}6\)</span>
+a <span class="arithmatex">\(p = 3{,}094 \cdot 10^{-61}\)</span>.</p>
+<p><strong>Úkol R2 – funkce <code>dunn</code>.</strong> Dunnův test porovná dvojice skupin z průměrných pořadí
+ve společném pořadí všech skupin (jako <code>scikit_posthocs.posthoc_dunn</code> bez korekce).
+Kontrola: na ukázce měření je p-hodnota dvojice A – B 0,007997.</p>
+<p><strong>Úkol R3 – funkce <code>friedman</code>.</strong> Friedmanův test pro <span class="arithmatex">\(k\)</span> podmínek měřených u týchž
+subjektů: pořadí se přidělují uvnitř každého subjektu. Kontrola: pět subjektů a tři
+podmínky s hodnotami (5,1; 5,6; 5,4), (4,8; 5,0; 5,2), (6,0; 6,4; 6,9), (5,5; 5,9; 6,1)
+a (4,9; 5,3; 5,8) dávají <span class="arithmatex">\(Q = 8{,}400\)</span> a <span class="arithmatex">\(p = 0{,}01500\)</span>.</p>
+<h2 id="lokální-testování">Lokální testování<a class="headerlink" href="#lokální-testování" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="n">python</span> <span class="n">-m</span> <span class="n">pytest</span> <span class="n">-v</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Třída testů</th>
+<th>Co testuje</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TestConfig</code></td>
+<td>načtení <code>config.yaml</code>, odmítnutí neplatných hodnot a neplatného YAML se jménem klíče nebo souboru</td>
+</tr>
+<tr>
+<td><code>TestData</code></td>
+<td>šablona a ukázková data, náhrada vlastních dat ukázkou, chybné řádky, veřejná data</td>
+</tr>
+<tr>
+<td><code>TestCore</code></td>
+<td>kontroly vstupů a přepravky v <code>spst_lib/core.py</code></td>
+</tr>
+<tr>
+<td><code>TestDescribe</code>, <code>TestTables</code>, <code>TestOnesample</code>, <code>TestBinomtest</code></td>
+<td>moduly ze cvičení 2, 5, 4 a 6 (předpoklad)</td>
+</tr>
+<tr>
+<td><code>TestAnova</code></td>
+<td>součty čtverců, F-test a <span class="arithmatex">\(\eta^2\)</span> (úkoly 1–3)</td>
+</tr>
+<tr>
+<td><code>TestRanks</code></td>
+<td>pořadí se shodami (úkol 4) a předvyplněná přesná rozdělení</td>
+</tr>
+<tr>
+<td><code>TestSignTest</code>, <code>TestWilcoxon</code>, <code>TestMannWhitney</code>, <code>TestKruskal</code></td>
+<td>pořadové testy (úkoly 5–8)</td>
+</tr>
+<tr>
+<td><code>TestAnalysis</code></td>
+<td>předpoklady, Tukeyho metoda, volba metody a párová porovnání</td>
+</tr>
+<tr>
+<td><code>TestSimulation</code></td>
+<td>simulace hladiny a síly (úkol 9)</td>
+</tr>
+<tr>
+<td><code>TestExtensions</code></td>
+<td>rozšiřující úkoly R1–R3 (nepovinné)</td>
+</tr>
+<tr>
+<td><code>TestLibraryCheck</code></td>
+<td>kontrola knihovny (fáze 6): tolerance, stavy shoda, rozdíl, chyba a „není hotová“</td>
+</tr>
+<tr>
+<td><code>TestPipeline</code></td>
+<td>vstupní skript: přeskočení přesně závislých fází při nedokončené funkci, data z tabule, chybná data, chybná konfigurace</td>
+</tr>
+</tbody>
+</table>
+<p>Testy nedokončených úkolů a testy pipeline, které potřebují doplněné funkce, jsou
+označené <code>xfail</code>; po doplnění úkolů test projde (<code>XPASS</code>).
+<code>FAILED</code> znamená chybný výsledek. <code>ERROR</code> znamená, že se test nespustil, protože se
+nenačetl modul (např. syntaktická chyba v souboru knihovny; <code>python cviceni_07.py</code> ji
+vypíše jako <code>[CHYBA IMPORTU]</code> s číslem řádku). Testy porovnávají výsledky s hotovými
+funkcemi <code>scipy.stats</code> a s hodnotami v <code>test_data/reference_cv07.npz</code> (kritické hodnoty
+a p-hodnoty ze <code>scipy.stats</code>, tabulka ANOVA ze <code>statsmodels</code>) s relativní tolerancí
+<span class="arithmatex">\(10^{-12}\)</span>. Simulace se posuzují v násobcích Monte Carlo chyby. Spusťte také
+<code>python cviceni_07.py</code> a ověřte, že nevypíše žádnou hlášku <code>[NENI HOTOVO]</code> ani
+<code>[CHYBA …]</code>.</p>
+<p>Očekávané výsledky výchozí konfigurace (hmotnost tří druhů tučňáků; 4 platné číslice,
+kritické hodnoty na 3 desetinná místa):</p>
+<table>
+<thead>
+<tr>
+<th>Fáze</th>
+<th>Veličina</th>
+<th>Hodnota</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>rozsahy skupin Adelie, Chinstrap, Gentoo</td>
+<td>151, 68, 123 (<span class="arithmatex">\(N = 342\)</span>)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>průměry [g]</td>
+<td>3701; 3733; 5076</td>
+</tr>
+<tr>
+<td>2</td>
+<td>směrodatné odchylky [g]</td>
+<td>458,6; 384,3; 504,1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Shapirův–Wilkův test reziduí</td>
+<td><span class="arithmatex">\(p = 0{,}05118\)</span></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Leveneův test</td>
+<td><span class="arithmatex">\(W = 5{,}120\)</span>, <span class="arithmatex">\(p = 0{,}006445\)</span></td>
+</tr>
+<tr>
+<td>3</td>
+<td><span class="arithmatex">\(SS_A\)</span>, <span class="arithmatex">\(SS_E\)</span></td>
+<td><span class="arithmatex">\(1{,}469 \cdot 10^{8}\)</span>; <span class="arithmatex">\(7{,}244 \cdot 10^{7}\)</span></td>
+</tr>
+<tr>
+<td>3</td>
+<td><span class="arithmatex">\(F(2;\ 339)\)</span>, p-hodnota</td>
+<td>343,6; <span class="arithmatex">\(2{,}892 \cdot 10^{-82}\)</span></td>
+</tr>
+<tr>
+<td>3</td>
+<td>kritická hodnota <span class="arithmatex">\(F_{0{,}95}(2;\ 339)\)</span></td>
+<td>3,022</td>
+</tr>
+<tr>
+<td>3</td>
+<td><span class="arithmatex">\(\eta^2\)</span></td>
+<td>0,6697</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Tukey Adelie – Chinstrap: rozdíl [g], interval, p</td>
+<td>−32,43; (−191,4; 126,5); 0,8807</td>
+</tr>
+<tr>
+<td>4</td>
+<td>průměrná pořadí</td>
+<td>110,6; 116,4; 276,7</td>
+</tr>
+<tr>
+<td>4</td>
+<td><span class="arithmatex">\(H\)</span> (s korekcí na shody), p-hodnota</td>
+<td>217,6; <span class="arithmatex">\(5{,}610 \cdot 10^{-48}\)</span></td>
+</tr>
+<tr>
+<td>4</td>
+<td>kritická hodnota <span class="arithmatex">\(\chi^2_{0{,}95}(2)\)</span></td>
+<td>5,991</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Mann–Whitney Adelie – Chinstrap: <span class="arithmatex">\(U_1\)</span>, p</td>
+<td>4831; 0,4855</td>
+</tr>
+</tbody>
+</table>
+<p>Simulace (fáze 5, <span class="arithmatex">\(n = 18\)</span>, <span class="arithmatex">\(\sigma = 1\)</span>, oboustranně, <span class="arithmatex">\(\alpha = 0{,}05\)</span>, 2000 replikací
+pro každý scénář, seed 20261229), podíl zamítnutí <span class="arithmatex">\(H_0\)</span>:</p>
+<table>
+<thead>
+<tr>
+<th>Rozdělení</th>
+<th><span class="arithmatex">\(\delta\)</span></th>
+<th>t-test</th>
+<th>Wilcoxon</th>
+<th>znaménkový</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>normální</td>
+<td>0</td>
+<td>0,05350</td>
+<td>0,05200</td>
+<td>0,03250</td>
+</tr>
+<tr>
+<td>normální</td>
+<td>0,5</td>
+<td>0,5185</td>
+<td>0,4960</td>
+<td>0,2940</td>
+</tr>
+<tr>
+<td>Laplaceovo</td>
+<td>0</td>
+<td>0,04650</td>
+<td>0,04850</td>
+<td>0,03050</td>
+</tr>
+<tr>
+<td>Laplaceovo</td>
+<td>0,5</td>
+<td>0,5430</td>
+<td>0,6010</td>
+<td>0,5130</td>
+</tr>
+</tbody>
+</table>
+<p>Přesné hladiny Wilcoxonova a znaménkového testu jsou 0,04828 a 0,03088; podíly při
+<span class="arithmatex">\(\delta = 0\)</span> leží do 4 Monte Carlo chyb od nich (t-test u normálního rozdělení od
+<span class="arithmatex">\(\alpha\)</span>). Tučňáci se v hmotnosti liší (<span class="arithmatex">\(p &lt; 0{,}001\)</span>, <span class="arithmatex">\(\eta^2 = 0{,}6697\)</span>): rozdíl
+způsobuje druh Gentoo, dvojice Adelie – Chinstrap se neliší ani podle Tukeyho metody, ani
+podle Mannova–Whitneyova testu. Analýza rozptylu a Kruskalův–Wallisův test vedou ke
+stejnému závěru. Leveneův test zamítá shodu rozptylů (<span class="arithmatex">\(p = 0{,}006445\)</span>), poměr
+směrodatných odchylek je ale jen 1,312; Welchova analýza rozptylu (R1) dává stejný
+závěr. p-hodnota Kruskalova–Wallisova testu je aproximace <span class="arithmatex">\(\chi^2\)</span>.</p>
+<h2 id="příklady-k-procvičení">Příklady k procvičení<a class="headerlink" href="#příklady-k-procvičení" title="Permanent link">&para;</a></h2>
+<p>K cvičení patří sada příkladů na papír a kalkulačku
+<a href="../../examples/ex07_anova_nonparametric/">Sada 7: ANOVA a neparametrické testy</a>
+(tabulka ANOVA ze surových dat i ze souhrnů, <span class="arithmatex">\(\eta^2\)</span>, pořadí se shodami, znaménkový,
+Wilcoxonův, Mannův–Whitneyův a Kruskalův–Wallisův test).</p>
+<h2 id="zdroje">Zdroje<a class="headerlink" href="#zdroje" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Data Palmer Penguins a Iris: citace a licence v sekci <em>Data</em>.</li>
+<li>Konvence funkcí: dokumentace <code>scipy.stats.f_oneway</code>, <code>scipy.stats.rankdata</code>,
+  <code>scipy.stats.wilcoxon</code>, <code>scipy.stats.mannwhitneyu</code>, <code>scipy.stats.kruskal</code>,
+  <code>scipy.stats.tukey_hsd</code>, <code>scipy.stats.levene</code>, <code>scipy.stats.friedmanchisquare</code>
+  a <code>scikit_posthocs.posthoc_dunn</code> (verze v <code>requirements.txt</code>).</li>
+<li>Metodika měření: materiály předmětu SPST.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Zkop\u00edrov\u00e1no do schr\u00e1nky", "clipboard.copy": "Kop\u00edrovat do schr\u00e1nky", "search.result.more.one": "1 dal\u0161\u00ed na t\u00e9to str\u00e1nce", "search.result.more.other": "# v\u00edce na t\u00e9to str\u00e1nce", "search.result.none": "Nenalezeny \u017e\u00e1dn\u00e9 dokumenty", "search.result.one": "Nalezen\u00fd dokument: 1", "search.result.other": "Nalezen\u00e9 dokumenty: #", "search.result.placeholder": "Pi\u0161te co se m\u00e1 vyhledat", "search.result.term.missing": "Chyb\u011bj\u00edc\u00ed", "select.version": "Vyberte verzi"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

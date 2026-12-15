@@ -1,0 +1,2874 @@
+
+<!doctype html>
+<html lang="cs" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://cesa-spst.github.io/spst-student/labs/cv11_diagnostic_agreement/">
+      
+      
+        <link rel="prev" href="../cv10_linear_regression/">
+      
+      
+        <link rel="next" href="../cv12_mini_study/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Cvičení 11: Diagnostické testy a shoda metod - SPST – Statistická analýza dat</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cvičení-11-diagnostické-testy-a-shoda-metod" class="md-skip">
+          Přeskočit obsah
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Záhlaví">
+    <a href="../.." title="SPST – Statistická analýza dat" class="md-header__button md-logo" aria-label="SPST – Statistická analýza dat" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            SPST – Statistická analýza dat
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Cvičení 11: Diagnostické testy a shoda metod
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Hledat" placeholder="Hledat" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Vyhledávání">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Vyčistit" aria-label="Vyčistit" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializace vyhledávání
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/CESA-SPST/spst-student" title="Přejít do repozitáře" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    CESA-SPST/spst-student
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigace" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="SPST – Statistická analýza dat" class="md-nav__button md-logo" aria-label="SPST – Statistická analýza dat" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    SPST – Statistická analýza dat
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/CESA-SPST/spst-student" title="Přejít do repozitáře" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    CESA-SPST/spst-student
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rozcestník
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cvičení
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv01_descriptive_statistics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 1: Data a popisná statistika
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv02_outliers_normality/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 2: Odlehlé hodnoty, normalita, transformace
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv03_confidence_intervals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 3: Výběrová rozdělení a intervaly spolehlivosti
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv04_one_sample_tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 4: Testování hypotéz, jednovýběrové testy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv05_two_sample_tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 5: Dva výběry, parametrické testy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv06_power_multiple_testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 6: Síla testu a mnohonásobné testování
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv07_anova_nonparametric/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 7: ANOVA a neparametrické testy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv08_categorical_data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 8: Kategoriální data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv09_correlation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 9: Korelace
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv10_linear_regression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 10: Lineární regrese
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 11: Diagnostické testy a shoda metod
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 11: Diagnostické testy a shoda metod
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Obsah">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Obsah
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#obsah" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Obsah
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cíle-cvičení" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cíle cvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#struktura-cvičení" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Struktura cvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#instalace-a-spuštění" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instalace a spuštění
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#knihovna-spst-lib" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Knihovna spst-lib
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teoretický-základ" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Teoretický základ
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Teoretický základ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-binární-test-senzitivita-a-specificita" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Binární test, senzitivita a specificita
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-prediktivní-hodnoty-a-prevalence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Prediktivní hodnoty a prevalence
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-roc-křivka-a-plocha-pod-ní" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 ROC křivka a plocha pod ní
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-youdenův-index-a-volba-prahu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Youdenův index a volba prahu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-shoda-hodnotitelů-cohenova-kappa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 Shoda hodnotitelů: Cohenova kappa
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#56-shoda-dvou-metod-blandůvaltmanův-graf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6 Shoda dvou metod: Blandův–Altmanův graf
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#57-proč-korelace-není-shoda" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7 Proč korelace není shoda
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#měření" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Měření
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Měření">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#shoda-dvou-metod-měření-blandaltman" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shoda dvou metod měření (Bland–Altman)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shoda-dvou-hodnotitelů-cohenova-kappa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shoda dvou hodnotitelů (Cohenova kappa)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#zápis-do-pythonu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zápis do Pythonu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#konfigurace-projektu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Konfigurace projektu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pokyny-k-vypracování" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pokyny k vypracování
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pokyny k vypracování">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#předpoklad-knihovna-spst-lib" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Předpoklad: knihovna spst-lib
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blok-1-spst_libdiagnosticpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blok 1: spst_lib/diagnostic.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blok-2-srcthresholdpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blok 2: src/threshold.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blok-3-srcagreementpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blok 3: src/agreement.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#experimenty" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Experimenty
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rozšiřující-úkoly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rozšiřující úkoly
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lokální-testování" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lokální testování
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#příklady-k-procvičení" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Příklady k procvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#zdroje" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zdroje
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv12_mini_study/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 12: Mini-studie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Příklady
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Příklady
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex01_descriptive_statistics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 1: Data a popisná statistika
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex02_outliers_normality/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 2: Odlehlé hodnoty, normalita, transformace
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex03_confidence_intervals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 3: Intervaly spolehlivosti
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex04_one_sample_tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 4: Jednovýběrové testy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex05_two_sample_tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 5: Dva výběry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex06_power_multiple_testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 6: Síla testu a mnohonásobné testování
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex07_anova_nonparametric/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 7: ANOVA a neparametrické testy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex08_categorical_data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 8: Kategoriální data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex09_correlation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 9: Korelace
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex10_linear_regression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 10: Lineární regrese
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex11_diagnostic_agreement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 11: Diagnostické testy a shoda metod
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex12_mini_study/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 12: Souhrnná volba testu
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spst-lib/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Knihovna spst-lib
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mereni/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Praktická měření
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Obsah">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Obsah
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#obsah" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Obsah
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cíle-cvičení" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cíle cvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#struktura-cvičení" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Struktura cvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#instalace-a-spuštění" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instalace a spuštění
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#knihovna-spst-lib" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Knihovna spst-lib
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teoretický-základ" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Teoretický základ
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Teoretický základ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-binární-test-senzitivita-a-specificita" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Binární test, senzitivita a specificita
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-prediktivní-hodnoty-a-prevalence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Prediktivní hodnoty a prevalence
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-roc-křivka-a-plocha-pod-ní" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 ROC křivka a plocha pod ní
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-youdenův-index-a-volba-prahu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Youdenův index a volba prahu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-shoda-hodnotitelů-cohenova-kappa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 Shoda hodnotitelů: Cohenova kappa
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#56-shoda-dvou-metod-blandůvaltmanův-graf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6 Shoda dvou metod: Blandův–Altmanův graf
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#57-proč-korelace-není-shoda" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7 Proč korelace není shoda
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#měření" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Měření
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Měření">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#shoda-dvou-metod-měření-blandaltman" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shoda dvou metod měření (Bland–Altman)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shoda-dvou-hodnotitelů-cohenova-kappa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shoda dvou hodnotitelů (Cohenova kappa)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#zápis-do-pythonu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zápis do Pythonu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#konfigurace-projektu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Konfigurace projektu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pokyny-k-vypracování" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pokyny k vypracování
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pokyny k vypracování">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#předpoklad-knihovna-spst-lib" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Předpoklad: knihovna spst-lib
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blok-1-spst_libdiagnosticpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blok 1: spst_lib/diagnostic.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blok-2-srcthresholdpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blok 2: src/threshold.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blok-3-srcagreementpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blok 3: src/agreement.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#experimenty" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Experimenty
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rozšiřující-úkoly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rozšiřující úkoly
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lokální-testování" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lokální testování
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#příklady-k-procvičení" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Příklady k procvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#zdroje" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zdroje
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="cvičení-11-diagnostické-testy-a-shoda-metod">Cvičení 11: Diagnostické testy a shoda metod<a class="headerlink" href="#cvičení-11-diagnostické-testy-a-shoda-metod" title="Permanent link">&para;</a></h1>
+<p>Cvičení se zabývá dvěma otázkami: jak dobře binární test rozlišuje nemocné a zdravé a jak
+dobře se shodují dvě metody měření nebo dva hodnotitelé. Navazuje na kategoriální data
+a tabulky 2 × 2 ze cvičení 8 a na interval spolehlivosti pro podíl ze cvičení 3. Počítá
+se senzitivita a specificita s intervaly spolehlivosti, prediktivní hodnoty v závislosti
+na prevalenci (Bayesova věta), ROC křivka, plocha pod ní a volba prahu Youdenovým
+indexem, Cohenova kappa shody dvou hodnotitelů a meze shody Blanda a Altmana pro dvě
+metody měření. Data jsou Wisconsin Breast Cancer (ROC jednoho znaku buněčných jader)
+a dvě měření: tep palpací a oxymetrem (nebo čas sprintu ručně a elektronicky)
+a hodnocení dvojic úseček dvěma hodnotiteli. Do knihovny <code>spst-lib</code> přibývá modul
+<code>diagnostic</code>.</p>
+<h2 id="obsah">Obsah<a class="headerlink" href="#obsah" title="Permanent link">&para;</a></h2>
+<ol>
+<li><a href="#cíle-cvičení">Cíle cvičení</a></li>
+<li><a href="#struktura-cvičení">Struktura cvičení</a></li>
+<li><a href="#instalace-a-spuštění">Instalace a spuštění</a></li>
+<li><a href="#knihovna-spst-lib">Knihovna spst-lib</a></li>
+<li><a href="#teoretický-základ">Teoretický základ</a></li>
+<li><a href="#měření">Měření</a></li>
+<li><a href="#data">Data</a></li>
+<li><a href="#konfigurace-projektu">Konfigurace projektu</a></li>
+<li><a href="#pokyny-k-vypracování">Pokyny k vypracování</a></li>
+<li><a href="#lokální-testování">Lokální testování</a></li>
+<li><a href="#příklady-k-procvičení">Příklady k procvičení</a></li>
+<li><a href="#zdroje">Zdroje</a></li>
+</ol>
+<h2 id="cíle-cvičení">Cíle cvičení<a class="headerlink" href="#cíle-cvičení" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Senzitivita a specificita.</strong> Sestavit tabulku 2 × 2 výsledku testu proti
+   skutečnosti, spočítat senzitivitu a specificitu a doplnit je intervaly spolehlivosti.</li>
+<li><strong>Prediktivní hodnoty.</strong> Spočítat pozitivní a negativní prediktivní hodnotu
+   z prevalence Bayesovou větou a vysvětlit, proč tentýž test dává při nízké prevalenci
+   převahu falešně pozitivních výsledků.</li>
+<li><strong>ROC křivka a volba prahu.</strong> Sestrojit ROC křivku spojitého znaku, spočítat plochu
+   pod ní a zvolit práh Youdenovým indexem.</li>
+<li><strong>Shoda hodnotitelů.</strong> Spočítat Cohenovu kappu z tabulky shody, vysvětlit roli shody
+   očekávané náhodou a odlišit shodu hodnotitelů od správnosti hodnocení.</li>
+<li><strong>Shoda dvou metod.</strong> Sestrojit Blandův–Altmanův graf, spočítat průměrný rozdíl
+   a meze shody, posoudit proporcionální chybu a vysvětlit, proč korelace shodu
+   neměří.</li>
+</ol>
+<h2 id="struktura-cvičení">Struktura cvičení<a class="headerlink" href="#struktura-cvičení" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>cv11_diagnostic_agreement/
+├── cviceni_11.py              vstupní skript = jízdní řád (fáze 1–7 a main)
+├── config.yaml                veškeré nastavení (data, práh, prevalence, …)
+├── README.md
+├── requirements.txt
+├── pytest.ini
+├── src/                       látka cvičení
+│   ├── __init__.py
+│   ├── threshold.py           binární test podle prahu, Youdenův index (úkol)
+│   ├── agreement.py           proporcionální chyba (úkol)
+│   └── extensions.py          rozšiřující úkoly (nepovinné)
+├── spst_lib/                  knihovna spst-lib
+│   ├── __init__.py
+│   ├── core.py                přepravky výsledků a kontroly vstupů
+│   ├── intervals.py           interval pro podíl (ze cvičení 3)
+│   └── diagnostic.py          diagnostické testy a shoda (nový modul, úkoly)
+├── dataio/                    data, konfigurace, grafy (předvyplněné)
+│   ├── __init__.py
+│   ├── config_manager.py      dataclassy, load_config, validate_config
+│   ├── loader.py              Wisconsin Breast Cancer, měření
+│   └── plotting.py            grafy prediktivních hodnot, ROC a Blanda–Altmana
+├── utils/                     orchestrace pipeline (předvyplněné)
+│   ├── __init__.py
+│   ├── containers.py          přepravky výsledků mezi fázemi
+│   ├── library_check.py       kontrola funkcí spst_lib (fáze 7)
+│   └── reporting.py           bannery a hlášky [NENI HOTOVO], [CHYBA …]
+├── data/
+│   ├── measurement_methods_template.csv   dvě metody: šablona
+│   ├── measurement_methods_example.csv    dvě metody: syntetická ukázka (tep)
+│   ├── measurement_rating_template.csv    dva hodnotitelé: šablona
+│   ├── measurement_rating_example.csv     dva hodnotitelé: syntetická ukázka
+│   ├── muller_lyer_sheet.png              ukázkový list 15 dvojic úseček
+│   ├── make_stimuli.py                    skript, který vyrábí listy
+│   ├── make_example.py                    skript, který ukázky vyrobil
+│   └── own/                               vlastní měření (není v repozitáři)
+├── graphs/                    grafy z běhů pipeline
+│   └── .gitkeep
+├── test_cviceni_11.py
+└── test_data/
+    └── reference_cv11.npz     referenční hodnoty pro testy a fázi 7
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Soubor</th>
+<th>Obsah</th>
+<th>Úkol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>spst_lib/intervals.py</code></td>
+<td><code>proportion_ci</code></td>
+<td>zkopírovat ze cvičení 3</td>
+</tr>
+<tr>
+<td><code>spst_lib/diagnostic.py</code></td>
+<td><code>confusion_table</code>, <code>sensitivity</code>, <code>specificity</code>, <code>predictive_values</code>, <code>roc_curve</code>, <code>roc_auc</code>, <code>cohens_kappa</code>, <code>limits_of_agreement</code></td>
+<td>ano (blok 1)</td>
+</tr>
+<tr>
+<td><code>src/threshold.py</code></td>
+<td><code>youden_threshold</code>; předvyplněné <code>classify</code></td>
+<td>ano (blok 2)</td>
+</tr>
+<tr>
+<td><code>src/agreement.py</code></td>
+<td><code>proportional_bias</code></td>
+<td>ano (blok 3)</td>
+</tr>
+<tr>
+<td><code>src/extensions.py</code></td>
+<td><code>weighted_kappa</code>, <code>likelihood_ratios</code>, <code>agreement_limits_ci</code></td>
+<td>nepovinné (rozšiřující úkoly)</td>
+</tr>
+<tr>
+<td><code>spst_lib/core.py</code></td>
+<td>přepravky výsledků a kontroly vstupů</td>
+<td>ne</td>
+</tr>
+<tr>
+<td><code>dataio/</code>, <code>utils/</code>, <code>data/make_*.py</code>, <code>cviceni_11.py</code>, testy</td>
+<td>načtení dat, konfigurace, grafy, hlášky, kontrola knihovny, ukázková data</td>
+<td>ne</td>
+</tr>
+</tbody>
+</table>
+<p>Soubory <code>__init__.py</code> neupravujte. Neupravujte ani balíky <code>dataio/</code> a <code>utils/</code>, vstupní
+skript <code>cviceni_11.py</code> a testy.</p>
+<h2 id="instalace-a-spuštění">Instalace a spuštění<a class="headerlink" href="#instalace-a-spuštění" title="Permanent link">&para;</a></h2>
+<p>Windows (PowerShell), v adresáři cvičení:</p>
+<div class="highlight"><pre><span></span><code><span class="n">py</span> <span class="p">-</span><span class="n">3</span><span class="p">.</span><span class="n">12</span> <span class="n">-m</span> <span class="n">venv</span> <span class="p">.</span><span class="n">venv</span>
+<span class="p">.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">Activate</span><span class="p">.</span><span class="n">ps1</span>
+<span class="n">python</span> <span class="n">-m</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">-r</span> <span class="n">requirements</span><span class="p">.</span><span class="n">txt</span>
+<span class="n">python</span> <span class="n">cviceni_11</span><span class="p">.</span><span class="n">py</span>
+</code></pre></div>
+<p>Pokud PowerShell aktivaci zakáže, povolte skripty pro aktuálního uživatele příkazem
+<code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code>, nebo spouštějte interpret přímo:
+<code>.venv\Scripts\python cviceni_11.py</code>.</p>
+<p>Linux a macOS:</p>
+<div class="highlight"><pre><span></span><code>python3.12<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+<span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+python<span class="w"> </span>cviceni_11.py
+</code></pre></div>
+<p>Pipeline proběhne až do konce i s nedokončenými úkoly. Nedokončený úkol vypíše hlášku
+<code>[NENI HOTOVO] Úkol: …</code>; fáze, která funkci volá, a fáze na ní závislé se přeskočí
+(<code>[PRESKOCENO]</code>), nezávislé fáze pokračují. Výpočet, který potřebuje nedokončenou funkci,
+tedy neproběhne, dokud ji nedoplníte. Chyba v implementaci (jiná výjimka než
+<code>NotImplementedError</code>) se vypíše jako <code>[CHYBA IMPLEMENTACE] &lt;typ&gt;: &lt;zpráva&gt;</code>. Grafy se
+ukládají do <code>graphs/</code>. Čísla ve výpisu pipeline jsou s desetinnou tečkou (formát
+Pythonu), v grafech s desetinnou čárkou. Cvičení nepoužívá náhodná čísla.</p>
+<h2 id="knihovna-spst-lib">Knihovna spst-lib<a class="headerlink" href="#knihovna-spst-lib" title="Permanent link">&para;</a></h2>
+<p>Princip knihovny <code>spst-lib</code> je popsán ve cvičení 2 a na stránce webu <em>Jak pracovat se
+šablonami a knihovnou spst-lib</em>. Toto cvičení volá funkci z jednoho modulu předchozích
+cvičení a přidává jeden nový:</p>
+<table>
+<thead>
+<tr>
+<th>Modul</th>
+<th>Odkud</th>
+<th>Funkce, které cvičení volá</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>intervals.py</code></td>
+<td>cvičení 3</td>
+<td><code>proportion_ci(count, nobs, confidence_level, method)</code></td>
+</tr>
+<tr>
+<td><code>diagnostic.py</code></td>
+<td>nový</td>
+<td><code>confusion_table(truth, test)</code><br><code>sensitivity(table)</code><br><code>specificity(table)</code><br><code>predictive_values(sensitivity, specificity, prevalence)</code><br><code>roc_curve(truth, scores)</code><br><code>roc_auc(fpr, tpr)</code><br><code>cohens_kappa(table)</code><br><code>limits_of_agreement(a, b, coverage)</code></td>
+</tr>
+</tbody>
+</table>
+<p>Modul <code>intervals.py</code> nese jen funkci <code>proportion_ci</code>; je v šabloně jako stub stejného
+tvaru (<em>Pokyny k vypracování</em>, <em>Předpoklad</em>). Funkce modulu <code>diagnostic.py</code> vracejí čísla,
+pole nebo přepravky ze <code>spst_lib/core.py</code>: <code>PredictiveValues</code> (<code>ppv</code>, <code>npv</code>), <code>RocCurve</code>
+(<code>fpr</code>, <code>tpr</code>, <code>thresholds</code>), <code>KappaResult</code> (<code>p_observed</code>, <code>p_expected</code>, <code>kappa</code>)
+a <code>AgreementLimits</code> (<code>bias</code>, <code>sd</code>, <code>low</code>, <code>high</code>). Parametry a výsledky odpovídají
+hotovým funkcím: <code>confusion_table</code> funkci <code>sklearn.metrics.confusion_matrix</code>
+s <code>labels=[1, 0]</code>, <code>roc_curve</code> funkci <code>sklearn.metrics.roc_curve</code>
+s <code>drop_intermediate=False</code>, <code>roc_auc</code> funkci <code>sklearn.metrics.roc_auc_score</code>,
+<code>cohens_kappa</code> funkci <code>sklearn.metrics.cohen_kappa_score</code> a <code>limits_of_agreement</code> mezím
+v grafu <code>mean_diff_plot</code> ze <code>statsmodels.graphics.agreement</code> (s rozdílem v dělitelu
+směrodatné odchylky, sekce 5.6).</p>
+<p>Pipeline počítá vždy knihovnou <code>spst_lib</code>; záložní výpočet přes <code>scikit-learn</code> není.
+Fáze 7 (<em>Kontrola knihovny</em>) spustí každou funkci knihovny na pevných vstupech uložených
+v <code>test_data/reference_cv11.npz</code> a porovná výsledek s hotovou funkcí <code>scikit-learn</code>,
+<code>statsmodels</code> nebo <code>scipy</code>. U každé funkce vypíše shodu, rozdíl nad tolerancí, nebo
+„není hotová“ s textem úkolu, který chybí. Ve <code>spst_lib</code> se ze <code>scipy.stats</code> používá jen
+kvantil normálního rozdělení.</p>
+<p>Volba prahu Youdenovým indexem a posouzení proporcionální chyby nejsou součástí knihovny;
+jsou látkou tohoto cvičení v <code>src/</code>.</p>
+<h2 id="teoretický-základ">Teoretický základ<a class="headerlink" href="#teoretický-základ" title="Permanent link">&para;</a></h2>
+<h3 id="51-binární-test-senzitivita-a-specificita">5.1 Binární test, senzitivita a specificita<a class="headerlink" href="#51-binární-test-senzitivita-a-specificita" title="Permanent link">&para;</a></h3>
+<p>Binární test (diagnostický test, hodnotitel, rozhodovací pravidlo) dává výsledek
+pozitivní (1) nebo negativní (0). Porovnává se se skutečností zjištěnou spolehlivější
+metodou (referenční standard: histologie, měření pravítkem). Dvojice (skutečnost,
+výsledek testu) se shrnou do tabulky 2 × 2 s řádky podle skutečnosti a sloupci podle
+výsledku testu:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>test pozitivní</th>
+<th>test negativní</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>nemoc ano</td>
+<td><span class="arithmatex">\(TP\)</span> (správně pozitivní)</td>
+<td><span class="arithmatex">\(FN\)</span> (falešně negativní)</td>
+</tr>
+<tr>
+<td>nemoc ne</td>
+<td><span class="arithmatex">\(FP\)</span> (falešně pozitivní)</td>
+<td><span class="arithmatex">\(TN\)</span> (správně negativní)</td>
+</tr>
+</tbody>
+</table>
+<p>Senzitivita je podíl pozitivních výsledků mezi nemocnými, specificita podíl negativních
+výsledků mezi zdravými:</p>
+<div class="arithmatex">\[
+Se = \frac{TP}{TP + FN}, \qquad Sp = \frac{TN}{TN + FP}.
+\]</div>
+<p>Obě jsou podíly v podskupině, a proto mají interval spolehlivosti pro podíl ze cvičení 3
+(Wilsonův interval z <span class="arithmatex">\(TP\)</span> úspěchů v <span class="arithmatex">\(TP + FN\)</span> pokusech a z <span class="arithmatex">\(TN\)</span> úspěchů v <span class="arithmatex">\(TN + FP\)</span>
+pokusech). Senzitivita a specificita nezávisejí na tom, kolik nemocných ve výběru je;
+jsou vlastností testu v populaci, ze které výběr pochází (stejné spektrum závažnosti
+nemoci). Test s vysokou senzitivitou málokdy přehlédne nemocného, test s vysokou
+specificitou málokdy označí zdravého za nemocného.</p>
+<h3 id="52-prediktivní-hodnoty-a-prevalence">5.2 Prediktivní hodnoty a prevalence<a class="headerlink" href="#52-prediktivní-hodnoty-a-prevalence" title="Permanent link">&para;</a></h3>
+<p>Pacienta a lékaře zajímá opačná podmíněná pravděpodobnost: jaká je pravděpodobnost
+nemoci při pozitivním výsledku (pozitivní prediktivní hodnota, <span class="arithmatex">\(PPV\)</span>) a pravděpodobnost,
+že nemoc není přítomna, při negativním výsledku (<span class="arithmatex">\(NPV\)</span>). Z Bayesovy věty s prevalencí
+<span class="arithmatex">\(p\)</span> (pravděpodobností nemoci před testem):</p>
+<div class="arithmatex">\[
+PPV = \frac{Se \cdot p}{Se \cdot p + (1 - Sp)(1 - p)}, \qquad
+NPV = \frac{Sp\,(1 - p)}{Sp\,(1 - p) + (1 - Se)\, p}.
+\]</div>
+<p>Prediktivní hodnoty závisejí na prevalenci. Při nízké prevalenci je zdravých mnoho,
+a i malý podíl falešně pozitivních mezi nimi převýší počet správně pozitivních: pro
+test se <span class="arithmatex">\(Se = 0{,}9\)</span> a <span class="arithmatex">\(Sp = 0{,}95\)</span> při prevalenci 2 % vyjde <span class="arithmatex">\(PPV = 0{,}2687\)</span> (jen
+asi čtvrtina pozitivních je nemocná) a <span class="arithmatex">\(NPV = 0{,}9979\)</span>. Prediktivní hodnoty spočítané
+přímo z tabulky (<span class="arithmatex">\(TP/(TP + FP)\)</span>, <span class="arithmatex">\(TN/(TN + FN)\)</span>) platí jen pro prevalenci ve výběru;
+ve studii, kde výzkumník volí počet nemocných a zdravých, prevalenci populace
+neodhadují. Graf <span class="arithmatex">\(PPV\)</span> a <span class="arithmatex">\(NPV\)</span> v závislosti na prevalenci ukládá fáze 3.</p>
+<h3 id="53-roc-křivka-a-plocha-pod-ní">5.3 ROC křivka a plocha pod ní<a class="headerlink" href="#53-roc-křivka-a-plocha-pod-ní" title="Permanent link">&para;</a></h3>
+<p>Mnoho testů měří spojitou veličinu (skóre) a pozitivní výsledek určuje práh <span class="arithmatex">\(c\)</span>: test je
+pozitivní, když skóre <span class="arithmatex">\(\ge c\)</span>. Zvýšením prahu klesá senzitivita a roste specificita.
+ROC křivka (receiver operating characteristic) zobrazuje pro všechny prahy dvojice
+<span class="arithmatex">\((1 - Sp;\ Se)\)</span>, tedy podíl falešně pozitivních mezi zdravými a podíl správně
+pozitivních mezi nemocnými. Prahy jsou všechny různé hodnoty skóre sestupně a navíc
+práh <span class="arithmatex">\(+\infty\)</span> (žádný pozitivní výsledek, bod <span class="arithmatex">\((0;\ 0)\)</span>); nejnižší práh dává bod
+<span class="arithmatex">\((1;\ 1)\)</span>. Test, který nemocné a zdravé nerozlišuje, leží na diagonále.</p>
+<p>Plocha pod ROC křivkou (<span class="arithmatex">\(AUC\)</span>) se spočítá lichoběžníkovým pravidlem z bodů
+<span class="arithmatex">\((x_k;\ y_k)\)</span> seřazených podle <span class="arithmatex">\(x\)</span>:</p>
+<div class="arithmatex">\[
+AUC = \sum_{k} (x_{k+1} - x_k)\, \frac{y_{k+1} + y_k}{2}.
+\]</div>
+<p><span class="arithmatex">\(AUC\)</span> je pravděpodobnost, že náhodně vybraný nemocný má vyšší skóre než náhodně vybraný
+zdravý (shodná skóre se počítají napůl). <span class="arithmatex">\(AUC = 0{,}5\)</span> odpovídá náhodnému testu,
+<span class="arithmatex">\(AUC = 1\)</span> dokonalému rozlišení; <span class="arithmatex">\(AUC &lt; 0{,}5\)</span> znamená, že vyšší skóre svědčí spíše pro
+zdravé. <span class="arithmatex">\(AUC\)</span> popisuje test přes všechny prahy najednou; o vhodnosti jednoho prahu
+nevypovídá.</p>
+<h3 id="54-youdenův-index-a-volba-prahu">5.4 Youdenův index a volba prahu<a class="headerlink" href="#54-youdenův-index-a-volba-prahu" title="Permanent link">&para;</a></h3>
+<p>Youdenův index prahu <span class="arithmatex">\(c\)</span> (Youden 1950) je</p>
+<div class="arithmatex">\[
+J(c) = Se(c) + Sp(c) - 1 = tpr(c) - fpr(c),
+\]</div>
+<p>svislá vzdálenost bodu ROC křivky od diagonály. Práh s největším <span class="arithmatex">\(J\)</span> dává
+senzitivitě a specificitě stejnou váhu. Taková volba je jen jednou z možností: práh se
+v praxi volí podle důsledků chyb (přehlédnutý nemocný proti zbytečnému dalšímu
+vyšetření) a podle prevalence, kterou Youdenův index nezohledňuje. Práh zvolený na
+týchž datech, na kterých se pak hodnotí, dává příliš optimistický odhad (zejména
+<span class="arithmatex">\(J = Se + Sp - 1\)</span>); spolehlivý odhad dá až nezávislý výběr.</p>
+<h3 id="55-shoda-hodnotitelů-cohenova-kappa">5.5 Shoda hodnotitelů: Cohenova kappa<a class="headerlink" href="#55-shoda-hodnotitelů-cohenova-kappa" title="Permanent link">&para;</a></h3>
+<p>Dva hodnotitelé zařadí tytéž položky do <span class="arithmatex">\(k\)</span> kategorií. Tabulka shody má v řádcích
+kategorie prvního a ve sloupcích kategorie druhého hodnotitele; shodná hodnocení leží na
+diagonále. Podíl shod <span class="arithmatex">\(p_0 = \sum_i n_{ii}/n\)</span> je zkreslený shodou, která vznikne
+náhodou: i hodnotitelé, kteří odpovídají nezávisle na položce, se často shodnou.
+Shoda očekávaná při nezávislých hodnotitelích se spočítá z okrajových součtů a Cohenova
+kappa (Cohen 1960) ji od <span class="arithmatex">\(p_0\)</span> odečte:</p>
+<div class="arithmatex">\[
+p_e = \sum_{i=1}^{k} \frac{n_{i\cdot}\, n_{\cdot i}}{n^2}, \qquad
+\kappa = \frac{p_0 - p_e}{1 - p_e}.
+\]</div>
+<p><span class="arithmatex">\(\kappa = 1\)</span> znamená úplnou shodu, <span class="arithmatex">\(\kappa = 0\)</span> shodu, jakou dají nezávislí hodnotitelé,
+a záporná kappa shodu menší než náhodnou. Pro slovní popis síly shody se často používá
+stupnice Landise a Kocha (1977); anglické názvy kategorií jsou v závorce, české
+překlady jsou volbou předmětu:</p>
+<table>
+<thead>
+<tr>
+<th><span class="arithmatex">\(\kappa\)</span></th>
+<th>Síla shody</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>menší než 0</td>
+<td>horší než náhodná (poor)</td>
+</tr>
+<tr>
+<td>0–0,20</td>
+<td>nepatrná (slight)</td>
+</tr>
+<tr>
+<td>0,21–0,40</td>
+<td>mírná (fair)</td>
+</tr>
+<tr>
+<td>0,41–0,60</td>
+<td>střední (moderate)</td>
+</tr>
+<tr>
+<td>0,61–0,80</td>
+<td>značná (substantial)</td>
+</tr>
+<tr>
+<td>0,81–1</td>
+<td>téměř dokonalá (almost perfect)</td>
+</tr>
+</tbody>
+</table>
+<p>Hranice kategorií jsou převzaté z citací článku; proti tabulce v článku nebyly
+ověřeny [neověřeno]. Autoři hranice podle citací sami označují za arbitrární
+[neověřeno]; hranice jsou úsudkem, ne odvozením z vlastností kappy. Táž slovní
+kategorie proto neznamená tutéž kvalitu hodnocení u tabulek s různými okrajovými součty
+(paradox kappy níže); hodnota kappy se má uvádět spolu s <span class="arithmatex">\(p_0\)</span> a s tabulkou.</p>
+<blockquote>
+<p>Kappa závisí na okrajových součtech. Při velmi nerovnoměrném zastoupení kategorií je
+<span class="arithmatex">\(p_e\)</span> velké a kappa malá i při vysoké shodě: tabulka
+<span class="arithmatex">\(\begin{pmatrix} 40 &amp; 3 \\ 4 &amp; 3 \end{pmatrix}\)</span> má <span class="arithmatex">\(p_0 = 0{,}86\)</span>, ale
+<span class="arithmatex">\(p_e = 0{,}7736\)</span> a <span class="arithmatex">\(\kappa = 0{,}3816\)</span> (paradox kappy). Vysoká kappa navíc znamená jen
+shodu hodnotitelů navzájem: dva hodnotitelé, které stejně klame optický klam, se shodnou
+a přesto oba hodnotí špatně. Správnost hodnocení posuzuje senzitivita a specificita
+proti skutečnosti (sekce 5.1).</p>
+</blockquote>
+<h3 id="56-shoda-dvou-metod-blandůvaltmanův-graf">5.6 Shoda dvou metod: Blandův–Altmanův graf<a class="headerlink" href="#56-shoda-dvou-metod-blandůvaltmanův-graf" title="Permanent link">&para;</a></h3>
+<p>Dvě metody měří tutéž veličinu u <span class="arithmatex">\(n\)</span> objektů (osob), <span class="arithmatex">\(a_i\)</span> metodou A a <span class="arithmatex">\(b_i\)</span> metodou B.
+Otázka zní, zda metody lze zaměňovat, tedy jak velký rozdíl mezi nimi lze u jednoho
+měření očekávat (Bland a Altman 1986). Pracuje se s rozdíly <span class="arithmatex">\(d_i = a_i - b_i\)</span> (vždy
+A − B; směr se uvádí u výsledku) a s průměry <span class="arithmatex">\(m_i = (a_i + b_i)/2\)</span>. Průměrný rozdíl
+<span class="arithmatex">\(\bar d\)</span> je systematická chyba metody A proti B, výběrová směrodatná odchylka rozdílů
+<span class="arithmatex">\(s_d\)</span> (dělitel <span class="arithmatex">\(n - 1\)</span>) popisuje náhodnou složku. Meze shody</p>
+<div class="arithmatex">\[
+\bar d - z\, s_d \quad \text{a} \quad \bar d + z\, s_d, \qquad z = z_{(1 + q)/2},
+\]</div>
+<p>ohraničují interval, ve kterém leží přibližně podíl <span class="arithmatex">\(q\)</span> rozdílů; pro <span class="arithmatex">\(q = 0{,}95\)</span> je
+<span class="arithmatex">\(z_{0{,}975} = 1{,}960\)</span>. Knihovna bere kvantil přesně ze <code>scipy.stats.norm.ppf</code>, na
+tabuli se počítá s <span class="arithmatex">\(1{,}96\)</span> (rozdíl obou hodnot je menší než <span class="arithmatex">\(0{,}0001\)</span>).
+Funkce <code>mean_diff_plot</code> ze <code>statsmodels</code> počítá <span class="arithmatex">\(s_d\)</span> s dělitelem <span class="arithmatex">\(n\)</span>; její meze jsou
+proto užší o faktor <span class="arithmatex">\(\sqrt{(n-1)/n}\)</span>.</p>
+<p>Blandův–Altmanův graf zobrazuje <span class="arithmatex">\(d_i\)</span> proti <span class="arithmatex">\(m_i\)</span> s vodorovnými čarami <span class="arithmatex">\(\bar d\)</span> a mezí
+shody. Meze předpokládají přibližně normálně rozdělené rozdíly a rozdíl nezávislý na
+velikosti měřené veličiny. Roste-li rozdíl s průměrem (proporcionální chyba), meze
+neplatí pro celý rozsah; proporcionální chybu naznačí směrnice přímky <span class="arithmatex">\(d\)</span> proti <span class="arithmatex">\(m\)</span>
+významně různá od nuly. Zda jsou meze přijatelné, se rozhoduje věcně, podle největšího
+přijatelného rozdílu <span class="arithmatex">\(\Delta\)</span> daného před měřením, ne statistickým testem: metody lze
+z hlediska mezí shody zaměňovat, když obě meze leží mezi <span class="arithmatex">\(-\Delta\)</span> a <span class="arithmatex">\(\Delta\)</span> (včetně
+krajních hodnot). Závěr platí, jen pokud se nepotvrdí proporcionální chyba; jinak meze
+pro celý rozsah neplatí. Hodnota <span class="arithmatex">\(\Delta\)</span> je v <code>config.yaml</code> (<code>agreement.max_difference</code>,
+sekce <em>Měření</em>); fáze 6 s ní obě meze porovná a vypíše závěr. Meze jsou odhady; při
+malém <span class="arithmatex">\(n\)</span> je jejich nejistota velká (rozšiřující úkol R3).</p>
+<h3 id="57-proč-korelace-není-shoda">5.7 Proč korelace není shoda<a class="headerlink" href="#57-proč-korelace-není-shoda" title="Permanent link">&para;</a></h3>
+<p>Korelační koeficient (cvičení 9) měří, jak těsně leží body na přímce, ne zda leží na
+přímce <span class="arithmatex">\(a = b\)</span>. Metoda, která systematicky měří o 10 % více, nebo o konstantu více,
+koreluje s druhou metodou dokonale, a přesto se s ní neshoduje. Korelace navíc roste
+s rozsahem měřených hodnot: tytéž dvě metody vykážou vyšší korelaci ve skupině
+s velkým rozpětím tepu než ve skupině s malým, ačkoli rozdíly jednotlivých měření se
+nezmění. Shodu proto popisuje průměrný rozdíl a meze shody, ne korelace.</p>
+<h2 id="měření">Měření<a class="headerlink" href="#měření" title="Permanent link">&para;</a></h2>
+<p>Ke cvičení patří dvě měření. Na praktické výuce v týdnu před cvičením se měří čas sprintu
+současně ruční stopkou a elektronicky (shoda dvou metod) a dva rozhodčí nezávisle
+hodnotí provedení startu (shoda hodnotitelů). Náhradní měření na hodině jsou tep
+palpací a prstovým oxymetrem a posouzení 15 dvojic úseček s Müllerovou-Lyerovou iluzí
+dvěma hodnotiteli. Měření na praxi i náhradní měření téhož druhu používají stejnou
+šablonu CSV. Obecné zásady (souhlas měřené osoby, anonymizace, kvalita a zápis dat)
+uvádí stránka webu předmětu <em>Praktická měření v průběhu semestru</em>.</p>
+<p>Měří se jen osoby, které s měřením souhlasí; měření tepu je dobrovolné. Do souboru se
+zapisuje jen pořadové číslo měření, žádná jména ani jiné údaje, podle kterých lze osobu
+určit. Naměřená data se nenahrávají do repozitáře ani jinam.</p>
+<h3 id="shoda-dvou-metod-měření-blandaltman">Shoda dvou metod měření (Bland–Altman)<a class="headerlink" href="#shoda-dvou-metod-měření-blandaltman" title="Permanent link">&para;</a></h3>
+<p><strong>Otázka a hypotézy (předem).</strong> Otázka zní: <em>Lze ruční měření času nahradit
+elektronickým (u tepu palpaci oxymetrem), aniž by se výsledek podstatně změnil?</em> Před
+měřením se zapíše, která metoda je A a která B (rozdíl je A − B). Největší přijatelný
+rozdíl jednoho měření <span class="arithmatex">\(\Delta\)</span> je dán předem v <code>config.yaml</code> (<code>agreement.max_difference</code>)
+jako volba předmětu, ne jako norma: u sprintu na 30 m 0,1 s, tj. zhruba 2 % času
+běhu (přibližně 5 s), u tepu 5 tepů/min, tj. o něco víc než dvojnásobek rozlišení
+palpace 2 tepy/min. Hodnotu lze v konfiguraci změnit, ale jen před měřením, ne podle
+výsledku. Fáze 6 porovná meze shody s <span class="arithmatex">\(\Delta\)</span> a vypíše závěr.
+Proporcionální chyba se testuje s hypotézami <span class="arithmatex">\(H_0\)</span>: směrnice přímky rozdílů proti
+průměrům je 0, <span class="arithmatex">\(H_1\)</span>: je různá od 0; <span class="arithmatex">\(\alpha = 0{,}05\)</span>.</p>
+<p><strong>Měření na praxi.</strong> Sprint na 30 m (délka trati je volbou předmětu a přijatelný
+rozdíl 0,1 s platí pro ni), přibližně 10–20 běžců, každý jeden běh.</p>
+<ul>
+<li>Pomůcky: elektronická časomíra (fotobuňky) nebo aplikace v telefonu, která čas určí
+  ze záznamu videa; ruční stopky.</li>
+<li>Týž běh měří obě metody současně. Ruční časoměřič stojí v cíli, stopky spouští při
+  pohybu startéra (záblesk, mávnutí, zvuk) a zastaví je, když běžec protne cílovou
+  čáru trupem; elektronický čas se odečte až po zápisu ručního.</li>
+<li>Všechny běhy měří tentýž časoměřič a týmž postupem; čas se zapisuje s rozlišením
+  0,01 s. Každý běžec přispívá jedním řádkem.</li>
+<li>V <code>config.yaml</code> nastavte <code>agreement.method_a: ruční stopky</code>,
+  <code>agreement.method_b: elektronická časomíra</code>, <code>agreement.unit: s</code>
+  a <code>agreement.max_difference: 0.1</code>.</li>
+</ul>
+<p><strong>Náhradní měření na hodině (10 minut).</strong> Tep přibližně 8 dobrovolníků současně dvěma
+metodami; pomůckami jsou prstový oxymetr a stopky v telefonu.</p>
+<ol>
+<li>Dobrovolník sedí 2 minuty v klidu s oxymetrem na prstu.</li>
+<li>Měřič počítá tep na zápěstí druhé ruky 30 s a výsledek vynásobí dvěma; ve stejném
+   okamžiku, kdy počítání končí, druhý měřič odečte tep z oxymetru.</li>
+<li>Údaj o saturaci kyslíkem se neodečítá ani nezapisuje.</li>
+</ol>
+<p>Výchozí nastavení <code>config.yaml</code> (<code>palpace</code>, <code>oxymetr</code>, <code>tepy/min</code>, přijatelný rozdíl
+<code>5.0</code>) odpovídá tomuto měření.</p>
+<p><strong>Jednotky a očekávaný rozsah.</strong> Čas sprintu v sekundách s rozlišením 0,01 s; rozdíl
+ruční a elektronické metody v řádu desetin sekundy. Tep v tepech za minutu; palpace má
+rozlišení 2 tepy/min (počet za 30 s krát dva), oxymetr 1 tep/min. Rozdíl metod
+v jednotkách tepů za minutu.</p>
+<p><strong>Zdroje chyb.</strong> U sprintu reakční doba časoměřiče na startu (stopky se spouštějí
+pozdě a čas vychází kratší) a v cíli (zastavení pozdě prodlužuje čas), pozice
+časoměřiče vůči cílové čáře. U tepu rozlišení palpace, zpoždění a průměrování údaje
+oxymetru, nesoučasné odečtení a změna tepu během měření. Meze shody předpokládají
+nezávislé osoby: každá osoba přispívá jedním řádkem.</p>
+<p><strong>Alternativní způsoby měření.</strong> Čas lze měřit dvěma ručními časoměřiči (shoda dvou
+časoměřičů, ne metod) nebo ručně a ze záznamu videa s vysokou snímkovou frekvencí.
+Tep lze počítat 15 s (rozlišení 4 tepy/min) nebo 60 s (rozlišení 1 tep/min, delší
+měření). Zvolený způsob zapište k datům.</p>
+<p><strong>Zápis:</strong> <code>data/measurement_methods_template.csv</code> (sloupce jsou obecné, protože táž
+šablona slouží pro čas sprintu i pro tep; jednotka se zapisuje do <code>agreement.unit</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Sloupec</th>
+<th>Obsah</th>
+<th>Jednotka</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>measurement_id</code></td>
+<td>pořadové číslo osoby (žádné jméno)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>method_a</code></td>
+<td>měření metodou A (ruční stopky, palpace)</td>
+<td>s, nebo tepy/min</td>
+</tr>
+<tr>
+<td><code>method_b</code></td>
+<td>měření metodou B (elektronická časomíra, oxymetr)</td>
+<td>s, nebo tepy/min</td>
+</tr>
+</tbody>
+</table>
+<h3 id="shoda-dvou-hodnotitelů-cohenova-kappa">Shoda dvou hodnotitelů (Cohenova kappa)<a class="headerlink" href="#shoda-dvou-hodnotitelů-cohenova-kappa" title="Permanent link">&para;</a></h3>
+<p><strong>Otázka a hypotézy (předem).</strong> Otázka zní: <em>Shodují se dva hodnotitelé více, než by se
+shodli náhodou, a hodnotí správně?</em> Před měřením se zapíše hodnocená otázka a význam
+odpovědí 1 a 0. Kappa se uvádí jako odhad bez testu hypotézy; u iluze se navíc porovná
+hodnocení se skutečností (senzitivita a specificita hodnotitele 1).</p>
+<p><strong>Měření na praxi.</strong> Dva rozhodčí nezávisle posoudí nízký start každého běžce
+předchozího měření: start proveden správně (1), nebo chybně (0). Start je správný, když
+splňuje všechna tři kritéria (volba předmětu; vyučující je vysvětlí před měřením):</p>
+<ol>
+<li>před signálem jsou ruce i chodidla za startovní čarou a čáry se nedotýkají;</li>
+<li>od povelu „pozor“ do signálu jsou ruce i trup bez pohybu;</li>
+<li>první krok následuje do 1 s po signálu.</li>
+</ol>
+<p>Nesplněné kritérium, kterékoli z nich, znamená chybný start (0). Rozhodčí stojí odděleně
+a výsledky si nesdělují.
+Pokud se běhy natáčejí, může skutečnost (sloupec <code>truth</code>) určit vyučující ze
+zpomaleného záznamu; jinak zůstane sloupec <code>truth</code> prázdný a senzitivita a specificita
+hodnotitele se nepočítají.</p>
+<p><strong>Náhradní měření na hodině (5 minut).</strong> Dva studenti jako hodnotitelé, list
+s 15 dvojicemi úseček, který rozdá vyučující, vytištěný ve skutečné velikosti (100 %),
+a pravítko s milimetrovou stupnicí. Soubor <code>data/muller_lyer_sheet.png</code> je ukázkový
+list téhož tvaru, ke kterému patří ukázková data hodnocení; na hodině se hodnotí jiný
+list, aby výsledek nebyl předem známý.</p>
+<ol>
+<li>Hodnotitelé pracují odděleně a nevidí odpovědi druhého. U každé z 15 dvojic
+   odpovědí na otázku „Je úsečka A delší než úsečka B?“ ano (1), nebo ne (0); na
+   dvojici mají přibližně 5 s.</li>
+<li>Teprve po zápisu obou hodnocení se každá dvojice změří pravítkem; skutečnost
+   (<code>truth</code>) je 1, když je úsečka A delší.</li>
+</ol>
+<p><strong>Jednotky a očekávaný rozsah.</strong> Hodnoty 1 a 0. Úsečky se liší o 3–6 mm a jedna úsečka
+dvojice má šipky obrácené ven, což ji opticky prodlužuje; u části dvojic proto úsudek
+okem neodpovídá měření pravítkem.</p>
+<p><strong>Zdroje chyb.</strong> Spolupráce nebo napovídání hodnotitelů, rozdílná doba prohlížení, tisk
+v jiném měřítku (poměr délek se nemění, list je přesto lepší tisknout ve skutečné
+velikosti), chyba odečtu u velmi podobných délek. U startu rozdílný výklad kritérií
+(zejména odhad 1 s u prvního kroku) a rozdílné místo, odkud rozhodčí start sledují.</p>
+<p><strong>Alternativní způsoby měření.</strong> Dvojici hodnotitelů lze nahradit tímž hodnotitelem ve
+dvou kolech (opakovatelnost hodnocení; listy v jiném pořadí). U startu lze hodnotit
+na stupnici 1–3 a shodu popsat váženou kappou (rozšiřující úkol R1).</p>
+<p><strong>Zápis:</strong> <code>data/measurement_rating_template.csv</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Sloupec</th>
+<th>Obsah</th>
+<th>Jednotka</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>measurement_id</code></td>
+<td>číslo dvojice úseček, nebo pořadové číslo běžce (žádné jméno)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>rater_1</code></td>
+<td>hodnocení prvního hodnotitele: 1 ano / správně, 0 ne / chybně</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>rater_2</code></td>
+<td>hodnocení druhého hodnotitele, stejný význam</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>truth</code></td>
+<td>skutečnost (pravítko, videozáznam): 1, nebo 0; celý sloupec smí být prázdný</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="zápis-do-pythonu">Zápis do Pythonu<a class="headerlink" href="#zápis-do-pythonu" title="Permanent link">&para;</a></h3>
+<p>Zkopírujte šablony do adresáře <code>data\own\</code> pod názvy <code>measurement_methods.csv</code>
+a <code>measurement_rating.csv</code> a doplňte hodnoty (jeden řádek na osobu nebo dvojici úseček;
+desetinná tečka):</p>
+<div class="highlight"><pre><span></span><code><span class="nb">New-Item</span> <span class="n">-ItemType</span> <span class="n">Directory</span> <span class="n">-Force</span> <span class="n">data</span><span class="p">\</span><span class="n">own</span>
+<span class="nb">Copy-Item</span> <span class="n">data</span><span class="p">\</span><span class="n">measurement_methods_template</span><span class="p">.</span><span class="n">csv</span> <span class="n">data</span><span class="p">\</span><span class="n">own</span><span class="p">\</span><span class="n">measurement_methods</span><span class="p">.</span><span class="n">csv</span>
+<span class="nb">Copy-Item</span> <span class="n">data</span><span class="p">\</span><span class="n">measurement_rating_template</span><span class="p">.</span><span class="n">csv</span> <span class="n">data</span><span class="p">\</span><span class="n">own</span><span class="p">\</span><span class="n">measurement_rating</span><span class="p">.</span><span class="n">csv</span>
+</code></pre></div>
+<p>Měření dvěma metodami zpracuje fáze 6, hodnocení fáze 5. V <code>config.yaml</code> nastavte
+<code>data.source: board</code>, aby fáze 2 a 3 počítaly senzitivitu, specificitu a prediktivní
+hodnoty hodnotitele 1 proti sloupci <code>truth</code> místo testu na datech Wisconsin Breast
+Cancer. U sprintu změňte v sekci <code>agreement</code> i názvy metod, jednotku a přijatelný rozdíl
+(<code>max_difference: 0.1</code>). Výsledek pipeline porovnejte s výpočtem na cvičení. Dokud
+soubor v <code>data\own\</code> neexistuje, pipeline použije syntetickou ukázku a vypíše
+upozornění. Adresář <code>data\own\</code> je v <code>.gitignore</code>.</p>
+<p>Kontrola zpracování: bez vlastních souborů vypíše pipeline pro ukázku tepu průměrný
+rozdíl palpace − oxymetr −2,875 tepu/min a meze shody (−5,918; 0,1681) tepu/min
+(dolní mez leží mimo ±5 tepů/min, metody nelze zaměňovat), pro
+ukázku hodnocení tabulku shody <span class="arithmatex">\(\begin{pmatrix} 7 &amp; 2 \\ 1 &amp; 5 \end{pmatrix}\)</span>
+a <span class="arithmatex">\(\kappa = 0{,}5946\)</span>.</p>
+<h2 id="data">Data<a class="headerlink" href="#data" title="Permanent link">&para;</a></h2>
+<p><strong>Wisconsin Breast Cancer (Diagnostic)</strong> (<code>sklearn.datasets.load_breast_cancer</code>, balík
+<code>scikit-learn</code> 1.9.1, data jsou jeho součástí): 569 vzorků tkáně z punkce prsní léze
+tenkou jehlou, u každého 30 charakteristik buněčných jader spočítaných z digitalizovaného
+snímku a diagnóza: 212 zhoubných a 357 nezhoubných nálezů. Cvičení bere zhoubný nález
+jako „nemoc“ (1) a jeden znak (<code>diagnostic_test.feature</code>, výchozí <code>mean radius</code>,
+průměrný poloměr jader) jako skóre testu. Popis dat jednotky neuvádí.</p>
+<ul>
+<li><strong>Citace</strong> (podle popisu dat v balíku): Street, W. N., Wolberg, W. H., Mangasarian,
+  O. L. (1993): Nuclear feature extraction for breast tumor diagnosis. <em>IS&amp;T/SPIE 1993
+  International Symposium on Electronic Imaging: Science and Technology</em>, sv. 1905,
+  s. 861–870.</li>
+<li><strong>Licence:</strong> CC BY 4.0 (UCI Machine Learning Repository, DOI 10.24432/C5DW2B). Data se
+  v tomto repozitáři nešíří, načítají se z nainstalovaného balíku <code>scikit-learn</code>.</li>
+</ul>
+<p>Prevalence zhoubných nálezů ve výběru (0,3726) je dána sestavením souboru, ne výskytem
+v populaci; prediktivní hodnoty pro jiné prevalence počítá fáze 3 Bayesovou větou.</p>
+<table>
+<thead>
+<tr>
+<th>Soubor</th>
+<th>Obsah</th>
+<th>Původ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>data/measurement_methods_example.csv</code></td>
+<td>8 syntetických osob, tep palpací (<code>method_a</code>) a oxymetrem (<code>method_b</code>) [tepy/min]</td>
+<td><code>data/make_example.py</code>, seed 20261211; oxymetr celé číslo z <span class="arithmatex">\(N(74;\ 9^2)\)</span>, palpace = oxymetr − 2 + šum <span class="arithmatex">\(N(0;\ 3^2)\)</span>, zaokrouhleno na sudé číslo</td>
+</tr>
+<tr>
+<td><code>data/measurement_rating_example.csv</code></td>
+<td>15 dvojic úseček, odpovědi dvou syntetických hodnotitelů a skutečnost</td>
+<td><code>data/make_example.py</code>, seed 20261211; hodnotitel odpoví ano, když <span class="arithmatex">\(A - B + 5 s + \varepsilon &gt; 0\)</span> [mm], <span class="arithmatex">\(s = \pm 1\)</span> podle šipek, <span class="arithmatex">\(\varepsilon \sim N(0;\ 2{,}5^2)\)</span></td>
+</tr>
+<tr>
+<td><code>data/muller_lyer_sheet.png</code></td>
+<td>ukázkový list A4 s 15 navzájem různými dvojicemi úseček (k ukázce hodnocení)</td>
+<td><code>data/make_stimuli.py</code>, seed 20261211; délky 40–64 mm, rozdíl ±3 až ±6 mm</td>
+</tr>
+<tr>
+<td><code>data/own/</code></td>
+<td>vlastní měření</td>
+<td>není v repozitáři</td>
+</tr>
+</tbody>
+</table>
+<h2 id="konfigurace-projektu">Konfigurace projektu<a class="headerlink" href="#konfigurace-projektu" title="Permanent link">&para;</a></h2>
+<p>Veškeré nastavení je v <code>config.yaml</code>; chcete-li vyzkoušet jinou variantu, měňte
+konfiguraci, ne kód. Relativní cesty se počítají od adresáře, ve kterém <code>config.yaml</code>
+leží.</p>
+<table>
+<thead>
+<tr>
+<th>Klíč</th>
+<th>Význam</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>paths</code></td>
+<td>vlastní a ukázkové soubory obou měření, adresář grafů, soubor <code>.npz</code> pro kontrolu knihovny</td>
+</tr>
+<tr>
+<td><code>data</code></td>
+<td><code>source: public</code> (test „znak ≥ práh“ na datech Wisconsin Breast Cancer), nebo <code>board</code> (hodnotitel 1 proti sloupci <code>truth</code>) pro fáze 2 a 3</td>
+</tr>
+<tr>
+<td><code>diagnostic_test</code></td>
+<td>znak <code>feature</code> (sloupec dat Wisconsin Breast Cancer pro fáze 2 a 4), práh <code>threshold</code> (test pozitivní, když znak ≥ práh) a seznam prevalencí <code>prevalences</code> pro tabulku ve fázi 3</td>
+</tr>
+<tr>
+<td><code>estimation</code></td>
+<td>spolehlivost <code>confidence_level</code> a metoda intervalu pro senzitivitu a specificitu <code>proportion_method</code> (<code>normal</code> = Waldův, <code>wilson</code>; fáze 2)</td>
+</tr>
+<tr>
+<td><code>agreement</code></td>
+<td>názvy metod <code>method_a</code>, <code>method_b</code> a jednotka <code>unit</code> (popisky výpisu a grafu), pokrytí mezí shody <code>coverage</code>, hladina <code>alpha</code> testu proporcionální chyby a největší přijatelný rozdíl jednoho měření <code>max_difference</code> (kladné číslo v jednotce <code>unit</code>, závěr fáze 6)</td>
+</tr>
+<tr>
+<td><code>diagnostics</code></td>
+<td>relativní (<code>check_rtol</code>) a absolutní (<code>check_atol</code>) tolerance kontroly knihovny ve fázi 7</td>
+</tr>
+<tr>
+<td><code>plotting</code></td>
+<td>rozlišení a velikost grafů</td>
+</tr>
+</tbody>
+</table>
+<p>Konfiguraci načte <code>dataio/config_manager.py</code> do stromu typovaných dataclass:</p>
+<div class="highlight"><pre><span></span><code>ExperimentConfig
+├── paths: PathsConfig
+├── data: DataConfig
+├── diagnostic_test: DiagnosticTestConfig
+├── estimation: EstimationConfig
+├── agreement: AgreementConfig
+├── diagnostics: DiagnosticsConfig
+└── plotting: PlottingConfig
+</code></pre></div>
+<p>K hodnotám se přistupuje přes atributy (<code>cfg.agreement.coverage</code>), ne přes slovníkové
+klíče: editor odhalí překlep v názvu atributu ihned, chybějící klíč slovníku by se
+projevil až za běhu. Neznámý nebo chybějící klíč, hodnota nesprávného typu (např.
+<code>threshold: "14"</code> místo <code>14.0</code>) a nepřípustná hodnota ukončí pipeline hláškou
+<code>[CHYBA KONFIGURACE] …</code> se jménem klíče. Neznámý znak <code>feature</code> ohlásí fáze 1 jako
+<code>[CHYBA DAT]</code>.</p>
+<h2 id="pokyny-k-vypracování">Pokyny k vypracování<a class="headerlink" href="#pokyny-k-vypracování" title="Permanent link">&para;</a></h2>
+<h3 id="předpoklad-knihovna-spst-lib">Předpoklad: knihovna spst-lib<a class="headerlink" href="#předpoklad-knihovna-spst-lib" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Zkopírujte svou funkci <code>proportion_ci</code> ze souboru <code>spst_lib\intervals.py</code> cvičení 3
+   (nebo cvičení 8) do stubu <code>spst_lib\intervals.py</code> (nahraďte jen tělo funkce). Celý
+   soubor ze cvičení 3 nekopírujte: ostatní funkce modulu potřebují modul <code>describe</code>,
+   který toto cvičení nemá.</li>
+<li>Spusťte <code>python -m pytest -v -k Intervals</code>: testy převzaté funkce mají skončit
+   <code>XPASS</code>.</li>
+</ol>
+<p>Bez zkopírované funkce pipeline proběhne až do konce, ale fáze 2 a 3 se přeskočí;
+fáze 7 vypíše převzatou funkci jako „není hotová“.</p>
+<h3 id="blok-1-spst_libdiagnosticpy">Blok 1: <code>spst_lib/diagnostic.py</code><a class="headerlink" href="#blok-1-spst_libdiagnosticpy" title="Permanent link">&para;</a></h3>
+<p><strong>Úkol 1 – funkce <code>confusion_table</code>.</strong> Tabulka 2 × 2 podle sekce 5.1: řádky jsou
+skutečnost v pořadí 1, 0, sloupce výsledek testu v pořadí 1, 0; v buňce je počet
+dvojic. Kontrola: pro skutečnost <code>[1, 1, 0, 0, 0]</code> a výsledek <code>[1, 0, 1, 0, 0]</code> vyjde
+<span class="arithmatex">\(\begin{pmatrix} 1 &amp; 1 \\ 1 &amp; 2 \end{pmatrix}\)</span>. Táž funkce sestaví ve fázi 5 tabulku
+shody dvou hodnotitelů.</p>
+<p><strong>Úkol 2 – funkce <code>sensitivity</code></strong> a <strong>úkol 3 – funkce <code>specificity</code>.</strong> Podíly podle
+sekce 5.1 z tabulky <code>[[TP, FN], [FP, TN]]</code>. Kontrola: pro tabulku
+<span class="arithmatex">\(\begin{pmatrix} 45 &amp; 5 \\ 10 &amp; 140 \end{pmatrix}\)</span> vyjde <span class="arithmatex">\(Se = 0{,}9\)</span>
+a <span class="arithmatex">\(Sp = 0{,}9333\)</span>. Fáze 2 pak vypíše tabulku testu „<code>mean radius</code> ≥ 14“ se senzitivitou
+a specificitou a jejich Wilsonovými intervaly.</p>
+<p><strong>Úkol 4 – funkce <code>predictive_values</code>.</strong> <span class="arithmatex">\(PPV\)</span> a <span class="arithmatex">\(NPV\)</span> podle sekce 5.2. Funkce má
+fungovat pro číslo i pro pole prevalencí (<code>numpy.asarray</code>); pro číslo vraťte čísla
+typu <code>float</code>. Kontrola: pro <span class="arithmatex">\(Se = 0{,}9\)</span>, <span class="arithmatex">\(Sp = 0{,}95\)</span> a prevalenci 0,02 vyjde
+<span class="arithmatex">\(PPV = 0{,}2687\)</span> a <span class="arithmatex">\(NPV = 0{,}9979\)</span>. Fáze 3 pak vypíše tabulku prediktivních hodnot pro
+prevalence z <code>config.yaml</code> a uloží graf <code>graphs/predictive_values_public.png</code>.</p>
+<p><strong>Úkol 5 – funkce <code>roc_curve</code>.</strong> Body ROC křivky podle sekce 5.3:</p>
+<ol>
+<li>Prahy jsou <code>numpy.inf</code> a za ním všechny různé hodnoty skóre sestupně
+   (<code>numpy.unique</code> vrací vzestupně).</li>
+<li>Pro každý práh <span class="arithmatex">\(c\)</span> spočítejte podíl nemocných se skóre <span class="arithmatex">\(\ge c\)</span> (<code>tpr</code>) a podíl
+   zdravých se skóre <span class="arithmatex">\(\ge c\)</span> (<code>fpr</code>).</li>
+</ol>
+<p>Kontrola: pro skutečnost <code>[1, 1, 0, 1, 0, 0, 1, 0]</code> a skóre
+<code>[0.9, 0.8, 0.8, 0.6, 0.55, 0.3, 0.3, 0.1]</code> vyjde 7 bodů s prahy
+<span class="arithmatex">\(\infty\)</span>; 0,9; 0,8; 0,6; 0,55; 0,3; 0,1, <code>fpr</code> = 0; 0; 0,25; 0,25; 0,5; 0,75; 1
+a <code>tpr</code> = 0; 0,25; 0,5; 0,75; 0,75; 1; 1.</p>
+<p><strong>Úkol 6 – funkce <code>roc_auc</code>.</strong> Plocha pod křivkou lichoběžníkovým pravidlem podle
+sekce 5.3. Kontrola: pro body z úkolu 5 vyjde <span class="arithmatex">\(AUC = 0{,}75\)</span>. Fáze 4 pak vypíše
+<span class="arithmatex">\(AUC\)</span> znaku <code>mean radius</code>.</p>
+<p><strong>Úkol 7 – funkce <code>cohens_kappa</code>.</strong> <span class="arithmatex">\(p_0\)</span>, <span class="arithmatex">\(p_e\)</span> a <span class="arithmatex">\(\kappa\)</span> podle sekce 5.5 pro
+čtvercovou tabulku <span class="arithmatex">\(k \times k\)</span> (<code>numpy.trace</code>, řádkové a sloupcové součty). Kontrola:
+pro tabulku <span class="arithmatex">\(\begin{pmatrix} 28 &amp; 9 \\ 6 &amp; 57 \end{pmatrix}\)</span> vyjde <span class="arithmatex">\(p_0 = 0{,}85\)</span>,
+<span class="arithmatex">\(p_e = 0{,}5416\)</span> a <span class="arithmatex">\(\kappa = 0{,}6728\)</span>. Fáze 5 pak vypíše kappu dvou hodnotitelů
+a shodu každého z nich se skutečností.</p>
+<p><strong>Úkol 8 – funkce <code>limits_of_agreement</code>.</strong> Průměrný rozdíl, směrodatná odchylka rozdílů
+(<code>ddof=1</code>) a meze shody podle sekce 5.6; kvantil <span class="arithmatex">\(z\)</span> spočítejte
+<code>stats.norm.ppf(0.5 + coverage / 2)</code>. Kontrola: pro A = 10,1; 9,8; 12,4; 11,0; 10,6
+a B = 9,9; 10,1; 12,0; 11,3; 10,2 vyjde <span class="arithmatex">\(\bar d = 0{,}08\)</span>, <span class="arithmatex">\(s_d = 0{,}3564\)</span> a meze
+(−0,6185; 0,7785).</p>
+<h3 id="blok-2-srcthresholdpy">Blok 2: <code>src/threshold.py</code><a class="headerlink" href="#blok-2-srcthresholdpy" title="Permanent link">&para;</a></h3>
+<p><strong>Úkol 9 – funkce <code>youden_threshold</code>.</strong> Práh s největším <span class="arithmatex">\(J = tpr - fpr\)</span> podle
+sekce 5.4 (<code>numpy.argmax</code>; při shodě vybere první, tedy nejvyšší práh). Vraťte práh,
+senzitivitu <span class="arithmatex">\(tpr\)</span>, specificitu <span class="arithmatex">\(1 - fpr\)</span> a <span class="arithmatex">\(J\)</span>. Kontrola: pro znak <code>mean radius</code> vyjde
+práh 15,05 se <span class="arithmatex">\(Se = 0{,}7594\)</span>, <span class="arithmatex">\(Sp = 0{,}9692\)</span> a <span class="arithmatex">\(J = 0{,}7286\)</span>. Fáze 4 pak uloží graf
+<code>graphs/roc.png</code> s vyznačeným Youdenovým prahem a prahem z <code>config.yaml</code>.</p>
+<h3 id="blok-3-srcagreementpy">Blok 3: <code>src/agreement.py</code><a class="headerlink" href="#blok-3-srcagreementpy" title="Permanent link">&para;</a></h3>
+<p><strong>Úkol 10 – funkce <code>proportional_bias</code>.</strong> Spočítejte průměry <span class="arithmatex">\(m_i\)</span> a rozdíly <span class="arithmatex">\(d_i\)</span>
+podle sekce 5.6 a proložte přímku funkcí <code>stats.linregress(m, d)</code>. Kontrola: pro data
+z úkolu 8 vyjde směrnice 0,1154 s p-hodnotou 0,6157. Fáze 6 pak vypíše meze shody
+a jejich porovnání s přijatelným rozdílem, test směrnice a uloží graf
+<code>graphs/bland_altman.png</code>.</p>
+<p>Assert-hinty <code># assert  Ověřte, že …</code> u každé funkce odkomentujte a doplňte jako skutečný
+příkaz <code>assert</code>.</p>
+<h3 id="experimenty">Experimenty<a class="headerlink" href="#experimenty" title="Permanent link">&para;</a></h3>
+<p>Každý řádek je samostatná změna výchozího <code>config.yaml</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Změna v <code>config.yaml</code></th>
+<th>Co sledovat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>data.source: board</code></td>
+<td>fáze 2 hodnotí hodnotitele 1 proti pravítku: tabulka <span class="arithmatex">\(\begin{pmatrix} 5 &amp; 3 \\ 4 &amp; 3 \end{pmatrix}\)</span>, <span class="arithmatex">\(Se = 0{,}625\)</span> (0,3057; 0,8632), <span class="arithmatex">\(Sp = 0{,}4286\)</span> (0,1582; 0,7495); intervaly z 15 dvojic jsou velmi široké</td>
+</tr>
+<tr>
+<td><code>diagnostic_test.threshold: 15.05</code></td>
+<td>Youdenův práh: <span class="arithmatex">\(Se\)</span> klesne na 0,7594, <span class="arithmatex">\(Sp\)</span> vzroste na 0,9692; při prevalenci 0,01 vzroste <span class="arithmatex">\(PPV\)</span> z 0,05561 na 0,1993</td>
+</tr>
+<tr>
+<td><code>diagnostic_test: {feature: mean texture, threshold: 20.0}</code></td>
+<td>slabší znak: <span class="arithmatex">\(AUC = 0{,}7758\)</span>, Youdenův práh 19,32 s <span class="arithmatex">\(J = 0{,}4718\)</span>; při prahu 20 je <span class="arithmatex">\(Se = 0{,}6698\)</span>, <span class="arithmatex">\(Sp = 0{,}7675\)</span></td>
+</tr>
+<tr>
+<td><code>diagnostic_test: {feature: mean fractal dimension, threshold: 0.06}</code></td>
+<td>znak, který nádory nerozlišuje: <span class="arithmatex">\(AUC = 0{,}4845\)</span>, pipeline upozorní na <span class="arithmatex">\(AUC &lt; 0{,}5\)</span>; při prahu 0,06 je <span class="arithmatex">\(J\)</span> záporné (−0,01808)</td>
+</tr>
+<tr>
+<td><code>diagnostic_test.prevalences: [0.001, 0.01, 0.1, 0.3726]</code></td>
+<td>při prevalenci ve výběru (0,3726) vyjdou tytéž <span class="arithmatex">\(PPV\)</span> a <span class="arithmatex">\(NPV\)</span> jako ve fázi 2 (0,7759 a 0,9050)</td>
+</tr>
+<tr>
+<td><code>agreement.coverage: 0.99</code></td>
+<td><span class="arithmatex">\(z = 2{,}576\)</span>, meze shody se rozšíří na (−6,874; 1,124) tepu/min</td>
+</tr>
+<tr>
+<td><code>estimation.proportion_method: normal</code></td>
+<td>Waldovy intervaly (0,8009; 0,8972) a (0,8177; 0,8909) jsou symetrické kolem <span class="arithmatex">\(Se\)</span> a <span class="arithmatex">\(Sp\)</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="rozšiřující-úkoly">Rozšiřující úkoly<a class="headerlink" href="#rozšiřující-úkoly" title="Permanent link">&para;</a></h3>
+<p>Nepovinné úkoly pro ty, kdo mají bloky 1–3 hotové. Funkce jsou v <code>src/extensions.py</code>;
+pipeline je nevolá, ověřují je testy třídy <code>TestExtensions</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="n">python</span> <span class="n">-m</span> <span class="n">pytest</span> <span class="n">-v</span> <span class="n">-k</span> <span class="n">Extensions</span>
+</code></pre></div>
+<p>Nedoplněný rozšiřující úkol skončí v testech jako <code>xfailed</code> a výsledek ostatních testů
+neovlivní; chybně doplněný skončí <code>FAILED</code>.</p>
+<p><strong>Úkol R1 – funkce <code>weighted_kappa</code>.</strong> Vážená kappa pro uspořádanou stupnici
+(hodnocení startu 1–3): nesouhlas o jednu kategorii se trestá méně než o dvě. S vahami
+<span class="arithmatex">\(w_{ij} = |i - j|\)</span> (<code>linear</code>), nebo <span class="arithmatex">\(w_{ij} = (i - j)^2\)</span> (<code>quadratic</code>) a očekávanými
+četnostmi <span class="arithmatex">\(e_{ij} = n_{i\cdot} n_{\cdot j}/n\)</span>:</p>
+<div class="arithmatex">\[
+\kappa_w = 1 - \frac{\sum_{i,j} w_{ij}\, n_{ij}}{\sum_{i,j} w_{ij}\, e_{ij}}.
+\]</div>
+<p>Kontrola: pro tabulku
+<span class="arithmatex">\(\begin{pmatrix} 12 &amp; 3 &amp; 1 \\ 2 &amp; 15 &amp; 4 \\ 0 &amp; 3 &amp; 10 \end{pmatrix}\)</span> vyjde
+<span class="arithmatex">\(\kappa_w = 0{,}6605\)</span> (lineární) a <span class="arithmatex">\(0{,}7247\)</span> (kvadratické váhy), Cohenova kappa téže
+tabulky je 0,6037.</p>
+<p><strong>Úkol R2 – funkce <code>likelihood_ratios</code>.</strong> Věrohodnostní poměry
+<span class="arithmatex">\(LR^+ = Se/(1 - Sp)\)</span> a <span class="arithmatex">\(LR^- = (1 - Se)/Sp\)</span>. Šance nemoci po testu jsou šance před
+testem <span class="arithmatex">\(p/(1 - p)\)</span> krát <span class="arithmatex">\(LR\)</span>; převodem šancí <span class="arithmatex">\(o\)</span> na pravděpodobnost <span class="arithmatex">\(o/(1 + o)\)</span> vyjde
+<span class="arithmatex">\(PPV\)</span> ze sekce 5.2. Kontrola: pro <span class="arithmatex">\(Se = 0{,}9\)</span> a <span class="arithmatex">\(Sp = 0{,}95\)</span> vyjde <span class="arithmatex">\(LR^+ = 18\)</span>
+a <span class="arithmatex">\(LR^- = 0{,}1053\)</span>.</p>
+<p><strong>Úkol R3 – funkce <code>agreement_limits_ci</code>.</strong> Přibližné intervaly spolehlivosti pro obě
+meze shody: mez <span class="arithmatex">\(\pm\, t_{1-\alpha/2}(n - 1)\, SE\)</span> se</p>
+<div class="arithmatex">\[
+SE = s_d \sqrt{\frac{1}{n} + \frac{z^2}{2(n - 1)}},
+\]</div>
+<p>kde první člen pochází z rozptylu <span class="arithmatex">\(\bar d\)</span> a druhý z přibližného rozptylu <span class="arithmatex">\(s_d\)</span>
+u normálně rozdělených rozdílů. Kontrola: pro ukázku tepu vyjde 95% interval dolní meze
+(−8,238; −3,598) a horní meze (−2,152; 2,488) tepu/min; při 8 osobách jsou meze
+shody velmi nejisté.</p>
+<h2 id="lokální-testování">Lokální testování<a class="headerlink" href="#lokální-testování" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="n">python</span> <span class="n">-m</span> <span class="n">pytest</span> <span class="n">-v</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Třída testů</th>
+<th>Co testuje</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TestConfig</code></td>
+<td>načtení <code>config.yaml</code>, odmítnutí neplatných hodnot (např. nekladného přijatelného rozdílu) a neplatného YAML se jménem klíče nebo souboru</td>
+</tr>
+<tr>
+<td><code>TestData</code></td>
+<td>šablony a ukázková data obou měření, list s iluzí, náhrada vlastních dat ukázkou, prázdný sloupec <code>truth</code>, chybná data, Wisconsin Breast Cancer</td>
+</tr>
+<tr>
+<td><code>TestCore</code></td>
+<td>kontroly vstupů v <code>spst_lib/core.py</code></td>
+</tr>
+<tr>
+<td><code>TestIntervals</code></td>
+<td>funkce ze cvičení 3 (předpoklad)</td>
+</tr>
+<tr>
+<td><code>TestDiagnostic</code></td>
+<td>tabulka 2 × 2, senzitivita, specificita, prediktivní hodnoty (úkoly 1–4)</td>
+</tr>
+<tr>
+<td><code>TestRoc</code></td>
+<td>ROC křivka a <span class="arithmatex">\(AUC\)</span> (úkoly 5 a 6)</td>
+</tr>
+<tr>
+<td><code>TestKappa</code></td>
+<td>Cohenova kappa (úkol 7)</td>
+</tr>
+<tr>
+<td><code>TestAgreementLimits</code></td>
+<td>meze shody a směr rozdílu A − B (úkol 8)</td>
+</tr>
+<tr>
+<td><code>TestThreshold</code></td>
+<td>binární test podle prahu a Youdenův práh (úkol 9)</td>
+</tr>
+<tr>
+<td><code>TestProportionalBias</code></td>
+<td>přímka rozdílů proti průměrům (úkol 10)</td>
+</tr>
+<tr>
+<td><code>TestExtensions</code></td>
+<td>rozšiřující úkoly R1–R3 (nepovinné)</td>
+</tr>
+<tr>
+<td><code>TestLibraryCheck</code></td>
+<td>kontrola knihovny (fáze 7): tolerance, stavy shoda, rozdíl, chyba a „není hotová“</td>
+</tr>
+<tr>
+<td><code>TestPipeline</code></td>
+<td>vstupní skript: oba zdroje dat, práh a pokrytí z konfigurace, závěr porovnání mezí shody s přijatelným rozdílem, chybějící skutečnost, přeskočení přesně závislých fází při nedokončené funkci, chybná data, chybná konfigurace</td>
+</tr>
+</tbody>
+</table>
+<p>Testy nedokončených úkolů a testy pipeline, které potřebují doplněné funkce, jsou
+označené <code>xfail</code>; po doplnění úkolů test projde (<code>XPASS</code>). <code>FAILED</code> znamená chybný
+výsledek. <code>ERROR</code> znamená, že se test nespustil, protože se nenačetl modul (např.
+syntaktická chyba v souboru knihovny; <code>python cviceni_11.py</code> ji vypíše jako
+<code>[CHYBA IMPORTU]</code> s číslem řádku). Testy porovnávají výsledky s hodnotami
+v <code>test_data/reference_cv11.npz</code> ze <code>scikit-learn</code>, <code>statsmodels</code>, <code>scipy</code> a z přesného
+výpočtu se zlomky (relativní tolerance <span class="arithmatex">\(10^{-12}\)</span>). Spusťte také <code>python cviceni_11.py</code>
+a ověřte, že nevypíše žádnou hlášku <code>[NENI HOTOVO]</code> ani <code>[CHYBA …]</code>.</p>
+<p>Očekávané výsledky výchozí konfigurace (4 platné číslice; ukázková data měření, seed
+20261211):</p>
+<table>
+<thead>
+<tr>
+<th>Fáze</th>
+<th>Veličina</th>
+<th>Výsledek</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td><code>mean radius</code> ≥ 14, tabulka <span class="arithmatex">\(\begin{pmatrix} 180 &amp; 32 \\ 52 &amp; 305 \end{pmatrix}\)</span></td>
+<td><span class="arithmatex">\(Se = 0{,}8491\)</span> (0,7947; 0,8910), <span class="arithmatex">\(Sp = 0{,}8543\)</span> (0,8140; 0,8872); při prevalenci ve výběru 0,3726 <span class="arithmatex">\(PPV = 0{,}7759\)</span>, <span class="arithmatex">\(NPV = 0{,}9050\)</span></td>
+</tr>
+<tr>
+<td>3</td>
+<td>prevalence 0,01; 0,05; 0,2; 0,5</td>
+<td><span class="arithmatex">\(PPV\)</span> = 0,05561; 0,2348; 0,5930; 0,8536; <span class="arithmatex">\(NPV\)</span> = 0,9982; 0,9908; 0,9577; 0,8499</td>
+</tr>
+<tr>
+<td>4</td>
+<td>ROC <code>mean radius</code>, 457 bodů</td>
+<td><span class="arithmatex">\(AUC = 0{,}9375\)</span>; Youdenův práh 15,05 (<span class="arithmatex">\(Se = 0{,}7594\)</span>, <span class="arithmatex">\(Sp = 0{,}9692\)</span>, <span class="arithmatex">\(J = 0{,}7286\)</span>); práh 14: <span class="arithmatex">\(J = 0{,}7034\)</span></td>
+</tr>
+<tr>
+<td>5</td>
+<td>hodnotitelé <span class="arithmatex">\(\begin{pmatrix} 7 &amp; 2 \\ 1 &amp; 5 \end{pmatrix}\)</span></td>
+<td><span class="arithmatex">\(p_0 = 0{,}8\)</span>, <span class="arithmatex">\(p_e = 0{,}5067\)</span>, <span class="arithmatex">\(\kappa = 0{,}5946\)</span>; se skutečností: hodnotitel 1 <span class="arithmatex">\(p_0 = 0{,}5333\)</span> (<span class="arithmatex">\(\kappa = 0{,}05405\)</span>), hodnotitel 2 <span class="arithmatex">\(p_0 = 0{,}6\)</span> (<span class="arithmatex">\(\kappa = 0{,}1964\)</span>)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>tep palpace − oxymetr, <span class="arithmatex">\(n = 8\)</span></td>
+<td><span class="arithmatex">\(\bar d = -2{,}875\)</span> tepu/min, <span class="arithmatex">\(s_d = 1{,}553\)</span> tepu/min, meze (−5,918; 0,1681), dolní mez mimo ±5 tepů/min, metody nelze zaměňovat; směrnice 0,02143, <span class="arithmatex">\(p = 0{,}7823\)</span>, <span class="arithmatex">\(H_0\)</span> nezamítáme</td>
+</tr>
+</tbody>
+</table>
+<p>Interpretace. Test „průměrný poloměr jader ≥ 14“ má senzitivitu i specificitu kolem
+0,85, ale při prevalenci 1 % by bylo zhoubných jen přibližně 6 % pozitivních
+nálezů (<span class="arithmatex">\(PPV = 0{,}05561\)</span>); vysoká <span class="arithmatex">\(NPV\)</span> při nízké prevalenci je dána hlavně prevalencí.
+Youdenův práh 15,05 zvyšuje specificitu na úkor senzitivity; zda je to výhodné,
+rozhodují důsledky přehlédnutého zhoubného nálezu, ne index. Syntetičtí hodnotitelé se
+shodují více než náhodou (<span class="arithmatex">\(\kappa = 0{,}5946\)</span>), se skutečností
+se však shodují jen o málo více než náhodou (hodnotitel 1 <span class="arithmatex">\(\kappa = 0{,}05405\)</span>,
+hodnotitel 2 <span class="arithmatex">\(\kappa = 0{,}1964\)</span>): oba klame stejná iluze. Palpace v ukázce měří systematicky nižší tep než oxymetr
+(průměrný rozdíl −2,875 tepu/min) a jednotlivá měření se mohou lišit až o 6 tepů/min,
+tedy víc než přijatelných 5 tepů/min: palpaci a oxymetr v ukázce zaměňovat nelze;
+proporcionální chyba se nepotvrdila, ale při 8 osobách test odhalí jen výraznou
+závislost.</p>
+<h2 id="příklady-k-procvičení">Příklady k procvičení<a class="headerlink" href="#příklady-k-procvičení" title="Permanent link">&para;</a></h2>
+<p>K cvičení patří sada příkladů na papír a kalkulačku
+<a href="../../examples/ex11_diagnostic_agreement/">Sada 11: Diagnostické testy a shoda metod</a>
+(senzitivita a specificita, prediktivní hodnoty a prevalence, čtení ROC křivky, Cohenova
+kappa, meze shody Blanda a Altmana, korelace a shoda).</p>
+<h2 id="zdroje">Zdroje<a class="headerlink" href="#zdroje" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Street, W. N., Wolberg, W. H., Mangasarian, O. L. (1993): Nuclear feature extraction
+  for breast tumor diagnosis. <em>IS&amp;T/SPIE 1993 International Symposium on Electronic
+  Imaging: Science and Technology</em>, sv. 1905, s. 861–870 (data Wisconsin Breast Cancer;
+  citace podle popisu dat v balíku <code>scikit-learn</code>).</li>
+<li>Breast Cancer Wisconsin (Diagnostic). UCI Machine Learning Repository,
+  DOI 10.24432/C5DW2B, licence CC BY 4.0 (stránka zdroje přečtena 8. 12. 2026).</li>
+<li>Bland, J. M., Altman, D. G. (1986): Statistical methods for assessing agreement between
+  two methods of clinical measurement. <em>The Lancet</em> 1(8476), s. 307–310,
+  DOI 10.1016/S0140-6736(86)90837-8 (meze shody, sekce 5.6).</li>
+<li>Cohen, J. (1960): A coefficient of agreement for nominal scales. <em>Educational and
+  Psychological Measurement</em> 20(1), s. 37–46, DOI 10.1177/001316446002000104 (kappa,
+  sekce 5.5).</li>
+<li>Youden, W. J. (1950): Index for rating diagnostic tests. <em>Cancer</em> 3(1), s. 32–35,
+  DOI <code>10.1002/1097-0142(1950)3:1&lt;32::AID-CNCR2820030106&gt;3.0.CO;2-3</code> (Youdenův index,
+  sekce 5.4).</li>
+<li>Landis, J. R., Koch, G. G. (1977): The measurement of observer agreement for
+  categorical data. <em>Biometrics</em> 33(1), s. 159–174 (slovní stupnice síly kappy,
+  sekce 5.5; hranice kategorií [neověřeno]).</li>
+<li>Metodika měření: materiály předmětu SPST (protokoly měření ve třídě). Délka trati
+  30 m, přijatelný rozdíl 0,1 s (sprint) a 5 tepů/min (tep) a kritéria správného
+  startu jsou volbou předmětu, ne normou.</li>
+<li>Výpočty: dokumentace funkcí <code>sklearn.metrics</code> (<code>confusion_matrix</code>, <code>recall_score</code>,
+  <code>precision_score</code>, <code>roc_curve</code>, <code>roc_auc_score</code>, <code>cohen_kappa_score</code>),
+  <code>statsmodels.stats.inter_rater.cohens_kappa</code>,
+  <code>statsmodels.graphics.agreement.mean_diff_plot</code> a <code>scipy.stats.linregress</code>.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Zkop\u00edrov\u00e1no do schr\u00e1nky", "clipboard.copy": "Kop\u00edrovat do schr\u00e1nky", "search.result.more.one": "1 dal\u0161\u00ed na t\u00e9to str\u00e1nce", "search.result.more.other": "# v\u00edce na t\u00e9to str\u00e1nce", "search.result.none": "Nenalezeny \u017e\u00e1dn\u00e9 dokumenty", "search.result.one": "Nalezen\u00fd dokument: 1", "search.result.other": "Nalezen\u00e9 dokumenty: #", "search.result.placeholder": "Pi\u0161te co se m\u00e1 vyhledat", "search.result.term.missing": "Chyb\u011bj\u00edc\u00ed", "select.version": "Vyberte verzi"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,1551 @@
+
+<!doctype html>
+<html lang="cs" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://cesa-spst.github.io/spst-student/mereni/">
+      
+      
+        <link rel="prev" href="../spst-lib/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Praktická měření - SPST – Statistická analýza dat</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#praktická-měření-v-průběhu-semestru" class="md-skip">
+          Přeskočit obsah
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Záhlaví">
+    <a href=".." title="SPST – Statistická analýza dat" class="md-header__button md-logo" aria-label="SPST – Statistická analýza dat" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            SPST – Statistická analýza dat
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Praktická měření
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Hledat" placeholder="Hledat" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Vyhledávání">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Vyčistit" aria-label="Vyčistit" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializace vyhledávání
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/CESA-SPST/spst-student" title="Přejít do repozitáře" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    CESA-SPST/spst-student
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigace" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="SPST – Statistická analýza dat" class="md-nav__button md-logo" aria-label="SPST – Statistická analýza dat" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    SPST – Statistická analýza dat
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/CESA-SPST/spst-student" title="Přejít do repozitáře" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    CESA-SPST/spst-student
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rozcestník
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cvičení
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../labs/cv01_descriptive_statistics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 1: Data a popisná statistika
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../labs/cv02_outliers_normality/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 2: Odlehlé hodnoty, normalita, transformace
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../labs/cv03_confidence_intervals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 3: Výběrová rozdělení a intervaly spolehlivosti
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../labs/cv04_one_sample_tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 4: Testování hypotéz, jednovýběrové testy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../labs/cv05_two_sample_tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 5: Dva výběry, parametrické testy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../labs/cv06_power_multiple_testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 6: Síla testu a mnohonásobné testování
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../labs/cv07_anova_nonparametric/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 7: ANOVA a neparametrické testy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../labs/cv08_categorical_data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 8: Kategoriální data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../labs/cv09_correlation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 9: Korelace
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../labs/cv10_linear_regression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 10: Lineární regrese
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../labs/cv11_diagnostic_agreement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 11: Diagnostické testy a shoda metod
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../labs/cv12_mini_study/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 12: Mini-studie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Příklady
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Příklady
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/ex01_descriptive_statistics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 1: Data a popisná statistika
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/ex02_outliers_normality/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 2: Odlehlé hodnoty, normalita, transformace
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/ex03_confidence_intervals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 3: Intervaly spolehlivosti
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/ex04_one_sample_tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 4: Jednovýběrové testy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/ex05_two_sample_tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 5: Dva výběry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/ex06_power_multiple_testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 6: Síla testu a mnohonásobné testování
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/ex07_anova_nonparametric/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 7: ANOVA a neparametrické testy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/ex08_categorical_data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 8: Kategoriální data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/ex09_correlation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 9: Korelace
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/ex10_linear_regression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 10: Lineární regrese
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/ex11_diagnostic_agreement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 11: Diagnostické testy a shoda metod
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/ex12_mini_study/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 12: Souhrnná volba testu
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../spst-lib/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Knihovna spst-lib
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Praktická měření
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Praktická měření
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Obsah">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Obsah
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#kdy-se-měří" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kdy se měří
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#zásady" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zásady
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#přehled-měření-po-týdnech" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Přehled měření po týdnech
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pomůcky-kdo-měří-a-kam-se-zapisuje" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pomůcky, kdo měří a kam se zapisuje
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Obsah">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Obsah
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#kdy-se-měří" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kdy se měří
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#zásady" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zásady
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#přehled-měření-po-týdnech" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Přehled měření po týdnech
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pomůcky-kdo-měří-a-kam-se-zapisuje" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pomůcky, kdo měří a kam se zapisuje
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="praktická-měření-v-průběhu-semestru">Praktická měření v průběhu semestru<a class="headerlink" href="#praktická-měření-v-průběhu-semestru" title="Permanent link">&para;</a></h1>
+<p>Každé cvičení začíná vlastními daty: na hodině se z nich ručně spočítá test nebo metoda
+cvičení a potom tytéž výpočty provede Python. Data pocházejí z jednoduchých měření, která
+se od cvičení 2 provádějí na praktické výuce (základní atletika: běh, skok, hod;
+tělocvična nebo venkovní okruh). Tato stránka shrnuje zásady společné všem měřením
+a přehled měření po týdnech; metodiku konkrétního měření (otázka a hypotézy, postup,
+jednotky, očekávaný rozsah, zdroje chyb) uvádí zadání cvičení (<code>README.md</code>, sekce
+<em>Měření</em>).</p>
+<h2 id="kdy-se-měří">Kdy se měří<a class="headerlink" href="#kdy-se-měří" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Cvičení 1</strong> (první týden semestru): měří se přímo na hodině.</li>
+<li><strong>Cvičení 2–11:</strong> měření ke cvičení se provádí na praktické výuce v týdnu před
+  cvičením. Naměřená data přineste na cvičení zapsaná v šabloně CSV daného cvičení.
+  Pokud data nepřinesete, na začátku cvičení proběhne krátké náhradní měření na hodině.</li>
+<li><strong>Cvičení 12</strong> (mini-studie): téma i měření si volí skupina a měří na hodině nebo
+  v týdnu před cvičením. Skupina bez vlastního tématu změří jedno ze dvou náhradních
+  témat na hodině, nebo použije vlastní anonymní měření z některého předchozího cvičení
+  s novou otázkou; měření s údaji o zdraví nebo s tělesnými mírami se k tomu nepoužijí.
+  Bez souboru skupiny pracuje pipeline s ukázkovými daty a ve výpisu na to upozorní.</li>
+</ul>
+<p>Metodiku měření si přečtěte před praktickou výukou: otázka a hypotézy se stanoví dřív,
+než se začne měřit, a postup měření se během série nemění.</p>
+<h2 id="zásady">Zásady<a class="headerlink" href="#zásady" title="Permanent link">&para;</a></h2>
+<p><strong>Souhlas měřené osoby.</strong> Měří se jen osoby, které s měřením souhlasí. Kdo souhlas
+nedá, měřen není; odmítnutí se nezdůvodňuje ani nezapisuje.</p>
+<p><strong>Anonymizace.</strong> Do souboru se zapisuje jen pořadové číslo měření (<code>measurement_id</code>),
+nikdy jméno, přezdívka, číslo studenta ani kombinace údajů, podle které lze osobu určit
+(například pohlaví a věk v malé skupině). Údaje o zdraví a tělesné míry (tep, výška,
+rozpětí paží) a osobní údaje, jako je počet sourozenců, se zjišťují jen dobrovolně.</p>
+<p><strong>Data se nezveřejňují.</strong> Naměřená data neukládejte do veřejného repozitáře, na web ani
+do sdílených úložišť. Adresář <code>data\own\</code>, do kterého se data ve cvičení ukládají, je
+v souboru <code>.gitignore</code> a git ho nenahraje.</p>
+<p><strong>Kvalita dat.</strong> Dodržte metodiku přesně tak, jak ji popisuje zadání cvičení: stejné
+pomůcky, stejný postup, stejný počet opakování. K datům si poznamenejte podmínky
+(povrch, počasí, obuv, rozcvičení) a měřidlo. Hodnoty zapisujte hned po měření, ne
+zpětně z paměti. Hodnotu mimo očekávaný rozsah uvedený v zadání ihned ověřte; pokud jde
+o chybu zápisu, opravte ji, jinak ji ponechte a poznamenejte, co se stalo. Neplatný pokus
+(přešlap, pád) se podle metodiky opakuje, nezapisuje.</p>
+<p><strong>Jednotky a rozlišení.</strong> Každá hodnota se zapisuje v jednotce a s rozlišením podle
+metodiky (například délka skoku v celých centimetrech). Jednotka je v názvu sloupce
+šablony (<code>jump_cm</code>, <code>distance_cm</code>) a v souboru se neopakuje. Desetinná místa se v CSV
+oddělují tečkou.</p>
+<p><strong>Zápis do šablony CSV.</strong> Šablona měření je v adresáři <code>data\</code> cvičení. Zkopírujte ji do
+<code>data\own\</code> pod názvem, který uvádí zadání, a doplňte jeden řádek na měření. Postup
+načtení dat v Pythonu popisuje zadání cvičení.</p>
+<p><strong>Když měření nejde.</strong> Pokud data z praktické výuky nemáte (absence, počasí, zrušená
+hodina), na začátku cvičení proběhne krátké náhradní měření (5–15 minut), zpravidla
+téže veličiny jednodušším prostředkem a ve stejném formátu CSV. Pokud neproběhne ani to,
+cvičení se vypracuje se syntetickou ukázkou, kterou pipeline použije automaticky
+(s upozorněním ve výpisu), dokud v <code>data\own\</code> není vlastní soubor s daty.</p>
+<h2 id="přehled-měření-po-týdnech">Přehled měření po týdnech<a class="headerlink" href="#přehled-měření-po-týdnech" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Týden</th>
+<th>Cvičení</th>
+<th>Měření na praktické výuce v týdnu před cvičením</th>
+<th>Měření na hodině (od cvičení 2 náhradní)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Cvičení 1: Data a popisná statistika</td>
+<td>—</td>
+<td>délka chodidla, dominantní ruka a počet sourozenců (asi 10 dobrovolníků)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Cvičení 2: Odlehlé hodnoty, normalita, transformace</td>
+<td>sprint na 30 m celé skupiny, ruční stopky (jeden čas na osobu)</td>
+<td>reakční doba padajícím pravítkem (jeden dobrovolník, 10 pokusů; měří se i tehdy, když data sprintu jsou)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Cvičení 3: Výběrová rozdělení a intervaly spolehlivosti</td>
+<td>jeden běh měří současně 8–10 časoměřičů ručními stopkami</td>
+<td>odhad 30 s bez hodinek (asi 10 dobrovolníků)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Cvičení 4: Testování hypotéz, jednovýběrové testy</td>
+<td>skok z místa celé skupiny; 10 hodů malým míčkem na terč (jeden dobrovolník)</td>
+<td>skok z místa ve třídě (8 dobrovolníků); 10 hodů papírovou koulí na terč ze 3 m</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Cvičení 5: Dva výběry, parametrické testy</td>
+<td>skok z místa se švihem paží a bez něj (tytéž osoby, celá skupina)</td>
+<td>tentýž skok ve třídě (8 dobrovolníků), nebo dobrovolně tep vsedě a po 20 dřepech</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Cvičení 6: Síla testu a mnohonásobné testování</td>
+<td>20 hodů na koš, na cíl nebo šipkou na terč (každý student, celá skupina); zapisuje se počet zásahů z 20</td>
+<td>20 hodů mincí (každý student), zapisuje se počet líců</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Cvičení 7: ANOVA a neparametrické testy</td>
+<td>hod tenisovým míčkem třemi technikami (různí házející, 3 × 4 a více, jeden měřený hod)</td>
+<td>dolet papírových vlaštovek tří konstrukcí (3 × 4, 12 vlaštovek po jednom hodu)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Cvičení 8: Kategoriální data</td>
+<td>jeden hod šipkou na terč dominantní a jeden nedominantní rukou (každý účastník); vzdálenost hrotu od středu terče, zásah = vzdálenost nejvýše předem stanovený poloměr</td>
+<td>dominantní ruka × dominantní oko (každý přítomný); hod papírovou koulí do koše ze 3 m každou rukou</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Cvičení 9: Korelace</td>
+<td>skok z místa a čas sprintu na 30 m téže osoby, celá skupina</td>
+<td>výška a rozpětí paží (dobrovolníci)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Cvičení 10: Lineární regrese</td>
+<td>délka skoku do dálky podle délky rozběhu 0–8 m po 2 m (jeden skokan, 15 skoků)</td>
+<td>perioda kyvadla pro 5–6 délek</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Cvičení 11: Diagnostické testy a shoda metod</td>
+<td>čas sprintu na 30 m ruční stopkou a elektronicky (týž běh); dva rozhodčí nezávisle hodnotí start</td>
+<td>tep palpací a oxymetrem (8 dobrovolníků, dobrovolně); dva hodnotitelé posuzují 15 dvojic úseček s Müllerovou-Lyerovou iluzí</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Cvičení 12: Mini-studie</td>
+<td>vlastní téma skupiny (plán studie ukázaný vyučujícímu předem)</td>
+<td>náhradní téma A: reakční doba padajícím pravítkem (párově); náhradní téma B: odhad 30 s bez hodinek (dvě skupiny); nebo vlastní měření z předchozího cvičení s novou otázkou</td>
+</tr>
+</tbody>
+</table>
+<h2 id="pomůcky-kdo-měří-a-kam-se-zapisuje">Pomůcky, kdo měří a kam se zapisuje<a class="headerlink" href="#pomůcky-kdo-měří-a-kam-se-zapisuje" title="Permanent link">&para;</a></h2>
+<p>Vlastní soubor se ukládá do adresáře <code>data\own\</code> cvičení pod názvem v posledním sloupci.
+Vznikne kopií šablony z adresáře <code>data\</code>, která má stejný název s příponou <code>_template</code>
+(například <code>data\measurement_template.csv</code> → <code>data\own\measurement.csv</code>). Měření na
+praxi i náhradní měření téže veličiny používají stejnou šablonu.</p>
+<table>
+<thead>
+<tr>
+<th>Cvičení</th>
+<th>Pomůcky</th>
+<th>Kdo měří a zapisuje</th>
+<th>Vlastní soubor v <code>data\own\</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>svinovací metr nebo pravítko 30 cm, list A4, tužka</td>
+<td>dvojice dobrovolník a měřič; hodnoty se zapíšou na tabuli</td>
+<td><code>measurement.csv</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>pásmo, ruční stopky nebo stopky v telefonu, startovní a cílová čára; pravítko 30 cm (nebo 50 cm)</td>
+<td>časoměřič v cíli (jeden čas na běžce); u pravítka měřič, který pravítko pouští</td>
+<td><code>measurement_sprint.csv</code><br><code>measurement_ruler.csv</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>stopky pro každého časoměřiče, viditelný startovní signál, startovní a cílová čára; na hodině stopky</td>
+<td>každý časoměřič zapíše svůj čas samostatně, dříve než uvidí časy ostatních; u odhadu 30 s měřič</td>
+<td><code>measurement.csv</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>pásmo nebo svinovací metr (alespoň 3 m), čára odrazu; terč (kruh křídou nebo páskou), malý míček, pásmo nebo svinovací metr, křída; na hodině lepicí páska a papírová koule z listu A4</td>
+<td>měřič u skoku; u terče pozorovatel, který označí místo dopadu</td>
+<td><code>measurement_jump.csv</code><br><code>measurement_throw.csv</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>pásmo nebo svinovací metr (alespoň 3 m), čára odrazu; u tepu stopky v telefonu</td>
+<td>měřič u skoku (lepší ze dvou pokusů v každé variantě); tep počítá dobrovolník sám, nebo pro všechny stejně jiná osoba</td>
+<td><code>measurement_jump.csv</code><br><code>measurement_pulse.csv</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>míč a koš, tenisový míček a cíl, nebo terč na šipky a šipky; páska na čáru hodu, pásmo; na hodině mince</td>
+<td>druhá osoba počítá zásahy čárkami na papír; zapisuje se jen celkový počet (u šipek se vzdálenost nezapisuje)</td>
+<td><code>measurement.csv</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td>tenisový míček, pásmo, páska na čáru hodu; na hodině 12 listů A4, 4 kancelářské sponky, svinovací metr, lepicí páska</td>
+<td>technika se házejícím přiděluje losem; dolet se měří od čáry hodu k prvnímu dopadu</td>
+<td><code>measurement.csv</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td>terč na šipky, šipky, pásmo nebo pravítko s milimetrovým dělením, páska, mince; list papíru s otvorem (dominantní oko)</td>
+<td>vzdálenost hrotu měří a zapisuje pozorovatel, ne házející; dvojici ruka a oko zapíše každý student anonymně do tabulky na tabuli</td>
+<td><code>measurement_throw.csv</code><br><code>measurement_laterality.csv</code></td>
+</tr>
+<tr>
+<td>9</td>
+<td>pásmo nebo svinovací metr, čára odrazu, startovní a cílová čára, stopky; na hodině svinovací metr</td>
+<td>měřič u skoku a v cíli sprintu (lepší ze dvou pokusů); výšku a rozpětí paží měří měřič u dobrovolníka</td>
+<td><code>measurement_sprint.csv</code><br><code>measurement_span.csv</code></td>
+</tr>
+<tr>
+<td>10</td>
+<td>doskočiště, pásmo (alespoň 10 m), odrazová čára, kužely nebo značky; nit, malé těžké závaží, závěs, svinovací metr, stopky</td>
+<td>skupina měří skoky jednoho skokana v rozlosovaném pořadí; kyvadlo měří skupina 3–4 studentů</td>
+<td><code>measurement_runup.csv</code><br><code>measurement_pendulum.csv</code></td>
+</tr>
+<tr>
+<td>11</td>
+<td>elektronická časomíra nebo aplikace v telefonu a ruční stopky; prstový oxymetr a stopky; list s 15 dvojicemi úseček a pravítko s milimetrovou stupnicí</td>
+<td>ruční časoměřič a elektronická časomíra měří týž běh; dva rozhodčí nebo dva hodnotitelé pracují odděleně; u tepu dva měřiči</td>
+<td><code>measurement_methods.csv</code><br><code>measurement_rating.csv</code></td>
+</tr>
+<tr>
+<td>12</td>
+<td>podle plánu studie; u náhradních témat pravítko 30 cm nebo stopky v telefonu</td>
+<td>dvojice měřič a měřená osoba; plán studie zapíše skupina před měřením</td>
+<td><code>study.csv</code></td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Zkop\u00edrov\u00e1no do schr\u00e1nky", "clipboard.copy": "Kop\u00edrovat do schr\u00e1nky", "search.result.more.one": "1 dal\u0161\u00ed na t\u00e9to str\u00e1nce", "search.result.more.other": "# v\u00edce na t\u00e9to str\u00e1nce", "search.result.none": "Nenalezeny \u017e\u00e1dn\u00e9 dokumenty", "search.result.one": "Nalezen\u00fd dokument: 1", "search.result.other": "Nalezen\u00e9 dokumenty: #", "search.result.placeholder": "Pi\u0161te co se m\u00e1 vyhledat", "search.result.term.missing": "Chyb\u011bj\u00edc\u00ed", "select.version": "Vyberte verzi"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

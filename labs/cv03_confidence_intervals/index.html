@@ -1,0 +1,2953 @@
+
+<!doctype html>
+<html lang="cs" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://cesa-spst.github.io/spst-student/labs/cv03_confidence_intervals/">
+      
+      
+        <link rel="prev" href="../cv02_outliers_normality/">
+      
+      
+        <link rel="next" href="../cv04_one_sample_tests/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Cvičení 3: Výběrová rozdělení a intervaly spolehlivosti - SPST – Statistická analýza dat</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cvičení-3-výběrová-rozdělení-a-intervaly-spolehlivosti" class="md-skip">
+          Přeskočit obsah
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Záhlaví">
+    <a href="../.." title="SPST – Statistická analýza dat" class="md-header__button md-logo" aria-label="SPST – Statistická analýza dat" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            SPST – Statistická analýza dat
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Cvičení 3: Výběrová rozdělení a intervaly spolehlivosti
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Hledat" placeholder="Hledat" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Vyhledávání">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Vyčistit" aria-label="Vyčistit" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializace vyhledávání
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/CESA-SPST/spst-student" title="Přejít do repozitáře" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    CESA-SPST/spst-student
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigace" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="SPST – Statistická analýza dat" class="md-nav__button md-logo" aria-label="SPST – Statistická analýza dat" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    SPST – Statistická analýza dat
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/CESA-SPST/spst-student" title="Přejít do repozitáře" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    CESA-SPST/spst-student
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rozcestník
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cvičení
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv01_descriptive_statistics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 1: Data a popisná statistika
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv02_outliers_normality/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 2: Odlehlé hodnoty, normalita, transformace
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 3: Výběrová rozdělení a intervaly spolehlivosti
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 3: Výběrová rozdělení a intervaly spolehlivosti
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Obsah">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Obsah
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#obsah" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Obsah
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cíle-cvičení" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cíle cvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#struktura-cvičení" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Struktura cvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#instalace-a-spuštění" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instalace a spuštění
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#knihovna-spst-lib" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Knihovna spst-lib
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teoretický-základ" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Teoretický základ
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Teoretický základ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-výběrové-rozdělení-průměru-a-centrální-limitní-věta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Výběrové rozdělení průměru a centrální limitní věta
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-směrodatná-chyba" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Směrodatná chyba
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-interval-spolehlivosti-pro-střední-hodnotu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Interval spolehlivosti pro střední hodnotu
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.3 Interval spolehlivosti pro střední hodnotu">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#odvození-interval-spolehlivosti-s-rozdělením-t" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Odvození: interval spolehlivosti s rozdělením t
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-interval-spolehlivosti-pro-rozptyl-a-směrodatnou-odchylku" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Interval spolehlivosti pro rozptyl a směrodatnou odchylku
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-jednostranné-intervaly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 Jednostranné intervaly
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#56-interval-spolehlivosti-pro-podíl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6 Interval spolehlivosti pro podíl
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.6 Interval spolehlivosti pro podíl">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#odvození-waldův-interval-pro-podíl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Odvození: Waldův interval pro podíl
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#57-percentilový-bootstrap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7 Percentilový bootstrap
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#58-pokrytí-intervalu-a-monte-carlo-chyba" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.8 Pokrytí intervalu a Monte Carlo chyba
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#měření" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Měření
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Měření">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#měření-času-interval-spolehlivosti-pro-střední-hodnotu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Měření času (interval spolehlivosti pro střední hodnotu)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#zápis-do-pythonu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zápis do Pythonu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#konfigurace-projektu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Konfigurace projektu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pokyny-k-vypracování" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pokyny k vypracování
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pokyny k vypracování">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#předpoklad-knihovna-spst-lib" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Předpoklad: knihovna spst-lib
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blok-1-spst_libintervalspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blok 1: spst_lib/intervals.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blok-2-srcsamplingpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blok 2: src/sampling.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blok-3-srccoveragepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blok 3: src/coverage.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#experimenty" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Experimenty
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rozšiřující-úkoly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rozšiřující úkoly
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lokální-testování" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lokální testování
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#příklady-k-procvičení" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Příklady k procvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#zdroje" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zdroje
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv04_one_sample_tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 4: Testování hypotéz, jednovýběrové testy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv05_two_sample_tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 5: Dva výběry, parametrické testy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv06_power_multiple_testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 6: Síla testu a mnohonásobné testování
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv07_anova_nonparametric/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 7: ANOVA a neparametrické testy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv08_categorical_data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 8: Kategoriální data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv09_correlation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 9: Korelace
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv10_linear_regression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 10: Lineární regrese
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv11_diagnostic_agreement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 11: Diagnostické testy a shoda metod
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv12_mini_study/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 12: Mini-studie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Příklady
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Příklady
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex01_descriptive_statistics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 1: Data a popisná statistika
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex02_outliers_normality/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 2: Odlehlé hodnoty, normalita, transformace
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex03_confidence_intervals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 3: Intervaly spolehlivosti
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex04_one_sample_tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 4: Jednovýběrové testy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex05_two_sample_tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 5: Dva výběry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex06_power_multiple_testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 6: Síla testu a mnohonásobné testování
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex07_anova_nonparametric/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 7: ANOVA a neparametrické testy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex08_categorical_data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 8: Kategoriální data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex09_correlation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 9: Korelace
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex10_linear_regression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 10: Lineární regrese
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex11_diagnostic_agreement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 11: Diagnostické testy a shoda metod
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex12_mini_study/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 12: Souhrnná volba testu
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spst-lib/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Knihovna spst-lib
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mereni/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Praktická měření
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Obsah">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Obsah
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#obsah" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Obsah
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cíle-cvičení" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cíle cvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#struktura-cvičení" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Struktura cvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#instalace-a-spuštění" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instalace a spuštění
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#knihovna-spst-lib" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Knihovna spst-lib
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teoretický-základ" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Teoretický základ
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Teoretický základ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-výběrové-rozdělení-průměru-a-centrální-limitní-věta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Výběrové rozdělení průměru a centrální limitní věta
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-směrodatná-chyba" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Směrodatná chyba
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-interval-spolehlivosti-pro-střední-hodnotu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Interval spolehlivosti pro střední hodnotu
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.3 Interval spolehlivosti pro střední hodnotu">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#odvození-interval-spolehlivosti-s-rozdělením-t" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Odvození: interval spolehlivosti s rozdělením t
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-interval-spolehlivosti-pro-rozptyl-a-směrodatnou-odchylku" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Interval spolehlivosti pro rozptyl a směrodatnou odchylku
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-jednostranné-intervaly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 Jednostranné intervaly
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#56-interval-spolehlivosti-pro-podíl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6 Interval spolehlivosti pro podíl
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.6 Interval spolehlivosti pro podíl">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#odvození-waldův-interval-pro-podíl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Odvození: Waldův interval pro podíl
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#57-percentilový-bootstrap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7 Percentilový bootstrap
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#58-pokrytí-intervalu-a-monte-carlo-chyba" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.8 Pokrytí intervalu a Monte Carlo chyba
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#měření" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Měření
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Měření">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#měření-času-interval-spolehlivosti-pro-střední-hodnotu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Měření času (interval spolehlivosti pro střední hodnotu)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#zápis-do-pythonu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zápis do Pythonu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#konfigurace-projektu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Konfigurace projektu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pokyny-k-vypracování" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pokyny k vypracování
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pokyny k vypracování">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#předpoklad-knihovna-spst-lib" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Předpoklad: knihovna spst-lib
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blok-1-spst_libintervalspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blok 1: spst_lib/intervals.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blok-2-srcsamplingpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blok 2: src/sampling.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blok-3-srccoveragepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blok 3: src/coverage.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#experimenty" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Experimenty
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rozšiřující-úkoly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rozšiřující úkoly
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lokální-testování" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lokální testování
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#příklady-k-procvičení" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Příklady k procvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#zdroje" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zdroje
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="cvičení-3-výběrová-rozdělení-a-intervaly-spolehlivosti">Cvičení 3: Výběrová rozdělení a intervaly spolehlivosti<a class="headerlink" href="#cvičení-3-výběrová-rozdělení-a-intervaly-spolehlivosti" title="Permanent link">&para;</a></h1>
+<p>Cvičení zavádí výběrové rozdělení průměru a interval spolehlivosti. Simulací se ověří, jak
+se rozdělení výběrového průměru s rostoucím rozsahem výběru blíží normálnímu rozdělení
+(centrální limitní věta) a jak klesá jeho směrodatná chyba. Ze vzorců se počítají
+intervaly spolehlivosti pro střední hodnotu, rozptyl a podíl, oboustranné i jednostranné,
+a percentilový bootstrapový interval. Simulace pokrytí ukazuje, co znamená spolehlivost
+95 %: podíl intervalů, které skutečnou hodnotu obsahují. Data jsou měření času (ruční
+časomíra jednoho běhu, odhad 30 s bez hodinek) a syntetické výběry ze známého rozdělení.
+Do knihovny <code>spst-lib</code> přibývá modul <code>intervals</code>.</p>
+<h2 id="obsah">Obsah<a class="headerlink" href="#obsah" title="Permanent link">&para;</a></h2>
+<ol>
+<li><a href="#cíle-cvičení">Cíle cvičení</a></li>
+<li><a href="#struktura-cvičení">Struktura cvičení</a></li>
+<li><a href="#instalace-a-spuštění">Instalace a spuštění</a></li>
+<li><a href="#knihovna-spst-lib">Knihovna spst-lib</a></li>
+<li><a href="#teoretický-základ">Teoretický základ</a></li>
+<li><a href="#měření">Měření</a></li>
+<li><a href="#data">Data</a></li>
+<li><a href="#konfigurace-projektu">Konfigurace projektu</a></li>
+<li><a href="#pokyny-k-vypracování">Pokyny k vypracování</a></li>
+<li><a href="#lokální-testování">Lokální testování</a></li>
+<li><a href="#příklady-k-procvičení">Příklady k procvičení</a></li>
+<li><a href="#zdroje">Zdroje</a></li>
+</ol>
+<h2 id="cíle-cvičení">Cíle cvičení<a class="headerlink" href="#cíle-cvičení" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Výběrové rozdělení průměru.</strong> Simulací ověřit, že výběrový průměr má střední hodnotu
+   <span class="arithmatex">\(\mu\)</span> a směrodatnou odchylku <span class="arithmatex">\(\sigma/\sqrt{n}\)</span> a že se jeho rozdělení s rostoucím <span class="arithmatex">\(n\)</span>
+   blíží normálnímu i u zešikmeného rozdělení dat.</li>
+<li><strong>Směrodatná chyba.</strong> Odlišit směrodatnou odchylku dat <span class="arithmatex">\(s\)</span> od směrodatné chyby průměru
+   <span class="arithmatex">\(s/\sqrt{n}\)</span> a odhadnout, jak se chyba mění s rozsahem výběru.</li>
+<li><strong>Intervaly spolehlivosti.</strong> Implementovat oboustranné a jednostranné intervaly pro
+   střední hodnotu, rozptyl a směrodatnou odchylku normálního rozdělení a Waldův
+   a Wilsonův interval pro podíl; uvést jejich předpoklady.</li>
+<li><strong>Percentilový bootstrap.</strong> Sestavit interval spolehlivosti převzorkováním výběru
+   a porovnat ho s intervalem z t-rozdělení.</li>
+<li><strong>Pokrytí a Monte Carlo chyba.</strong> Simulací odhadnout skutečné pokrytí intervalů,
+   posoudit odchylku od deklarované spolehlivosti pomocí Monte Carlo chyby a vysvětlit,
+   proč Waldův interval pro podíl spolehlivost nedrží.</li>
+</ol>
+<h2 id="struktura-cvičení">Struktura cvičení<a class="headerlink" href="#struktura-cvičení" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>cv03_confidence_intervals/
+├── cviceni_03.py              vstupní skript = jízdní řád (fáze 1–7 a main)
+├── config.yaml                veškeré nastavení (data, spolehlivost, seed, …)
+├── README.md
+├── requirements.txt
+├── pytest.ini
+├── src/                       látka cvičení
+│   ├── __init__.py
+│   ├── estimation.py          odhady a intervaly z jednoho výběru
+│   ├── sampling.py            výběry a výběrové rozdělení průměru (úkol)
+│   ├── coverage.py            pokrytí intervalů simulací (úkoly)
+│   └── extensions.py          rozšiřující úkoly (nepovinné)
+├── spst_lib/                  knihovna spst-lib
+│   ├── __init__.py
+│   ├── core.py                přepravky výsledků a kontroly vstupů
+│   ├── describe.py            průměr a rozptyl (ze cvičení 2)
+│   └── intervals.py           intervaly spolehlivosti (nový modul, úkoly)
+├── dataio/                    data, konfigurace, grafy (předvyplněné)
+│   ├── __init__.py
+│   ├── config_manager.py      dataclassy, load_config, validate_config
+│   ├── loader.py              měření času a syntetický výběr
+│   └── plotting.py            grafy intervalu, průměrů a pokrytí
+├── utils/                     orchestrace pipeline (předvyplněné)
+│   ├── __init__.py
+│   ├── containers.py          přepravky výsledků mezi fázemi
+│   ├── library_check.py       kontrola funkcí spst_lib (fáze 7)
+│   └── reporting.py           bannery a hlášky [NENI HOTOVO], [CHYBA …]
+├── data/
+│   ├── measurement_template.csv   měření času: šablona
+│   ├── measurement_example.csv    měření času: syntetická ukázka
+│   ├── make_example.py            skript, který ukázku vyrobil
+│   └── own/                       vlastní měření (není v repozitáři)
+├── graphs/                    grafy z běhů pipeline
+│   └── .gitkeep
+├── test_cviceni_03.py
+└── test_data/
+    └── reference_cv03.npz     referenční hodnoty pro testy a fázi 7
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Soubor</th>
+<th>Obsah</th>
+<th>Úkol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>spst_lib/describe.py</code></td>
+<td><code>mean</code>, <code>var</code></td>
+<td>zkopírovat ze cvičení 2</td>
+</tr>
+<tr>
+<td><code>spst_lib/intervals.py</code></td>
+<td><code>mean_ci</code>, <code>var_ci</code>, <code>proportion_ci</code>, <code>bootstrap_ci</code></td>
+<td>ano (blok 1)</td>
+</tr>
+<tr>
+<td><code>src/sampling.py</code></td>
+<td><code>simulate_means</code>; předvyplněné <code>draw_sample</code>, <code>population_sd</code>, <code>skewness</code></td>
+<td>ano (blok 2)</td>
+</tr>
+<tr>
+<td><code>src/coverage.py</code></td>
+<td><code>simulate_intervals</code>, <code>covers</code>; předvyplněné <code>coverage_rate</code>, <code>mc_standard_error</code>, <code>exact_proportion_coverage</code></td>
+<td>ano (blok 3)</td>
+</tr>
+<tr>
+<td><code>src/extensions.py</code></td>
+<td><code>sample_size_for_margin</code>, <code>clopper_pearson_ci</code>, <code>bootstrap_standard_error</code></td>
+<td>nepovinné (rozšiřující úkoly)</td>
+</tr>
+<tr>
+<td><code>src/estimation.py</code>, <code>spst_lib/core.py</code></td>
+<td>odhady z jednoho výběru, přepravky výsledků</td>
+<td>ne</td>
+</tr>
+<tr>
+<td><code>dataio/</code>, <code>utils/</code>, <code>cviceni_03.py</code>, testy</td>
+<td>načtení dat, konfigurace, grafy, hlášky, kontrola knihovny</td>
+<td>ne</td>
+</tr>
+</tbody>
+</table>
+<p>Soubory <code>__init__.py</code> neupravujte. Neupravujte ani balíky <code>dataio/</code> a <code>utils/</code>, vstupní
+skript <code>cviceni_03.py</code> a testy.</p>
+<h2 id="instalace-a-spuštění">Instalace a spuštění<a class="headerlink" href="#instalace-a-spuštění" title="Permanent link">&para;</a></h2>
+<p>Windows (PowerShell), v adresáři cvičení:</p>
+<div class="highlight"><pre><span></span><code><span class="n">py</span> <span class="p">-</span><span class="n">3</span><span class="p">.</span><span class="n">12</span> <span class="n">-m</span> <span class="n">venv</span> <span class="p">.</span><span class="n">venv</span>
+<span class="p">.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">Activate</span><span class="p">.</span><span class="n">ps1</span>
+<span class="n">python</span> <span class="n">-m</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">-r</span> <span class="n">requirements</span><span class="p">.</span><span class="n">txt</span>
+<span class="n">python</span> <span class="n">cviceni_03</span><span class="p">.</span><span class="n">py</span>
+</code></pre></div>
+<p>Pokud PowerShell aktivaci zakáže, povolte skripty pro aktuálního uživatele příkazem
+<code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code>, nebo spouštějte interpret přímo:
+<code>.venv\Scripts\python cviceni_03.py</code>.</p>
+<p>Linux a macOS:</p>
+<div class="highlight"><pre><span></span><code>python3.12<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+<span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+python<span class="w"> </span>cviceni_03.py
+</code></pre></div>
+<p>Pipeline proběhne až do konce i s nedokončenými úkoly. Nedokončený úkol vypíše hlášku
+<code>[NENI HOTOVO] Úkol: …</code>; fáze, která funkci volá, a fáze na ní závislé se přeskočí
+(<code>[PRESKOCENO]</code>), nezávislé fáze pokračují. Výpočet, který potřebuje nedokončenou funkci,
+tedy neproběhne, dokud ji nedoplníte. Chyba v implementaci (jiná výjimka než
+<code>NotImplementedError</code>) se vypíše jako <code>[CHYBA IMPLEMENTACE] &lt;typ&gt;: &lt;zpráva&gt;</code>. Grafy se
+ukládají do <code>graphs/</code>. Čísla ve výpisu pipeline jsou s desetinnou tečkou (formát
+Pythonu), v grafech s desetinnou čárkou.</p>
+<p>Simulace ve fázích 4–6 trvají na běžném počítači několik sekund. Každá fáze s náhodností
+dostane vlastní generátor odvozený ze seedu v <code>config.yaml</code>, takže její výsledek nezávisí
+na tom, zda předchozí fáze proběhly.</p>
+<h2 id="knihovna-spst-lib">Knihovna spst-lib<a class="headerlink" href="#knihovna-spst-lib" title="Permanent link">&para;</a></h2>
+<p>Princip knihovny <code>spst-lib</code> je popsán ve cvičení 2 a na stránce webu <em>Jak pracovat se
+šablonami a knihovnou spst-lib</em>. Toto cvičení volá jeden modul z předchozího cvičení
+a přidává jeden nový:</p>
+<table>
+<thead>
+<tr>
+<th>Modul</th>
+<th>Odkud</th>
+<th>Funkce, které cvičení volá</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>describe.py</code></td>
+<td>cvičení 2</td>
+<td><code>mean(x)</code><br><code>var(x, ddof=1)</code></td>
+</tr>
+<tr>
+<td><code>intervals.py</code></td>
+<td>nový</td>
+<td><code>mean_ci(x, confidence_level, alternative)</code><br><code>var_ci(x, confidence_level, alternative)</code><br><code>proportion_ci(count, nobs, confidence_level, method, alternative)</code><br><code>bootstrap_ci(x, statistic, rng, confidence_level, alternative, n_resamples)</code></td>
+</tr>
+</tbody>
+</table>
+<p>Modul <code>describe.py</code> je v šabloně jako stub stejného tvaru; zkopírujte do něj svůj soubor
+ze cvičení 2 (<em>Pokyny k vypracování</em>, <em>Předpoklad</em>). Modul <code>intervals.py</code> budete
+potřebovat i v dalších cvičeních: cvičení 4 volá <code>mean_ci</code> a <code>var_ci</code>, pozdější cvičení
+interval pro podíl. Všechny funkce vracejí interval jako neměnnou dataclass
+<code>ConfidenceInterval</code> s atributy <code>low</code> a <code>high</code> (<code>spst_lib/core.py</code>). Parametry mají stejná
+jména jako odpovídající hotové funkce: <code>confidence_level</code> a <code>alternative</code> jako
+<code>scipy.stats.bootstrap</code>, <code>count</code>, <code>nobs</code> a <code>method</code> jako
+<code>statsmodels.stats.proportion.proportion_confint</code>.</p>
+<p>Pipeline počítá vždy knihovnou <code>spst_lib</code>; záložní výpočet přes <code>scipy</code> není. Fáze 7
+(<em>Kontrola knihovny</em>) spustí každou funkci knihovny na pevných vstupech uložených
+v <code>test_data/reference_cv03.npz</code> a porovná výsledek s hotovou funkcí, kde existuje
+(<code>scipy.stats.tmean</code>, <code>tvar</code>, <code>ttest_1samp(...).confidence_interval</code>,
+<code>statsmodels</code> <code>proportion_confint</code>, <code>scipy.stats.binomtest(...).proportion_ci</code>,
+<code>scipy.stats.bootstrap</code>), jinak s uloženými čísly (<code>var_ci</code>). U každé funkce vypíše shodu,
+rozdíl nad tolerancí, nebo „není hotová“ s textem úkolu, který chybí. Ve <code>spst_lib</code> se
+ze <code>scipy.stats</code> používají jen kvantily rozdělení (<code>ppf</code>), nikoli hotové intervaly.</p>
+<h2 id="teoretický-základ">Teoretický základ<a class="headerlink" href="#teoretický-základ" title="Permanent link">&para;</a></h2>
+<h3 id="51-výběrové-rozdělení-průměru-a-centrální-limitní-věta">5.1 Výběrové rozdělení průměru a centrální limitní věta<a class="headerlink" href="#51-výběrové-rozdělení-průměru-a-centrální-limitní-věta" title="Permanent link">&para;</a></h3>
+<p>Výběrový průměr <span class="arithmatex">\(\bar X = \frac{1}{n}\sum_{i=1}^{n} X_i\)</span> nezávislých pozorování je
+náhodná veličina: každý nový výběr dá jiný průměr. Jeho rozdělení se nazývá výběrové
+rozdělení průměru. Mají-li pozorování střední hodnotu <span class="arithmatex">\(\mu\)</span> a rozptyl <span class="arithmatex">\(\sigma^2\)</span>, platí</p>
+<div class="arithmatex">\[
+\mathrm{E}(\bar X) = \mu, \qquad \mathrm{D}(\bar X) = \frac{\sigma^2}{n}, \qquad
+\sigma_{\bar X} = \frac{\sigma}{\sqrt{n}}.
+\]</div>
+<p>Pro normální rozdělení dat je <span class="arithmatex">\(\bar X\)</span> přesně normální. Pro jiné rozdělení
+s konečným rozptylem říká <strong>centrální limitní věta</strong>, že rozdělení <span class="arithmatex">\(\bar X\)</span> se
+s rostoucím <span class="arithmatex">\(n\)</span> blíží normálnímu rozdělení <span class="arithmatex">\(N(\mu;\ \sigma^2/n)\)</span>. Jak velké <span class="arithmatex">\(n\)</span> stačí,
+závisí na tvaru rozdělení dat. Exponenciální rozdělení má šikmost 2 a šikmost průměru
+klesá jako <span class="arithmatex">\(2/\sqrt{n}\)</span>; fáze 5 to ověří simulací: pro každé <span class="arithmatex">\(n\)</span> z <code>clt.sizes</code>
+vygeneruje <span class="arithmatex">\(N\)</span> výběrů, spočítá jejich průměry a porovná směrodatnou odchylku průměrů
+s <span class="arithmatex">\(\sigma/\sqrt{n}\)</span>. Šikmost výběru je
+<span class="arithmatex">\(\frac{1}{n}\sum (x_i - \bar x)^3 \big/ \bigl[\frac{1}{n}\sum (x_i - \bar x)^2\bigr]^{3/2}\)</span>
+(0 pro symetrické rozdělení).</p>
+<h3 id="52-směrodatná-chyba">5.2 Směrodatná chyba<a class="headerlink" href="#52-směrodatná-chyba" title="Permanent link">&para;</a></h3>
+<p>Směrodatná odchylka <span class="arithmatex">\(s\)</span> popisuje rozptýlení jednotlivých hodnot, <strong>směrodatná chyba</strong>
+průměru <span class="arithmatex">\(s/\sqrt{n}\)</span> nejistotu průměru jako odhadu <span class="arithmatex">\(\mu\)</span>. S rostoucím <span class="arithmatex">\(n\)</span> se <span class="arithmatex">\(s\)</span> nemění
+(odhaduje <span class="arithmatex">\(\sigma\)</span>), směrodatná chyba klesá: čtyřnásobný rozsah výběru ji zmenší na
+polovinu. Ve výsledcích se uvádí, která z obou veličin je uvedena.</p>
+<h3 id="53-interval-spolehlivosti-pro-střední-hodnotu">5.3 Interval spolehlivosti pro střední hodnotu<a class="headerlink" href="#53-interval-spolehlivosti-pro-střední-hodnotu" title="Permanent link">&para;</a></h3>
+<p>Interval spolehlivosti se spolehlivostí <span class="arithmatex">\(1 - \alpha\)</span> je interval spočítaný z výběru
+postupem, který při opakování výběru obsahuje skutečnou hodnotu parametru s
+pravděpodobností <span class="arithmatex">\(1 - \alpha\)</span>. Pro výběr z normálního rozdělení s neznámým <span class="arithmatex">\(\sigma\)</span>:</p>
+<div class="arithmatex">\[
+\bar x \pm t_{1-\alpha/2}(n-1)\,\frac{s}{\sqrt{n}},
+\]</div>
+<p>kde <span class="arithmatex">\(t_{1-\alpha/2}(n-1)\)</span> je kvantil Studentova rozdělení s <span class="arithmatex">\(n - 1\)</span> stupni volnosti
+(<code>stats.t.ppf</code>). Pro <span class="arithmatex">\(n = 10\)</span> a <span class="arithmatex">\(1 - \alpha = 0{,}95\)</span> je <span class="arithmatex">\(t_{0{,}975}(9) = 2{,}262\)</span>.</p>
+<p><strong>Předpoklady:</strong> nezávislá pozorování z normálního rozdělení. Pro větší <span class="arithmatex">\(n\)</span> je interval
+přibližně platný i bez normality (centrální limitní věta, aproximace); jak dobrá je
+aproximace pro konkrétní rozdělení a <span class="arithmatex">\(n\)</span>, ukazuje simulace pokrytí (sekce 5.8).</p>
+<blockquote>
+<p><strong>Interpretace.</strong> Spolehlivost 95 % je vlastnost postupu, ne jednoho intervalu.
+Spočítaný interval skutečnou hodnotu buď obsahuje, nebo neobsahuje; nelze říci, že ji
+obsahuje s pravděpodobností 0,95. Ze 100 intervalů spočítaných ze 100 nezávislých
+výběrů jich skutečnou hodnotu obsahuje v průměru 95.</p>
+</blockquote>
+<h4 id="odvození-interval-spolehlivosti-s-rozdělením-t">Odvození: interval spolehlivosti s rozdělením t<a class="headerlink" href="#odvození-interval-spolehlivosti-s-rozdělením-t" title="Permanent link">&para;</a></h4>
+<p>Předpoklady: <span class="arithmatex">\(X_1, \dots, X_n\)</span> jsou nezávislé a mají normální rozdělení
+<span class="arithmatex">\(N(\mu;\ \sigma^2)\)</span>, <span class="arithmatex">\(\mu\)</span> i <span class="arithmatex">\(\sigma\)</span> jsou neznámé. <span class="arithmatex">\(S\)</span> označuje výběrovou
+směrodatnou odchylku jako náhodnou veličinu; pro konkrétní výběr nabývá hodnoty <span class="arithmatex">\(s\)</span>.
+Bez důkazu se přebírají tři vlastnosti normálního rozdělení:</p>
+<ul>
+<li>průměr nezávislých normálních veličin je normální, <span class="arithmatex">\(\bar X \sim N(\mu;\ \sigma^2/n)\)</span>
+  (sekce 5.1);</li>
+<li>veličina <span class="arithmatex">\((n-1)S^2/\sigma^2\)</span> má rozdělení <span class="arithmatex">\(\chi^2(n-1)\)</span> a je nezávislá na <span class="arithmatex">\(\bar X\)</span>
+  (tentýž fakt používá sekce 5.4);</li>
+<li>je-li <span class="arithmatex">\(Z \sim N(0;\ 1)\)</span> nezávislá na <span class="arithmatex">\(V \sim \chi^2(k)\)</span>, má podíl <span class="arithmatex">\(Z/\sqrt{V/k}\)</span>
+  Studentovo rozdělení <span class="arithmatex">\(t(k)\)</span> (definice rozdělení <span class="arithmatex">\(t\)</span>).</li>
+</ul>
+<p><strong>Krok 1.</strong> Při známém <span class="arithmatex">\(\sigma\)</span> by stačila standardizace průměru:</p>
+<div class="arithmatex">\[Z = \frac{\bar X - \mu}{\sigma / \sqrt{n}} \sim N(0;\ 1).\]</div>
+<p><strong>Krok 2.</strong> Neznámé <span class="arithmatex">\(\sigma\)</span> se nahradí odhadem <span class="arithmatex">\(S\)</span>. Po vydělení čitatele i jmenovatele
+veličinou <span class="arithmatex">\(\sigma/\sqrt{n}\)</span> má výsledek tvar z definice rozdělení <span class="arithmatex">\(t\)</span> a <span class="arithmatex">\(\sigma\)</span> se
+zkrátí:</p>
+<div class="arithmatex">\[T = \frac{\bar X - \mu}{S / \sqrt{n}} = \frac{Z}{\sqrt{\dfrac{(n-1)S^2/\sigma^2}{n-1}}} \sim t(n-1).\]</div>
+<p>Stupně volnosti <span class="arithmatex">\(n - 1\)</span> jsou stupně volnosti odhadu <span class="arithmatex">\(S^2\)</span> (cvičení 1, sekce 5.3).
+Rozdělení <span class="arithmatex">\(t\)</span> má těžší chvosty než <span class="arithmatex">\(N(0;\ 1)\)</span>, protože jmenovatel obsahuje náhodný odhad
+<span class="arithmatex">\(S\)</span>; s rostoucím <span class="arithmatex">\(n\)</span> se k <span class="arithmatex">\(N(0;\ 1)\)</span> blíží (<span class="arithmatex">\(t_{0{,}975}(9) = 2{,}262\)</span> proti
+<span class="arithmatex">\(z_{0{,}975} = 1{,}960\)</span>).</p>
+<p><strong>Krok 3.</strong> Rozdělení veličiny <span class="arithmatex">\(T\)</span> nezávisí na <span class="arithmatex">\(\mu\)</span> ani na <span class="arithmatex">\(\sigma\)</span> (veličina
+s touto vlastností se nazývá pivot). Meze, mezi kterými leží s pravděpodobností
+<span class="arithmatex">\(1 - \alpha\)</span>, lze proto určit předem; rozdělení <span class="arithmatex">\(t\)</span> je symetrické kolem nuly:</p>
+<div class="arithmatex">\[P\big(-t_{1-\alpha/2}(n-1) \le T \le t_{1-\alpha/2}(n-1)\big) = 1 - \alpha.\]</div>
+<p><strong>Krok 4.</strong> Nerovnosti se vyřeší vzhledem k <span class="arithmatex">\(\mu\)</span> (vynásobení kladným <span class="arithmatex">\(S/\sqrt{n}\)</span>,
+odečtení <span class="arithmatex">\(\bar X\)</span> a změna znaménka, která prohodí meze):</p>
+<div class="arithmatex">\[P\Big(\bar X - t_{1-\alpha/2}(n-1)\,\frac{S}{\sqrt{n}} \le \mu \le \bar X + t_{1-\alpha/2}(n-1)\,\frac{S}{\sqrt{n}}\Big) = 1 - \alpha.\]</div>
+<p>Náhodné jsou meze, ne <span class="arithmatex">\(\mu\)</span>. Dosazením pozorovaných <span class="arithmatex">\(\bar x\)</span> a <span class="arithmatex">\(s\)</span> vznikne interval ze
+začátku sekce a pravděpodobnost <span class="arithmatex">\(1 - \alpha\)</span> patří postupu, ne jednomu spočítanému
+intervalu (<em>Interpretace</em> výše). Interval počítá funkce <code>intervals.mean_ci</code> (úkol 1).
+Jednostranné intervaly v sekci 5.5 vzniknou z téže veličiny <span class="arithmatex">\(T\)</span> s jedinou mezí
+<span class="arithmatex">\(t_{1-\alpha}(n-1)\)</span>, interval pro rozptyl v sekci 5.4 obdobně z veličiny
+<span class="arithmatex">\((n-1)S^2/\sigma^2\)</span> a t-test ve cvičení 4 používá statistiku <span class="arithmatex">\(T\)</span> s hodnotou <span class="arithmatex">\(\mu_0\)</span>
+z nulové hypotézy.</p>
+<h3 id="54-interval-spolehlivosti-pro-rozptyl-a-směrodatnou-odchylku">5.4 Interval spolehlivosti pro rozptyl a směrodatnou odchylku<a class="headerlink" href="#54-interval-spolehlivosti-pro-rozptyl-a-směrodatnou-odchylku" title="Permanent link">&para;</a></h3>
+<p>Pro výběr z normálního rozdělení má <span class="arithmatex">\((n-1)s^2/\sigma^2\)</span> rozdělení <span class="arithmatex">\(\chi^2(n-1)\)</span>. Odtud</p>
+<div class="arithmatex">\[
+\left(\frac{(n-1)\,s^2}{\chi^2_{1-\alpha/2}(n-1)};\
+\frac{(n-1)\,s^2}{\chi^2_{\alpha/2}(n-1)}\right),
+\]</div>
+<p>kde <span class="arithmatex">\(\chi^2_{p}(n-1)\)</span> je kvantil rozdělení <span class="arithmatex">\(\chi^2\)</span> (<code>stats.chi2.ppf</code>); pro <span class="arithmatex">\(n = 10\)</span> je
+<span class="arithmatex">\(\chi^2_{0{,}025}(9) = 2{,}700\)</span> a <span class="arithmatex">\(\chi^2_{0{,}975}(9) = 19{,}023\)</span>; interval není
+symetrický kolem <span class="arithmatex">\(s^2\)</span>. Interval pro směrodatnou odchylku <span class="arithmatex">\(\sigma\)</span> dostaneme odmocněním
+obou mezí.</p>
+<p><strong>Předpoklady:</strong> nezávislá pozorování z normálního rozdělení. Na porušení normality je
+interval pro rozptyl citlivý i při velkém <span class="arithmatex">\(n\)</span>: jeho skutečné pokrytí závisí na špičatosti
+rozdělení dat a centrální limitní věta zde normalitu nenahradí (experiment v <em>Pokynech
+k vypracování</em>).</p>
+<h3 id="55-jednostranné-intervaly">5.5 Jednostranné intervaly<a class="headerlink" href="#55-jednostranné-intervaly" title="Permanent link">&para;</a></h3>
+<p>Jednostranný interval omezuje parametr jen z jedné strany. Parametr <code>alternative</code> má
+stejný význam jako ve <code>scipy.stats</code> a ve cvičení 4: <code>greater</code> dává dolní mez
+(alternativa „parametr je větší“), <code>less</code> horní mez. Celá pravděpodobnost <span class="arithmatex">\(\alpha\)</span> je na
+jedné straně, proto se používá kvantil <span class="arithmatex">\(1 - \alpha\)</span> místo <span class="arithmatex">\(1 - \alpha/2\)</span>:</p>
+<table>
+<thead>
+<tr>
+<th><code>alternative</code></th>
+<th>střední hodnota</th>
+<th>rozptyl</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>two-sided</code></td>
+<td><span class="arithmatex">\(\bar x \pm t_{1-\alpha/2}(n-1)\,s/\sqrt{n}\)</span></td>
+<td>sekce 5.4</td>
+</tr>
+<tr>
+<td><code>greater</code></td>
+<td><span class="arithmatex">\(\bigl(\bar x - t_{1-\alpha}(n-1)\,s/\sqrt{n};\ \infty\bigr)\)</span></td>
+<td><span class="arithmatex">\(\bigl((n-1)s^2/\chi^2_{1-\alpha}(n-1);\ \infty\bigr)\)</span></td>
+</tr>
+<tr>
+<td><code>less</code></td>
+<td><span class="arithmatex">\(\bigl(-\infty;\ \bar x + t_{1-\alpha}(n-1)\,s/\sqrt{n}\bigr)\)</span></td>
+<td><span class="arithmatex">\(\bigl(0;\ (n-1)s^2/\chi^2_{\alpha}(n-1)\bigr)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Jednostranný interval se volí podle otázky před výpočtem (např. „Jaká je nejmenší
+průměrná doba, kterou data připouštějí?“), ne podle toho, na kterou stranu ukazují data.</p>
+<h3 id="56-interval-spolehlivosti-pro-podíl">5.6 Interval spolehlivosti pro podíl<a class="headerlink" href="#56-interval-spolehlivosti-pro-podíl" title="Permanent link">&para;</a></h3>
+<p>Z <span class="arithmatex">\(k\)</span> úspěchů v <span class="arithmatex">\(n\)</span> nezávislých pokusech je výběrový podíl <span class="arithmatex">\(\hat p = k/n\)</span>. Waldův
+interval vychází z normální aproximace binomického rozdělení:</p>
+<div class="arithmatex">\[
+\hat p \pm z\,\sqrt{\frac{\hat p(1-\hat p)}{n}},
+\]</div>
+<p>kde <span class="arithmatex">\(z = z_{1-\alpha/2}\)</span> je kvantil normovaného normálního rozdělení
+(<span class="arithmatex">\(z_{0{,}975} = 1{,}960\)</span>). Wilsonův interval vznikne inverzí testu se směrodatnou
+chybou spočítanou z testované hodnoty <span class="arithmatex">\(p\)</span> místo <span class="arithmatex">\(\hat p\)</span>:</p>
+<div class="arithmatex">\[
+\frac{\hat p + \dfrac{z^2}{2n}}{1 + \dfrac{z^2}{n}}
+\pm \frac{z}{1 + \dfrac{z^2}{n}}\sqrt{\frac{\hat p(1-\hat p)}{n} + \frac{z^2}{4n^2}}.
+\]</div>
+<p>Meze obou intervalů se oříznou na interval <span class="arithmatex">\([0;\ 1]\)</span>. Jednostranný interval používá
+<span class="arithmatex">\(z = z_{1-\alpha}\)</span> (<span class="arithmatex">\(z_{0{,}95} = 1{,}645\)</span>) a vrací pro <code>greater</code> <span class="arithmatex">\((\text{dolní mez};\ 1)\)</span>,
+pro <code>less</code> <span class="arithmatex">\((0;\ \text{horní mez})\)</span>.</p>
+<p>Waldův interval je jednoduchý, ale deklarovanou spolehlivost nedrží; nejvýrazněji pro
+malé <span class="arithmatex">\(n\)</span> a podíl blízko 0 nebo 1, pro <span class="arithmatex">\(\hat p = 0\)</span> nebo <span class="arithmatex">\(\hat p = 1\)</span> má nulovou šířku.
+Brown, Cai a DasGupta (2001) srovnávají Waldův interval s dalšími intervaly pro podíl
+a ukazují, že jeho pokrytí je nepravidelné a nespolehlivé nejen pro malé <span class="arithmatex">\(n\)</span> nebo <span class="arithmatex">\(p\)</span>
+blízko 0 či 1, ale i pro větší <span class="arithmatex">\(n\)</span>. Autoři doporučují pro malé <span class="arithmatex">\(n\)</span> Wilsonův interval
+(vzorec výše) nebo Jeffreysův interval s pravděpodobností <span class="arithmatex">\(\alpha/2\)</span> v každém chvostu
+a pro větší <span class="arithmatex">\(n\)</span> Agrestiho–Coullův interval. Cvičení počítá Wilsonův interval (úkol 3);
+Jeffreysův ani Agrestiho–Coullův interval nepočítá. Wilsonův interval má střed posunutý
+k 1/2 a pokrytí bližší deklarované spolehlivosti, přesně ji však nedrží ani on (sekce
+5.8). Pro velké <span class="arithmatex">\(n\)</span> se meze obou intervalů blíží. <strong>Předpoklady:</strong> nezávislé pokusy se
+stejnou pravděpodobností úspěchu.</p>
+<h4 id="odvození-waldův-interval-pro-podíl">Odvození: Waldův interval pro podíl<a class="headerlink" href="#odvození-waldův-interval-pro-podíl" title="Permanent link">&para;</a></h4>
+<p>Předpoklady: počet úspěchů <span class="arithmatex">\(K\)</span> v <span class="arithmatex">\(n\)</span> nezávislých pokusech se stejnou pravděpodobností
+úspěchu <span class="arithmatex">\(p\)</span> má binomické rozdělení se střední hodnotou <span class="arithmatex">\(np\)</span> a rozptylem <span class="arithmatex">\(np(1-p)\)</span>;
+tyto vlastnosti binomického rozdělení se přebírají bez důkazu.</p>
+<p><strong>Krok 1.</strong> Výběrový podíl <span class="arithmatex">\(\hat P = K/n\)</span> (náhodná veličina s hodnotou <span class="arithmatex">\(\hat p\)</span>) má
+střední hodnotu a rozptyl</p>
+<div class="arithmatex">\[\mathrm{E}(\hat P) = p, \qquad \mathrm{D}(\hat P) = \frac{p(1-p)}{n}.\]</div>
+<p><strong>Krok 2.</strong> Podle centrální limitní věty má standardizovaný podíl pro velké <span class="arithmatex">\(n\)</span>
+přibližně normované normální rozdělení (první aproximace):</p>
+<div class="arithmatex">\[\frac{\hat P - p}{\sqrt{p(1-p)/n}} \approx N(0;\ 1).\]</div>
+<p><strong>Krok 3.</strong> Waldův interval nahradí neznámé <span class="arithmatex">\(p\)</span> ve jmenovateli odhadem <span class="arithmatex">\(\hat P\)</span> (druhá
+aproximace) a nerovnosti vyřeší vzhledem k <span class="arithmatex">\(p\)</span> stejně jako v kroku 4 sekce 5.3:</p>
+<div class="arithmatex">\[P\Big(\hat P - z\,\sqrt{\frac{\hat P(1-\hat P)}{n}} \le p \le \hat P + z\,\sqrt{\frac{\hat P(1-\hat P)}{n}}\Big) \approx 1 - \alpha.\]</div>
+<p>Nepřesnost obou aproximací je zvlášť výrazná pro malé <span class="arithmatex">\(n\)</span> a <span class="arithmatex">\(p\)</span> blízko 0 nebo 1, odtud
+slabiny popsané výše. Wilsonův interval druhou aproximaci nepoužije: ponechá <span class="arithmatex">\(p\)</span> ve
+jmenovateli a meze jsou kořeny kvadratické rovnice <span class="arithmatex">\((\hat p - p)^2 = z^2 p(1-p)/n\)</span>
+(vzorec výše). Oba intervaly počítá funkce <code>intervals.proportion_ci</code> (úkol 3).</p>
+<h3 id="57-percentilový-bootstrap">5.7 Percentilový bootstrap<a class="headerlink" href="#57-percentilový-bootstrap" title="Permanent link">&para;</a></h3>
+<p>Bootstrap nahrazuje neznámé rozdělení dat výběrem samotným. Z výběru <span class="arithmatex">\(x_1, \dots, x_n\)</span>
+se vytvoří <span class="arithmatex">\(B\)</span> bootstrapových výběrů rozsahu <span class="arithmatex">\(n\)</span> výběrem s vracením (některé hodnoty se
+opakují, jiné chybějí), u každého se spočítá statistika (průměr, medián) a meze
+intervalu jsou kvantily těchto <span class="arithmatex">\(B\)</span> hodnot:</p>
+<table>
+<thead>
+<tr>
+<th><code>alternative</code></th>
+<th>interval</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>two-sided</code></td>
+<td><span class="arithmatex">\((q_{\alpha/2};\ q_{1-\alpha/2})\)</span></td>
+</tr>
+<tr>
+<td><code>greater</code></td>
+<td><span class="arithmatex">\((q_{\alpha};\ \infty)\)</span></td>
+</tr>
+<tr>
+<td><code>less</code></td>
+<td><span class="arithmatex">\((-\infty;\ q_{1-\alpha})\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Metoda nepotřebuje vzorec pro směrodatnou chybu statistiky, a hodí se proto i pro
+medián. Je však přibližná: pro malé <span class="arithmatex">\(n\)</span> bývá percentilový interval užší, než odpovídá
+spolehlivosti, protože bootstrapové výběry nemohou obsahovat hodnoty mimo rozsah
+původního výběru. Funkce <code>scipy.stats.bootstrap</code> počítá stejný interval s parametrem
+<code>method="percentile"</code>; její výchozí metoda (BCa) je jiná.</p>
+<h3 id="58-pokrytí-intervalu-a-monte-carlo-chyba">5.8 Pokrytí intervalu a Monte Carlo chyba<a class="headerlink" href="#58-pokrytí-intervalu-a-monte-carlo-chyba" title="Permanent link">&para;</a></h3>
+<p>Pokrytí je pravděpodobnost, že interval obsahuje skutečnou hodnotu parametru. Simulace
+ve fázi 6 vygeneruje <span class="arithmatex">\(N\)</span> výběrů ze známého rozdělení, z každého spočítá interval a odhadne
+pokrytí podílem <span class="arithmatex">\(\hat c\)</span> intervalů, které skutečnou hodnotu obsahují. Odhad má Monte Carlo
+chybu</p>
+<div class="arithmatex">\[\sqrt{\frac{(1-\alpha)\,\alpha}{N}},\]</div>
+<p>pro <span class="arithmatex">\(1 - \alpha = 0{,}95\)</span> a <span class="arithmatex">\(N = 10\,000\)</span> přibližně 0,0022. Odchylka <span class="arithmatex">\(\hat c\)</span> od
+<span class="arithmatex">\(1 - \alpha\)</span> se posuzuje v násobcích této chyby; práh je <code>diagnostics.mc_tolerance</code>
+(výchozí 4). Odchylka do prahu je ve výpisu „v toleranci“: simulace pokrytí od
+deklarované spolehlivosti neodliší. Odchylka nad prahem je „mimo toleranci“ a svědčí
+o tom, že skutečné pokrytí se od deklarované spolehlivosti liší: při pokrytí rovném
+<span class="arithmatex">\(1 - \alpha\)</span> má odchylka větší než 4 Monte Carlo chyby pravděpodobnost přibližně
+<span class="arithmatex">\(6{,}3 \cdot 10^{-5}\)</span> (normální aproximace).</p>
+<p>Počet úspěchů nabývá jen hodnot <span class="arithmatex">\(0, 1, \dots, n\)</span>, proto lze pokrytí intervalu pro podíl
+spočítat přesně: součet pravděpodobností <span class="arithmatex">\(P(K = k)\)</span> binomického rozdělení přes ta <span class="arithmatex">\(k\)</span>,
+jejichž interval obsahuje <span class="arithmatex">\(p\)</span>. U intervalů pro podíl proto pipeline porovná se
+spolehlivostí přesné pokrytí (rozdíl bez Monte Carlo chyby) a simulované pokrytí posoudí
+proti přesnému pokrytí <span class="arithmatex">\(c\)</span> s chybou <span class="arithmatex">\(\sqrt{c(1-c)/N}\)</span>. Verdikt „simulace v toleranci“
+je tak kontrola simulace (úkoly 6 a 7), ne vlastnost intervalu. Pokrytí intervalů pro
+podíl kolísá s <span class="arithmatex">\(n\)</span> a <span class="arithmatex">\(p\)</span> (diskrétní rozdělení) a ani Wilsonův interval nemá pokrytí
+přesně <span class="arithmatex">\(1 - \alpha\)</span>.</p>
+<h2 id="měření">Měření<a class="headerlink" href="#měření" title="Permanent link">&para;</a></h2>
+<p>Ke cvičení patří měření času: na praktické výuce v týdnu před cvičením měří jeden běh
+současně několik časoměřičů ručními stopkami, náhradní měření na hodině je odhad 30 s
+bez hodinek. Obě měření dávají soubor časů v sekundách ve stejném formátu CSV, ze kterého
+se počítá interval spolehlivosti pro střední hodnotu a posuzuje se, zda obsahuje
+skutečnou hodnotu. Obecné zásady (souhlas měřené osoby, anonymizace, kvalita a zápis
+dat) uvádí stránka webu předmětu <em>Praktická měření v průběhu semestru</em>.</p>
+<p>Měří se jen osoby, které s měřením souhlasí. Do souboru se zapisuje jen pořadové číslo
+měření, žádná jména ani jiné údaje, podle kterých lze osobu určit. Naměřená data se
+nenahrávají do repozitáře ani jinam.</p>
+<h3 id="měření-času-interval-spolehlivosti-pro-střední-hodnotu">Měření času (interval spolehlivosti pro střední hodnotu)<a class="headerlink" href="#měření-času-interval-spolehlivosti-pro-střední-hodnotu" title="Permanent link">&para;</a></h3>
+<p><strong>Otázka a hypotézy (předem).</strong> Otázka zní: <em>Obsahuje 95% interval spolehlivosti pro
+střední hodnotu naměřeného času skutečnou dobu?</em> Skutečná doba je u ruční časomíry čas
+běhu změřený elektronicky (je-li k dispozici), u náhradního měření 30 s. Před měřením
+se zapíše skutečná hodnota (nebo skutečnost, že známá není), spolehlivost a směr
+intervalu. Oboustranný interval odpovídá otázce „Liší se průměrný naměřený čas od
+skutečné doby?“, jednostranný horní interval (<code>less</code>) otázce „Měří časoměřiči v průměru
+kratší čas, než je skutečný?“. Volba se neodvozuje z naměřených dat.</p>
+<p><strong>Měření na praxi.</strong> Jeden běh jednoho dobrovolného běžce (například sprint na rovince)
+měří současně 8–10 časoměřičů ručními stopkami.</p>
+<ul>
+<li>Pomůcky: stopky nebo stopky v telefonu pro každého časoměřiče, praporek nebo jiný
+  viditelný startovní signál, vyznačená startovní a cílová čára.</li>
+<li>Časoměřiči stojí u cílové čáry na její prodloužené ose. Stopky spouštějí na viditelný
+  startovní signál a zastavují v okamžiku, kdy běžec trupem protne cílovou čáru.</li>
+<li>Každý časoměřič zapíše svůj čas samostatně s rozlišením 0,01 s, dříve než uvidí časy
+  ostatních. Každý časoměřič přispívá jednou hodnotou.</li>
+<li>Je-li k dispozici elektronická časomíra (fotobuňky), zapíše se její čas jako skutečná
+  hodnota (<code>data.board_reference</code>). Jinak se skutečná hodnota nezapisuje (<code>null</code>)
+  a interval popisuje jen průměrný ručně naměřený čas.</li>
+<li>K datům si poznamenejte délku úseku, druh stopek a postavení časoměřičů.</li>
+</ul>
+<p>Všichni časoměřiči měří tentýž běh, proto se hodnoty liší jen chybou měření. Interval
+spolehlivosti se týká střední hodnoty ručně naměřeného času. Mají-li všichni časoměřiči
+stejnou systematickou chybu (například zpoždění reakce při zastavení stopek, které
+naměřený čas prodlužuje), interval skutečnou dobu neobsahuje, i když je spočítán
+správně: interval zachycuje náhodnou chybu, ne systematickou.</p>
+<p><strong>Náhradní měření na hodině (5 minut).</strong> Každý z přibližně 10 dobrovolníků odhadne bez
+hodinek uplynutí 30 s.</p>
+<ol>
+<li>Dobrovolník zavře oči nebo se otočí od hodin; počítat nahlas ani klepat se nesmí.</li>
+<li>Měřič řekne „teď“ a spustí stopky; dobrovolník řekne „stop“, až podle sebe uplyne
+   30 s.</li>
+<li>Měřič zapíše naměřený čas s rozlišením 0,1 s. Dobrovolníci výsledky ostatních
+   neslyší (odcházejí stranou), aby se odhady neovlivňovaly.</li>
+</ol>
+<p>Skutečná hodnota je známá (30 s), lze tedy ověřit, zda ji interval obsahuje. Zápis je
+stejný jako u měření na praxi (šablona <code>measurement_template.csv</code>, sloupec <code>time_s</code>).</p>
+<p><strong>Jednotky a očekávaný rozsah.</strong> Sekundy s desetinnou tečkou. U ruční časomíry se časy
+jednoho běhu liší řádově o desetiny sekundy; hodnotu, která se od ostatních liší o více
+než 1 s, před zápisem ověřte (záměna minut a sekund, chyba v zápisu, zapomenuté
+zastavení stopek). U odhadu 30 s ověřte hodnotu pod 10 s nebo nad 60 s.</p>
+<p><strong>Zdroje chyb.</strong> Ruční časomíra: reakční doba časoměřiče při spuštění a zastavení stopek
+(řádově desetiny sekundy), předbíhání zastavení v cíli, pohled na cílovou čáru šikmo,
+nestejná aplikace stopek. Odhad 30 s: reakční doba měřiče, vzájemné ovlivnění odhadů,
+počítání v duchu (je dovoleno, ale mění rozptyl odhadů). Interval pro rozptyl
+předpokládá normální rozdělení; jedna chybně zapsaná hodnota ho výrazně rozšíří.</p>
+<p><strong>Alternativní způsoby měření.</strong> Ruční časomíru lze nahradit časem z videozáznamu běhu
+(počet snímků mezi startem a cílem dělený počtem snímků za sekundu); jeho chybu určuje
+snímková frekvence. Odhad 30 s lze provést i s otevřenýma očima bez pohledu na hodiny,
+nebo jako odhad jiné doby (například 60 s); zvolenou variantu zapište k datům.</p>
+<p><strong>Zápis:</strong> <code>data/measurement_template.csv</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Sloupec</th>
+<th>Obsah</th>
+<th>Jednotka</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>measurement_id</code></td>
+<td>pořadové číslo měření (žádné jméno)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>time_s</code></td>
+<td>naměřený čas</td>
+<td>s</td>
+</tr>
+</tbody>
+</table>
+<h3 id="zápis-do-pythonu">Zápis do Pythonu<a class="headerlink" href="#zápis-do-pythonu" title="Permanent link">&para;</a></h3>
+<p>Zkopírujte šablonu do adresáře <code>data\own\</code> pod názvem <code>measurement.csv</code> a doplňte
+hodnoty (jeden řádek na měření):</p>
+<div class="highlight"><pre><span></span><code><span class="nb">New-Item</span> <span class="n">-ItemType</span> <span class="n">Directory</span> <span class="n">-Force</span> <span class="n">data</span><span class="p">\</span><span class="n">own</span>
+<span class="nb">Copy-Item</span> <span class="n">data</span><span class="p">\</span><span class="n">measurement_template</span><span class="p">.</span><span class="n">csv</span> <span class="n">data</span><span class="p">\</span><span class="n">own</span><span class="p">\</span><span class="n">measurement</span><span class="p">.</span><span class="n">csv</span>
+</code></pre></div>
+<p>V <code>config.yaml</code> nastavte <code>data.source: board</code> a do <code>data.board_reference</code> skutečnou
+hodnotu zapsanou před měřením (30 pro odhad 30 s, čas elektronické časomíry, nebo
+<code>null</code>, není-li známá). Spolehlivost a směr intervalu nastavte v sekci <code>estimation</code>.
+Výsledek pipeline porovnejte s výpočtem na cvičení. Dokud soubor v <code>data\own\</code>
+neexistuje, pipeline použije syntetickou ukázku a vypíše upozornění. Adresář
+<code>data\own\</code> je v <code>.gitignore</code>.</p>
+<p>Kontrola zpracování: bez vlastního souboru a s výchozí konfigurací vypíše pipeline
+s <code>data.source: board</code> pro ukázku <span class="arithmatex">\(\bar x = 31{,}67\)</span> s, <span class="arithmatex">\(s = 3{,}922\)</span> s a 95% interval
+pro <span class="arithmatex">\(\mu\)</span> (28,86; 34,48) s, který 30 s obsahuje.</p>
+<h2 id="data">Data<a class="headerlink" href="#data" title="Permanent link">&para;</a></h2>
+<p>Výchozí data jsou syntetická: výběr z rozdělení se známou střední hodnotou a směrodatnou
+odchylkou (<code>data.population</code>), vygenerovaný ve fázi 1 generátorem se seedem
+z <code>config.yaml</code>. Výchozí rozdělení <span class="arithmatex">\(N(30;\ 4^2)\)</span> s rozsahem <span class="arithmatex">\(n = 10\)</span> napodobuje odhady
+30 s; skutečná hodnota je střední hodnota rozdělení. Protože skutečná hodnota je známá,
+lze u syntetických dat ověřit, zda ji interval obsahuje, a simulací (fáze 5 a 6) zkoumat
+chování odhadů při opakování výběru. Simulace ve fázích 5 a 6 mají vlastní rozdělení
+(<code>clt.population</code>, <code>coverage.population</code>).</p>
+<p><strong>Podíl ve fázi 3.</strong> Interval pro podíl se počítá pro podíl hodnot menších než skutečná
+hodnota: u odhadu 30 s je to podíl dobrovolníků, kteří řekli „stop“ dříve než za 30 s,
+u ruční časomíry podíl časoměřičů, kteří naměřili kratší čas než elektronická časomíra.
+Bez skutečné hodnoty (<code>data.board_reference: null</code>) se fáze 3 přeskočí.</p>
+<table>
+<thead>
+<tr>
+<th>Soubor</th>
+<th>Obsah</th>
+<th>Původ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>data/measurement_example.csv</code></td>
+<td>10 syntetických odhadů 30 s (s)</td>
+<td><code>data/make_example.py</code>, seed 20261210, výběr z N(30; 4²), zaokrouhlení na 0,1 s</td>
+</tr>
+<tr>
+<td><code>data/own/</code></td>
+<td>vlastní měření</td>
+<td>není v repozitáři</td>
+</tr>
+</tbody>
+</table>
+<h2 id="konfigurace-projektu">Konfigurace projektu<a class="headerlink" href="#konfigurace-projektu" title="Permanent link">&para;</a></h2>
+<p>Veškeré nastavení je v <code>config.yaml</code>; chcete-li vyzkoušet jinou variantu, měňte
+konfiguraci, ne kód. Relativní cesty se počítají od adresáře, ve kterém <code>config.yaml</code>
+leží.</p>
+<table>
+<thead>
+<tr>
+<th>Klíč</th>
+<th>Význam</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>seed</code></td>
+<td>seed generátoru <code>numpy.random.default_rng</code> pro data a simulace</td>
+</tr>
+<tr>
+<td><code>paths</code></td>
+<td>vlastní a ukázkový soubor měření, adresář grafů, soubor <code>.npz</code> pro kontrolu knihovny</td>
+</tr>
+<tr>
+<td><code>data</code></td>
+<td><code>source: synthetic</code> (výběr z rozdělení <code>population</code> rozsahu <code>n</code>), nebo <code>board</code> (měření); <code>board_reference</code> je skutečná hodnota pro měření, nebo <code>null</code></td>
+</tr>
+<tr>
+<td><code>estimation</code></td>
+<td>spolehlivost <code>confidence_level</code> a směr <code>alternative</code> intervalů (fáze 2–4 a 6)</td>
+</tr>
+<tr>
+<td><code>bootstrap</code></td>
+<td>statistika (<code>mean</code>, <code>median</code>) a počet bootstrapových výběrů <span class="arithmatex">\(B\)</span></td>
+</tr>
+<tr>
+<td><code>clt</code></td>
+<td>rozdělení (<code>normal</code>, <code>exponential</code>, <code>uniform</code>), rozsahy výběru <span class="arithmatex">\(n\)</span> a počet výběrů <span class="arithmatex">\(N\)</span> pro fázi 5</td>
+</tr>
+<tr>
+<td><code>coverage</code></td>
+<td>rozdělení a <span class="arithmatex">\(n\)</span> pro intervaly pro <span class="arithmatex">\(\mu\)</span> a <span class="arithmatex">\(\sigma^2\)</span>, počet replikací <span class="arithmatex">\(N\)</span>, počet pokusů a pravděpodobnost <span class="arithmatex">\(p\)</span> pro interval pro podíl</td>
+</tr>
+<tr>
+<td><code>diagnostics</code></td>
+<td>relativní (<code>check_rtol</code>) a absolutní (<code>check_atol</code>) tolerance kontroly knihovny ve fázi 7; povolená odchylka pokrytí v násobcích Monte Carlo chyby</td>
+</tr>
+<tr>
+<td><code>plotting</code></td>
+<td>rozlišení a velikost grafů</td>
+</tr>
+</tbody>
+</table>
+<p>Konfiguraci načte <code>dataio/config_manager.py</code> do stromu typovaných dataclass:</p>
+<div class="highlight"><pre><span></span><code>ExperimentConfig     (vlastnost reference_value: skutečná hodnota pro data)
+├── seed: int
+├── paths: PathsConfig
+├── data: DataConfig
+│   └── population: PopulationConfig
+├── estimation: EstimationConfig
+├── bootstrap: BootstrapConfig
+├── clt: CltConfig
+│   └── population: PopulationConfig
+├── coverage: CoverageConfig
+│   └── population: PopulationConfig
+├── diagnostics: DiagnosticsConfig
+└── plotting: PlottingConfig
+</code></pre></div>
+<p>K hodnotám se přistupuje přes atributy (<code>cfg.estimation.confidence_level</code>), ne přes
+slovníkové klíče: editor odhalí překlep v názvu atributu ihned, chybějící klíč slovníku
+by se projevil až za běhu. Neznámý nebo chybějící klíč, hodnota nesprávného typu
+a nepřípustná hodnota ukončí pipeline hláškou <code>[CHYBA KONFIGURACE] …</code> se jménem klíče.
+Exponenciální rozdělení je určeno jediným parametrem, proto u něj musí být <code>sd</code> rovno
+<code>mean</code>.</p>
+<h2 id="pokyny-k-vypracování">Pokyny k vypracování<a class="headerlink" href="#pokyny-k-vypracování" title="Permanent link">&para;</a></h2>
+<h3 id="předpoklad-knihovna-spst-lib">Předpoklad: knihovna spst-lib<a class="headerlink" href="#předpoklad-knihovna-spst-lib" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Zkopírujte svůj soubor <code>spst_lib\describe.py</code> ze cvičení 2 přes stub
+   <code>spst_lib\describe.py</code> (cvičení volá <code>mean</code> a <code>var</code>).</li>
+<li>Spusťte <code>python -m pytest -v -k Describe</code>: testy převzatých funkcí mají skončit
+   <code>XPASS</code>.</li>
+</ol>
+<p>Bez zkopírovaného modulu pipeline proběhne až do konce, ale fáze 2, 4 a 6 (intervaly
+potřebují průměr a rozptyl) se přeskočí; fáze 7 vypíše převzaté funkce jako „není
+hotová“.</p>
+<h3 id="blok-1-spst_libintervalspy">Blok 1: <code>spst_lib/intervals.py</code><a class="headerlink" href="#blok-1-spst_libintervalspy" title="Permanent link">&para;</a></h3>
+<p><strong>Úkol 1 – funkce <code>mean_ci</code>.</strong> Interval pro střední hodnotu podle sekcí 5.3 a 5.5.
+Průměr a rozptyl spočítejte funkcemi <code>describe.mean</code> a <code>describe.var</code>, kvantil funkcí
+<code>stats.t.ppf</code>. Pro <code>greater</code> vraťte <code>ConfidenceInterval(low, math.inf)</code>, pro <code>less</code>
+<code>ConfidenceInterval(-math.inf, high)</code>.</p>
+<p><strong>Úkol 2 – funkce <code>var_ci</code>.</strong> Interval pro rozptyl podle sekcí 5.4 a 5.5, kvantily
+funkcí <code>stats.chi2.ppf</code>. Pro <code>less</code> je dolní mez 0. Interval pro <span class="arithmatex">\(\sigma\)</span> (odmocnění
+mezí) počítá předvyplněný <code>src/estimation.py</code>.</p>
+<p>Po doplnění úkolů 1 a 2 vypíše fáze 2 odhady a intervaly a uloží graf
+<code>graphs/interval_synthetic.png</code>; věta, zda interval obsahuje skutečnou hodnotu, se
+vypíše po doplnění úkolu 7.</p>
+<p><strong>Úkol 3 – funkce <code>proportion_ci</code>.</strong> Waldův (<code>method="normal"</code>) a Wilsonův
+(<code>method="wilson"</code>) interval podle sekce 5.6 s kvantilem <code>stats.norm.ppf</code>. Nezapomeňte
+oříznout meze na <span class="arithmatex">\([0;\ 1]\)</span>. Kontrola: pro 18 úspěchů z 90 pokusů je 95% Waldův
+interval (0,1174; 0,2826) a Wilsonův (0,1304; 0,2941).</p>
+<p><strong>Úkol 4 – funkce <code>bootstrap_ci</code>.</strong> Percentilový bootstrap podle sekce 5.7.</p>
+<ol>
+<li>Vygenerujte matici indexů tvaru <code>(n_resamples, n)</code> jedním voláním
+   <code>rng.integers(0, n, size=(n_resamples, n))</code>; řádek matice je jeden bootstrapový
+   výběr (<code>sample[row]</code>).</li>
+<li>Pro každý řádek spočítejte <code>statistic(sample[row])</code>.</li>
+<li>Meze jsou kvantily těchto hodnot (<code>numpy.quantile</code>) podle tabulky v sekci 5.7.</li>
+</ol>
+<p>Pořadí volání generátoru je předepsané, aby výsledek se stejným seedem souhlasil se
+<code>scipy.stats.bootstrap</code> ve fázi 7. Fáze 4 porovná bootstrapový interval s intervalem
+z t-rozdělení.</p>
+<h3 id="blok-2-srcsamplingpy">Blok 2: <code>src/sampling.py</code><a class="headerlink" href="#blok-2-srcsamplingpy" title="Permanent link">&para;</a></h3>
+<p><strong>Úkol 5 – funkce <code>simulate_means</code>.</strong> Vygenerujte jedním voláním
+<code>draw_sample(rng, distribution, mean, sd, (repetitions, n))</code> matici výběrů (řádek = jeden
+výběr) a vraťte průměry řádků. Fáze 5 vypíše tabulku a uloží histogramy průměrů
+s hustotou <span class="arithmatex">\(N(\mu;\ \sigma^2/n)\)</span> do <code>graphs/means_exponential.png</code>. Ověřte, že
+směrodatná odchylka průměrů odpovídá <span class="arithmatex">\(\sigma/\sqrt{n}\)</span> a šikmost klesá k nule
+(sekce 5.1).</p>
+<h3 id="blok-3-srccoveragepy">Blok 3: <code>src/coverage.py</code><a class="headerlink" href="#blok-3-srccoveragepy" title="Permanent link">&para;</a></h3>
+<p><strong>Úkol 6 – funkce <code>simulate_intervals</code>.</strong> Pro každou z <code>repetitions</code> replikací
+vygenerujte data funkcí <code>draw(rng)</code> a spočítejte <code>interval(data)</code>. Vraťte dvojici polí
+dolních a horních mezí. Funkce <code>draw</code> a <code>interval</code> předá vstupní skript (výběr ze
+zadaného rozdělení a vaše funkce z bloku 1), stejná funkce tak simuluje pokrytí všech
+intervalů.</p>
+<p><strong>Úkol 7 – funkce <code>covers</code>.</strong> Vraťte, zda interval obsahuje hodnotu
+(<code>low &lt;= value &lt;= high</code>); pro pole mezí vraťte pole logických hodnot, pro čísla jednu
+logickou hodnotu. Fáze 6 vypíše pokrytí čtyř intervalů a uloží graf prvních 50 intervalů
+pro <span class="arithmatex">\(\mu\)</span> do <code>graphs/coverage_mean.png</code> (intervaly, které skutečnou hodnotu neobsahují,
+jsou červené).</p>
+<p>Assert-hinty <code># assert  Ověřte, že …</code> u každé funkce odkomentujte a doplňte jako skutečný
+příkaz <code>assert</code>.</p>
+<h3 id="experimenty">Experimenty<a class="headerlink" href="#experimenty" title="Permanent link">&para;</a></h3>
+<p>Každý řádek je samostatná změna výchozího <code>config.yaml</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Změna v <code>config.yaml</code></th>
+<th>Co sledovat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>data.source: board</code></td>
+<td>ukázková data: interval pro <span class="arithmatex">\(\mu\)</span> (28,86; 34,48) s obsahuje 30 s; 4 hodnoty z 10 jsou menší než 30 s, Wilsonův interval (0,1682; 0,6873); shoda s výpočtem na cvičení</td>
+</tr>
+<tr>
+<td><code>estimation.confidence_level: 0.99</code></td>
+<td>interval pro <span class="arithmatex">\(\mu\)</span> je širší, (28,14; 33,16) s; pokrytí pro <span class="arithmatex">\(\mu\)</span> 0,9903</td>
+</tr>
+<tr>
+<td><code>estimation.alternative: greater</code></td>
+<td>dolní mez 29,24 s je větší než dolní mez oboustranného intervalu (28,91 s): kvantil <span class="arithmatex">\(t_{0{,}95}\)</span> místo <span class="arithmatex">\(t_{0{,}975}\)</span></td>
+</tr>
+<tr>
+<td><code>data.n: 40</code></td>
+<td>směrodatná chyba 0,5638 s místo 0,7723 s; bootstrapový interval (šířka 2,197 s) se blíží intervalu z t-rozdělení (2,281 s)</td>
+</tr>
+<tr>
+<td><code>bootstrap.statistic: median</code></td>
+<td>interval pro medián (28,99; 32,86) s je širší než interval pro průměr</td>
+</tr>
+<tr>
+<td><code>clt.population.distribution: uniform</code></td>
+<td>šikmost průměrů je blízko 0 už pro <span class="arithmatex">\(n = 1\)</span>; směrodatná odchylka průměrů opět odpovídá <span class="arithmatex">\(\sigma/\sqrt{n}\)</span></td>
+</tr>
+<tr>
+<td><code>coverage.population: {distribution: exponential, mean: 30.0, sd: 30.0}</code></td>
+<td>pokrytí intervalu pro <span class="arithmatex">\(\mu\)</span> 0,8998 a pro <span class="arithmatex">\(\sigma^2\)</span> jen 0,7657: předpoklad normality je porušený</td>
+</tr>
+<tr>
+<td>totéž a navíc <code>coverage.n: 50</code></td>
+<td>pokrytí pro <span class="arithmatex">\(\mu\)</span> 0,9333 se blíží 0,95 (centrální limitní věta), pro <span class="arithmatex">\(\sigma^2\)</span> 0,7039 se nezlepší (sekce 5.4)</td>
+</tr>
+<tr>
+<td><code>coverage.proportion_p: 0.5</code></td>
+<td>Waldův interval má přesné pokrytí 0,9586 (simulace 0,9577): pro <span class="arithmatex">\(p\)</span> uprostřed intervalu je normální aproximace dobrá</td>
+</tr>
+<tr>
+<td><code>coverage.proportion_nobs: 100</code></td>
+<td>přesné pokrytí Waldova intervalu 0,9324, Wilsonova 0,9364: ani při <span class="arithmatex">\(n = 100\)</span> a <span class="arithmatex">\(p = 0{,}1\)</span> nedrží pokrytí přesně 0,95</td>
+</tr>
+</tbody>
+</table>
+<h3 id="rozšiřující-úkoly">Rozšiřující úkoly<a class="headerlink" href="#rozšiřující-úkoly" title="Permanent link">&para;</a></h3>
+<p>Nepovinné úkoly pro ty, kdo mají bloky 1–3 hotové. Funkce jsou v <code>src/extensions.py</code>;
+pipeline je nevolá, ověřují je testy třídy <code>TestExtensions</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="n">python</span> <span class="n">-m</span> <span class="n">pytest</span> <span class="n">-v</span> <span class="n">-k</span> <span class="n">Extensions</span>
+</code></pre></div>
+<p>Nedoplněný rozšiřující úkol skončí v testech jako <code>xfailed</code> a výsledek ostatních testů
+neovlivní; chybně doplněný skončí <code>FAILED</code>.</p>
+<p><strong>Úkol R1 – funkce <code>sample_size_for_margin</code>.</strong> Nejmenší rozsah výběru, pro který má
+oboustranný interval pro střední hodnotu při známém <span class="arithmatex">\(\sigma\)</span> polovinu šířky nejvýše <span class="arithmatex">\(E\)</span>:</p>
+<div class="arithmatex">\[n = \left\lceil \left(\frac{z_{1-\alpha/2}\,\sigma}{E}\right)^2 \right\rceil.\]</div>
+<p>Kontrola: pro <span class="arithmatex">\(\sigma = 5\)</span> s, <span class="arithmatex">\(E = 2\)</span> s a spolehlivost 0,95 vyjde <span class="arithmatex">\(n = 25\)</span>.</p>
+<p><strong>Úkol R2 – funkce <code>clopper_pearson_ci</code>.</strong> Clopperův–Pearsonův („exaktní“) interval pro
+podíl z kvantilů beta rozdělení (<code>stats.beta.ppf</code>):</p>
+<div class="arithmatex">\[
+\left(B_{\alpha/2}(k,\ n-k+1);\ B_{1-\alpha/2}(k+1,\ n-k)\right),
+\]</div>
+<p>kde <span class="arithmatex">\(B_p(a,\ b)\)</span> je kvantil rozdělení <span class="arithmatex">\(\mathrm{Beta}(a,\ b)\)</span>; pro <span class="arithmatex">\(k = 0\)</span> je dolní mez 0,
+pro <span class="arithmatex">\(k = n\)</span> horní mez 1. Kontrola: pro 0 úspěchů z 25 pokusů vyjde (0; 0,1372).
+Porovnejte interval s Wilsonovým intervalem a jeho pokrytí s pokrytím z fáze 6.</p>
+<p><strong>Úkol R3 – funkce <code>bootstrap_standard_error</code>.</strong> Bootstrapová směrodatná chyba
+statistiky: výběrová směrodatná odchylka (dělitel <span class="arithmatex">\(B - 1\)</span>) hodnot statistiky
+z <code>n_resamples</code> bootstrapových výběrů vygenerovaných stejně jako v úkolu 4. Pro průměr
+ji porovnejte s <span class="arithmatex">\(\hat\sigma/\sqrt{n}\)</span>, kde <span class="arithmatex">\(\hat\sigma\)</span> je směrodatná odchylka
+s dělitelem <span class="arithmatex">\(n\)</span>; pro ukázková data je tato hodnota 1,177 s.</p>
+<h2 id="lokální-testování">Lokální testování<a class="headerlink" href="#lokální-testování" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="n">python</span> <span class="n">-m</span> <span class="n">pytest</span> <span class="n">-v</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Třída testů</th>
+<th>Co testuje</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TestConfig</code></td>
+<td>načtení <code>config.yaml</code>, odmítnutí neplatných hodnot a neplatného YAML se jménem klíče nebo souboru</td>
+</tr>
+<tr>
+<td><code>TestData</code></td>
+<td>šablona a ukázková data měření, náhrada vlastních dat ukázkou, chybná data</td>
+</tr>
+<tr>
+<td><code>TestCore</code></td>
+<td>kontroly vstupů v <code>spst_lib/core.py</code></td>
+</tr>
+<tr>
+<td><code>TestDescribe</code></td>
+<td>modul ze cvičení 2 (předpoklad)</td>
+</tr>
+<tr>
+<td><code>TestIntervals</code></td>
+<td>intervaly pro <span class="arithmatex">\(\mu\)</span>, <span class="arithmatex">\(\sigma^2\)</span>, podíl a bootstrap (úkoly 1–4)</td>
+</tr>
+<tr>
+<td><code>TestSampling</code></td>
+<td>výběry ze tří rozdělení a výběrové rozdělení průměru (úkol 5)</td>
+</tr>
+<tr>
+<td><code>TestCoverage</code></td>
+<td>simulace intervalů, pokrytí a přesné pokrytí intervalu pro podíl (úkoly 6 a 7)</td>
+</tr>
+<tr>
+<td><code>TestExtensions</code></td>
+<td>rozšiřující úkoly R1–R3 (nepovinné)</td>
+</tr>
+<tr>
+<td><code>TestLibraryCheck</code></td>
+<td>kontrola knihovny (fáze 7): tolerance, stavy shoda, rozdíl, chyba a „není hotová“</td>
+</tr>
+<tr>
+<td><code>TestPipeline</code></td>
+<td>vstupní skript: oba zdroje dat, spolehlivost a směr z konfigurace, přeskočení přesně závislých fází při nedokončené funkci, nezávislost fází, chybná data, chybná konfigurace</td>
+</tr>
+</tbody>
+</table>
+<p>Testy nedokončených úkolů a testy pipeline, které potřebují doplněné funkce, jsou
+označené <code>xfail</code>; po doplnění úkolů test projde (<code>XPASS</code>). <code>FAILED</code> znamená chybný
+výsledek. <code>ERROR</code> znamená, že se test nespustil, protože se nenačetl modul (např.
+syntaktická chyba v souboru knihovny; <code>python cviceni_03.py</code> ji vypíše jako
+<code>[CHYBA IMPORTU]</code> s číslem řádku). Testy porovnávají výsledky s hodnotami
+v <code>test_data/reference_cv03.npz</code>: intervaly pro <span class="arithmatex">\(\mu\)</span> pocházejí ze <code>scipy.stats</code>,
+intervaly pro podíl ze <code>statsmodels</code> a <code>scipy.stats</code>, bootstrap ze <code>scipy.stats.bootstrap</code>
+(relativní tolerance <span class="arithmatex">\(10^{-12}\)</span>); interval pro <span class="arithmatex">\(\sigma^2\)</span>, pro který <code>scipy</code> hotovou
+funkci nemá, je spočítaný nezávisle numerickou integrací hustoty <span class="arithmatex">\(\chi^2\)</span> a inverzí testu
+(tolerance <span class="arithmatex">\(10^{-10}\)</span>). Simulace se posuzuje v násobcích Monte Carlo chyby. Spusťte také
+<code>python cviceni_03.py</code> a ověřte, že nevypíše žádnou hlášku <code>[NENI HOTOVO]</code> ani
+<code>[CHYBA …]</code>.</p>
+<p>Očekávané výsledky výchozí konfigurace (4 platné číslice; syntetický výběr <span class="arithmatex">\(n = 10\)</span>
+z <span class="arithmatex">\(N(30;\ 4^2)\)</span>, seed 20261210):</p>
+<table>
+<thead>
+<tr>
+<th>Veličina</th>
+<th>Výsledek</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>průměr, směrodatná odchylka</td>
+<td><span class="arithmatex">\(\bar x = 30{,}65\)</span> s, <span class="arithmatex">\(s = 2{,}442\)</span> s</td>
+</tr>
+<tr>
+<td>směrodatná chyba průměru</td>
+<td>0,7723 s</td>
+</tr>
+<tr>
+<td>95% interval pro <span class="arithmatex">\(\mu\)</span></td>
+<td>(28,91; 32,40) s, obsahuje 30 s</td>
+</tr>
+<tr>
+<td>95% interval pro <span class="arithmatex">\(\sigma^2\)</span></td>
+<td>(2,822; 19,88) s²</td>
+</tr>
+<tr>
+<td>95% interval pro <span class="arithmatex">\(\sigma\)</span></td>
+<td>(1,680; 4,459) s</td>
+</tr>
+<tr>
+<td>hodnoty menší než 30 s</td>
+<td>5 z 10</td>
+</tr>
+<tr>
+<td>95% Waldův interval pro podíl</td>
+<td>(0,1901; 0,8099)</td>
+</tr>
+<tr>
+<td>95% Wilsonův interval pro podíl</td>
+<td>(0,2366; 0,7634)</td>
+</tr>
+<tr>
+<td>95% percentilový bootstrap (průměr)</td>
+<td>(29,16; 32,07) s, šířka 2,902 s (t-rozdělení 3,494 s)</td>
+</tr>
+</tbody>
+</table>
+<p>Výběrové rozdělení průměru (fáze 5, exponenciální rozdělení s <span class="arithmatex">\(\mu = \sigma = 1\)</span>,
+10 000 výběrů pro každé <span class="arithmatex">\(n\)</span>):</p>
+<table>
+<thead>
+<tr>
+<th><span class="arithmatex">\(n\)</span></th>
+<th>směrodatná odchylka průměrů</th>
+<th><span class="arithmatex">\(\sigma/\sqrt{n}\)</span></th>
+<th>šikmost průměrů</th>
+<th><span class="arithmatex">\(2/\sqrt{n}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0,9904</td>
+<td>1</td>
+<td>1,98</td>
+<td>2</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0,7168</td>
+<td>0,7071</td>
+<td>1,40</td>
+<td>1,414</td>
+</tr>
+<tr>
+<td>5</td>
+<td>0,4406</td>
+<td>0,4472</td>
+<td>0,798</td>
+<td>0,8944</td>
+</tr>
+<tr>
+<td>30</td>
+<td>0,1809</td>
+<td>0,1826</td>
+<td>0,352</td>
+<td>0,3651</td>
+</tr>
+</tbody>
+</table>
+<p>Pokrytí (fáze 6, 10 000 replikací; intervaly pro <span class="arithmatex">\(\mu\)</span> a <span class="arithmatex">\(\sigma^2\)</span> z výběrů <span class="arithmatex">\(n = 10\)</span>
+z <span class="arithmatex">\(N(30;\ 4^2)\)</span>, intervaly pro podíl pro <span class="arithmatex">\(n = 20\)</span> a <span class="arithmatex">\(p = 0{,}1\)</span>):</p>
+<table>
+<thead>
+<tr>
+<th>Interval</th>
+<th>Simulované pokrytí</th>
+<th>Přesné pokrytí</th>
+<th>Odchylka simulace v Monte Carlo chybách</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pro <span class="arithmatex">\(\mu\)</span></td>
+<td>0,9489</td>
+<td>—</td>
+<td>0,50 (od 0,95)</td>
+</tr>
+<tr>
+<td>pro <span class="arithmatex">\(\sigma^2\)</span></td>
+<td>0,9485</td>
+<td>—</td>
+<td>0,69 (od 0,95)</td>
+</tr>
+<tr>
+<td>Waldův pro podíl</td>
+<td>0,8771</td>
+<td>0,8760</td>
+<td>0,32 (od přesného pokrytí)</td>
+</tr>
+<tr>
+<td>Wilsonův pro podíl</td>
+<td>0,9591</td>
+<td>0,9568</td>
+<td>1,1 (od přesného pokrytí)</td>
+</tr>
+</tbody>
+</table>
+<p>Intervaly pro <span class="arithmatex">\(\mu\)</span> a <span class="arithmatex">\(\sigma^2\)</span> normálního rozdělení drží spolehlivost v rámci
+Monte Carlo chyby (v toleranci). Waldův interval pro podíl má pro <span class="arithmatex">\(n = 20\)</span> a
+<span class="arithmatex">\(p = 0{,}1\)</span> přesné pokrytí jen 0,8760, o 0,07396 nižší než 0,95. Wilsonův interval má
+přesné pokrytí 0,9568, o 0,006826 vyšší než 0,95; odchylka plyne z diskrétnosti
+binomického rozdělení (sekce 5.8). Simulace obou intervalů pro podíl je v toleranci
+od přesného pokrytí.</p>
+<h2 id="příklady-k-procvičení">Příklady k procvičení<a class="headerlink" href="#příklady-k-procvičení" title="Permanent link">&para;</a></h2>
+<p>K cvičení patří sada příkladů na papír a kalkulačku
+<a href="../../examples/ex03_confidence_intervals/">Sada 3: Intervaly spolehlivosti</a>
+(směrodatná chyba a centrální limitní věta, intervaly pro střední hodnotu, rozptyl
+a podíl, rozsah výběru, interpretace spolehlivosti a bootstrap).</p>
+<h2 id="zdroje">Zdroje<a class="headerlink" href="#zdroje" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Metodika měření: materiály předmětu SPST (protokoly měření ve třídě).</li>
+<li>Wilsonův interval a jeho srovnání s Waldovým intervalem: dokumentace funkcí
+  <code>statsmodels.stats.proportion.proportion_confint</code> a
+  <code>scipy.stats.binomtest</code> (metoda <code>wilson</code>).</li>
+<li>Brown, L. D., Cai, T. T., DasGupta, A. (2001): Interval estimation for a binomial
+  proportion. <em>Statistical Science</em> 16(2), s. 101–133,
+  https://doi.org/10.1214/ss/1009213286 (slabiny Waldova intervalu, srovnání intervalů
+  pro podíl, doporučené intervaly).</li>
+<li>Percentilový bootstrap: dokumentace funkce <code>scipy.stats.bootstrap</code>.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Zkop\u00edrov\u00e1no do schr\u00e1nky", "clipboard.copy": "Kop\u00edrovat do schr\u00e1nky", "search.result.more.one": "1 dal\u0161\u00ed na t\u00e9to str\u00e1nce", "search.result.more.other": "# v\u00edce na t\u00e9to str\u00e1nce", "search.result.none": "Nenalezeny \u017e\u00e1dn\u00e9 dokumenty", "search.result.one": "Nalezen\u00fd dokument: 1", "search.result.other": "Nalezen\u00e9 dokumenty: #", "search.result.placeholder": "Pi\u0161te co se m\u00e1 vyhledat", "search.result.term.missing": "Chyb\u011bj\u00edc\u00ed", "select.version": "Vyberte verzi"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

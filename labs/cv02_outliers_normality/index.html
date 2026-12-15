@@ -1,0 +1,3126 @@
+
+<!doctype html>
+<html lang="cs" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://cesa-spst.github.io/spst-student/labs/cv02_outliers_normality/">
+      
+      
+        <link rel="prev" href="../cv01_descriptive_statistics/">
+      
+      
+        <link rel="next" href="../cv03_confidence_intervals/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Cvičení 2: Odlehlé hodnoty, normalita, transformace - SPST – Statistická analýza dat</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cvičení-2-odlehlé-hodnoty-normalita-transformace" class="md-skip">
+          Přeskočit obsah
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Záhlaví">
+    <a href="../.." title="SPST – Statistická analýza dat" class="md-header__button md-logo" aria-label="SPST – Statistická analýza dat" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            SPST – Statistická analýza dat
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Cvičení 2: Odlehlé hodnoty, normalita, transformace
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Hledat" placeholder="Hledat" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Vyhledávání">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Vyčistit" aria-label="Vyčistit" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializace vyhledávání
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/CESA-SPST/spst-student" title="Přejít do repozitáře" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    CESA-SPST/spst-student
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigace" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="SPST – Statistická analýza dat" class="md-nav__button md-logo" aria-label="SPST – Statistická analýza dat" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    SPST – Statistická analýza dat
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/CESA-SPST/spst-student" title="Přejít do repozitáře" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    CESA-SPST/spst-student
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rozcestník
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cvičení
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv01_descriptive_statistics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 1: Data a popisná statistika
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 2: Odlehlé hodnoty, normalita, transformace
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 2: Odlehlé hodnoty, normalita, transformace
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Obsah">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Obsah
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#obsah" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Obsah
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cíle-cvičení" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cíle cvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#struktura-cvičení" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Struktura cvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#instalace-a-spuštění" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instalace a spuštění
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#knihovna-spst-lib" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Knihovna spst-lib
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teoretický-základ" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Teoretický základ
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Teoretický základ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-pravidlo-xσ" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Pravidlo x·σ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-pravidlo-15iqr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Pravidlo 1,5·IQR
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-grubbsův-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Grubbsův test
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-q-q-graf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Q-Q graf
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-testy-normality-a-formulace-závěru" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 Testy normality a formulace závěru
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#56-proč-ne-kolmogorovůvsmirnovův-test-s-odhadnutými-parametry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6 Proč ne Kolmogorovův–Smirnovův test s odhadnutými parametry
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#57-co-s-nalezenou-odlehlou-hodnotou-winsorizace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7 Co s nalezenou odlehlou hodnotou: winsorizace
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#58-transformace-logaritmus-a-box-cox" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.8 Transformace: logaritmus a Box-Cox
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#59-simulace-hladina-a-síla-testu-normality" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.9 Simulace: hladina a síla testu normality
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#měření" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Měření
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Měření">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sprint-na-30-m-ruční-časomíra" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sprint na 30 m (ruční časomíra)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#padající-pravítko-reakční-doba" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Padající pravítko (reakční doba)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#zápis-do-pythonu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zápis do Pythonu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#konfigurace-projektu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Konfigurace projektu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pokyny-k-vypracování" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pokyny k vypracování
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pokyny k vypracování">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#předpoklad-knihovna-spst-lib" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Předpoklad: knihovna spst-lib
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blok-1-spst_liboutlierspy-pravidla" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blok 1: spst_lib/outliers.py, pravidla
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blok-2-spst_liboutlierspy-grubbsův-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blok 2: spst_lib/outliers.py, Grubbsův test
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blok-3-spst_liboutlierspy-q-q-graf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blok 3: spst_lib/outliers.py, Q-Q graf
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blok-4-srcreactionpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blok 4: src/reaction.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blok-5-srctransformpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blok 5: src/transform.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blok-6-srcrulespy-a-srcsimulationpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blok 6: src/rules.py a src/simulation.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blok-7-spst_liboutlierspy-winsorizace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blok 7: spst_lib/outliers.py, winsorizace
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#experimenty" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Experimenty
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rozšiřující-úkoly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rozšiřující úkoly
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lokální-testování" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lokální testování
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#příklady-k-procvičení" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Příklady k procvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#zdroje" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zdroje
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv03_confidence_intervals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 3: Výběrová rozdělení a intervaly spolehlivosti
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv04_one_sample_tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 4: Testování hypotéz, jednovýběrové testy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv05_two_sample_tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 5: Dva výběry, parametrické testy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv06_power_multiple_testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 6: Síla testu a mnohonásobné testování
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv07_anova_nonparametric/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 7: ANOVA a neparametrické testy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv08_categorical_data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 8: Kategoriální data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv09_correlation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 9: Korelace
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv10_linear_regression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 10: Lineární regrese
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv11_diagnostic_agreement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 11: Diagnostické testy a shoda metod
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv12_mini_study/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 12: Mini-studie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Příklady
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Příklady
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex01_descriptive_statistics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 1: Data a popisná statistika
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex02_outliers_normality/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 2: Odlehlé hodnoty, normalita, transformace
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex03_confidence_intervals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 3: Intervaly spolehlivosti
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex04_one_sample_tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 4: Jednovýběrové testy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex05_two_sample_tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 5: Dva výběry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex06_power_multiple_testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 6: Síla testu a mnohonásobné testování
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex07_anova_nonparametric/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 7: ANOVA a neparametrické testy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex08_categorical_data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 8: Kategoriální data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex09_correlation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 9: Korelace
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex10_linear_regression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 10: Lineární regrese
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex11_diagnostic_agreement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 11: Diagnostické testy a shoda metod
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ex12_mini_study/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sada 12: Souhrnná volba testu
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spst-lib/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Knihovna spst-lib
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mereni/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Praktická měření
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Obsah">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Obsah
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#obsah" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Obsah
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cíle-cvičení" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cíle cvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#struktura-cvičení" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Struktura cvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#instalace-a-spuštění" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instalace a spuštění
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#knihovna-spst-lib" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Knihovna spst-lib
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teoretický-základ" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Teoretický základ
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Teoretický základ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-pravidlo-xσ" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Pravidlo x·σ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-pravidlo-15iqr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Pravidlo 1,5·IQR
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-grubbsův-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Grubbsův test
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-q-q-graf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Q-Q graf
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-testy-normality-a-formulace-závěru" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 Testy normality a formulace závěru
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#56-proč-ne-kolmogorovůvsmirnovův-test-s-odhadnutými-parametry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6 Proč ne Kolmogorovův–Smirnovův test s odhadnutými parametry
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#57-co-s-nalezenou-odlehlou-hodnotou-winsorizace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7 Co s nalezenou odlehlou hodnotou: winsorizace
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#58-transformace-logaritmus-a-box-cox" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.8 Transformace: logaritmus a Box-Cox
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#59-simulace-hladina-a-síla-testu-normality" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.9 Simulace: hladina a síla testu normality
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#měření" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Měření
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Měření">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sprint-na-30-m-ruční-časomíra" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sprint na 30 m (ruční časomíra)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#padající-pravítko-reakční-doba" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Padající pravítko (reakční doba)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#zápis-do-pythonu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zápis do Pythonu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#konfigurace-projektu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Konfigurace projektu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pokyny-k-vypracování" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pokyny k vypracování
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pokyny k vypracování">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#předpoklad-knihovna-spst-lib" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Předpoklad: knihovna spst-lib
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blok-1-spst_liboutlierspy-pravidla" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blok 1: spst_lib/outliers.py, pravidla
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blok-2-spst_liboutlierspy-grubbsův-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blok 2: spst_lib/outliers.py, Grubbsův test
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blok-3-spst_liboutlierspy-q-q-graf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blok 3: spst_lib/outliers.py, Q-Q graf
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blok-4-srcreactionpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blok 4: src/reaction.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blok-5-srctransformpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blok 5: src/transform.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blok-6-srcrulespy-a-srcsimulationpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blok 6: src/rules.py a src/simulation.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blok-7-spst_liboutlierspy-winsorizace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blok 7: spst_lib/outliers.py, winsorizace
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#experimenty" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Experimenty
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rozšiřující-úkoly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rozšiřující úkoly
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lokální-testování" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lokální testování
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#příklady-k-procvičení" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Příklady k procvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#zdroje" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zdroje
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="cvičení-2-odlehlé-hodnoty-normalita-transformace">Cvičení 2: Odlehlé hodnoty, normalita, transformace<a class="headerlink" href="#cvičení-2-odlehlé-hodnoty-normalita-transformace" title="Permanent link">&para;</a></h1>
+<p>Cvičení navazuje na popisnou statistiku ze cvičení 1 (průměr, rozptyl, kvantily, IQR,
+MAD). Zkoumá, které hodnoty výběru jsou podezřelé (pravidla x·σ a 1,5·IQR, Grubbsův
+test), zda data mohou pocházet z normálního rozdělení (Q-Q graf, Shapirův–Wilkův,
+Lillieforsův a Andersonův–Darlingův test) a jak zešikmená data upravit logaritmem
+nebo Box-Coxovou transformací. Popisuje také, jak s nalezenou odlehlou hodnotou
+zacházet podle jejího původu, včetně winsorizace. Simulací se ověřuje, kolik hodnot
+pravidla označí u dat bez odlehlých hodnot a jak síla testu normality závisí na rozsahu
+výběru. Data jsou
+vlastní měření (časy sprintu na 30 m, reakční doba padajícím pravítkem) a veřejná data
+Wisconsin Breast Cancer (plocha buněčných jader). Ve cvičení vzniká balík <code>spst_lib</code>:
+funkce ze cvičení 1 se přenesou do modulu <code>describe</code> a přibývá modul <code>outliers</code>.</p>
+<h2 id="obsah">Obsah<a class="headerlink" href="#obsah" title="Permanent link">&para;</a></h2>
+<ol>
+<li><a href="#cíle-cvičení">Cíle cvičení</a></li>
+<li><a href="#struktura-cvičení">Struktura cvičení</a></li>
+<li><a href="#instalace-a-spuštění">Instalace a spuštění</a></li>
+<li><a href="#knihovna-spst-lib">Knihovna spst-lib</a></li>
+<li><a href="#teoretický-základ">Teoretický základ</a></li>
+<li><a href="#měření">Měření</a></li>
+<li><a href="#data">Data</a></li>
+<li><a href="#konfigurace-projektu">Konfigurace projektu</a></li>
+<li><a href="#pokyny-k-vypracování">Pokyny k vypracování</a></li>
+<li><a href="#lokální-testování">Lokální testování</a></li>
+<li><a href="#příklady-k-procvičení">Příklady k procvičení</a></li>
+<li><a href="#zdroje">Zdroje</a></li>
+</ol>
+<h2 id="cíle-cvičení">Cíle cvičení<a class="headerlink" href="#cíle-cvičení" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Knihovna spst-lib jako balík.</strong> Přenést funkce ze cvičení 1 do modulu
+   <code>spst_lib/describe.py</code> a porozumět tomu, jak se knihovna přenáší mezi cvičeními.</li>
+<li><strong>Pravidla pro odlehlé hodnoty.</strong> Spočítat meze pravidel x·σ a 1,5·IQR a vysvětlit,
+   proč pravidlo hodnotu jen označí, ale o jejím vyřazení nerozhoduje.</li>
+<li><strong>Grubbsův test.</strong> Spočítat Grubbsovu statistiku a kritickou hodnotu z kvantilu
+   Studentova rozdělení a popsat předpoklad normality a maskování odlehlých hodnot.</li>
+<li><strong>Zacházení s odlehlou hodnotou.</strong> Rozhodnout podle původu hodnoty mezi opravou,
+   vyřazením a robustním postupem, winsorizovat výběr a porovnat winsorizovaný průměr
+   s průměrem, mediánem a useknutým průměrem.</li>
+<li><strong>Posouzení normality.</strong> Sestrojit Q-Q graf, použít testy normality s parametry
+   odhadnutými z dat a správně formulovat závěr („normalitu nelze zamítnout“).</li>
+<li><strong>Transformace.</strong> Použít logaritmus a Box-Coxovu transformaci, najít parametr
+   <span class="arithmatex">\(\lambda\)</span> maximalizací věrohodnosti a posoudit, co transformace mění na interpretaci.</li>
+<li><strong>Simulace.</strong> Ověřit, kolik hodnot pravidla označí u dat z normálního rozdělení,
+   a jak podíl zamítnutí testu normality závisí na rozsahu výběru.</li>
+</ol>
+<h2 id="struktura-cvičení">Struktura cvičení<a class="headerlink" href="#struktura-cvičení" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>cv02_outliers_normality/
+├── cviceni_02.py              vstupní skript = jízdní řád (fáze 1–9 a main)
+├── config.yaml                veškeré nastavení (data, α, seed, prahy, …)
+├── README.md
+├── requirements.txt
+├── pytest.ini
+├── src/                       látka cvičení
+│   ├── __init__.py
+│   ├── reaction.py            reakční doba z dráhy pádu pravítka (úkol)
+│   ├── grubbs.py              opakovaný Grubbsův test
+│   ├── robust.py              winsorizace hlavního výběru a srovnání měr polohy
+│   ├── normality.py           testy normality a slovní závěr
+│   ├── transform.py           Box-Coxova transformace (úkoly)
+│   ├── rules.py               podíl hodnot za mezemi u N(μ; σ²) (úkol)
+│   ├── simulation.py          podíl zamítnutí testu normality (úkol)
+│   └── extensions.py          rozšiřující úkoly (nepovinné)
+├── spst_lib/                  knihovna spst-lib
+│   ├── __init__.py
+│   ├── core.py                přepravky výsledků a kontroly vstupů
+│   ├── describe.py            průměr, rozptyl, kvantil, IQR, MAD (ze cvičení 1)
+│   └── outliers.py            pravidla, Grubbsův test, Q-Q graf, winsorizace (nový, úkoly)
+├── dataio/                    data, konfigurace, grafy (předvyplněné)
+│   ├── __init__.py
+│   ├── config_manager.py      dataclassy, load_config, validate_config
+│   ├── loader.py              data Breast Cancer a vlastní měření
+│   └── plotting.py            histogramy, Q-Q graf, podíl zamítnutí
+├── utils/                     orchestrace pipeline (předvyplněné)
+│   ├── __init__.py
+│   ├── containers.py          přepravky výsledků mezi fázemi
+│   ├── library_check.py       kontrola funkcí spst_lib (fáze 9)
+│   └── reporting.py           bannery a hlášky [NENI HOTOVO], [CHYBA …]
+├── data/
+│   ├── measurement_sprint_template.csv  sprint na 30 m: šablona
+│   ├── measurement_sprint_example.csv   sprint na 30 m: syntetická ukázka
+│   ├── measurement_ruler_template.csv   padající pravítko: šablona
+│   ├── measurement_ruler_example.csv    padající pravítko: syntetická ukázka
+│   ├── make_example.py                  skript, který ukázky vyrobil
+│   └── own/                             vlastní měření (není v repozitáři)
+├── graphs/                    grafy z běhů pipeline
+│   └── .gitkeep
+├── test_cviceni_02.py
+└── test_data/
+    └── reference_cv02.npz     referenční hodnoty pro testy a fázi 9
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Soubor</th>
+<th>Obsah</th>
+<th>Úkol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>spst_lib/describe.py</code></td>
+<td><code>mean</code>, <code>var</code>, <code>quantile</code>, <code>iqr</code>, <code>mad</code></td>
+<td>přenést ze cvičení 1 (předpoklad)</td>
+</tr>
+<tr>
+<td><code>spst_lib/outliers.py</code></td>
+<td><code>sigma_fences</code>, <code>iqr_fences</code>, <code>grubbs_critical</code>, <code>grubbs_test</code>, <code>qq_points</code>, <code>winsorize</code>; předvyplněná <code>outside</code></td>
+<td>ano (bloky 1–3 a 7)</td>
+</tr>
+<tr>
+<td><code>src/reaction.py</code></td>
+<td><code>reaction_time</code>; předvyplněná <code>drop_for_time</code></td>
+<td>ano (blok 4)</td>
+</tr>
+<tr>
+<td><code>src/transform.py</code></td>
+<td><code>boxcox</code>, <code>boxcox_llf</code>; předvyplněná <code>boxcox_lambda</code></td>
+<td>ano (blok 5)</td>
+</tr>
+<tr>
+<td><code>src/rules.py</code></td>
+<td><code>normal_outside_probability</code></td>
+<td>ano (blok 6)</td>
+</tr>
+<tr>
+<td><code>src/simulation.py</code></td>
+<td><code>simulate_pvalues</code>; předvyplněné <code>draw_sample</code>, <code>rejection_rate</code>, <code>mc_standard_error</code></td>
+<td>ano (blok 6)</td>
+</tr>
+<tr>
+<td><code>src/extensions.py</code></td>
+<td><code>generalized_esd</code>, <code>jarque_bera</code>, <code>ks_statistic</code></td>
+<td>nepovinné (rozšiřující úkoly)</td>
+</tr>
+<tr>
+<td><code>src/grubbs.py</code>, <code>src/robust.py</code>, <code>src/normality.py</code>, <code>spst_lib/core.py</code></td>
+<td>opakovaný Grubbsův test, srovnání měr polohy po winsorizaci, testy normality, přepravky</td>
+<td>ne</td>
+</tr>
+<tr>
+<td><code>dataio/</code>, <code>utils/</code>, <code>cviceni_02.py</code>, testy</td>
+<td>načtení dat, konfigurace, grafy, hlášky, kontrola knihovny</td>
+<td>ne</td>
+</tr>
+</tbody>
+</table>
+<p>Soubory <code>__init__.py</code> neupravujte. Neupravujte ani balíky <code>dataio/</code> a <code>utils/</code>, vstupní
+skript <code>cviceni_02.py</code> a testy.</p>
+<h2 id="instalace-a-spuštění">Instalace a spuštění<a class="headerlink" href="#instalace-a-spuštění" title="Permanent link">&para;</a></h2>
+<p>Windows (PowerShell), v adresáři cvičení:</p>
+<div class="highlight"><pre><span></span><code><span class="n">py</span> <span class="p">-</span><span class="n">3</span><span class="p">.</span><span class="n">12</span> <span class="n">-m</span> <span class="n">venv</span> <span class="p">.</span><span class="n">venv</span>
+<span class="p">.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">Activate</span><span class="p">.</span><span class="n">ps1</span>
+<span class="n">python</span> <span class="n">-m</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">-r</span> <span class="n">requirements</span><span class="p">.</span><span class="n">txt</span>
+<span class="n">python</span> <span class="n">cviceni_02</span><span class="p">.</span><span class="n">py</span>
+</code></pre></div>
+<p>Pokud PowerShell aktivaci zakáže, povolte skripty pro aktuálního uživatele příkazem
+<code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code>, nebo spouštějte interpret přímo:
+<code>.venv\Scripts\python cviceni_02.py</code>.</p>
+<p>Linux a macOS:</p>
+<div class="highlight"><pre><span></span><code>python3.12<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+<span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+python<span class="w"> </span>cviceni_02.py
+</code></pre></div>
+<p>Pipeline proběhne až do konce i s nedokončenými úkoly. Nedokončený úkol vypíše hlášku
+<code>[NENI HOTOVO] Úkol: …</code>; fáze, která funkci volá, a fáze na ní závislé se přeskočí
+(<code>[PRESKOCENO]</code>), nezávislé fáze pokračují. Výpočet, který potřebuje nedokončenou funkci,
+tedy neproběhne, dokud ji nedoplníte. Chyba v implementaci (jiná výjimka než
+<code>NotImplementedError</code>) se vypíše jako <code>[CHYBA IMPLEMENTACE] &lt;typ&gt;: &lt;zpráva&gt;</code>. Grafy se
+ukládají do <code>graphs/</code>. Čísla ve výpisu pipeline jsou s desetinnou tečkou (formát
+Pythonu), v grafech s desetinnou čárkou.</p>
+<h2 id="knihovna-spst-lib">Knihovna spst-lib<a class="headerlink" href="#knihovna-spst-lib" title="Permanent link">&para;</a></h2>
+<p>Tato sekce popisuje princip knihovny podrobně; další cvičení na ni odkazují. Stručné
+shrnutí pro celý semestr je na stránce webu <em>Jak pracovat se šablonami a knihovnou
+spst-lib</em> (přehled modulů všech cvičení, tvar funkcí a přepravek, testy).</p>
+<p><strong>K čemu knihovna je.</strong> V průběhu semestru si budujete vlastní knihovnu statistických
+funkcí <code>spst-lib</code>. Každé cvičení přidá modul, ve kterém implementujete vzorce z teorie,
+nikoli volání hotové funkce. Na konci semestru tak máte sadu funkcí, jejichž výpočtu
+rozumíte, a můžete je použít v mini-studii i ke kontrole příkladů počítaných na papíře.</p>
+<p><strong>Balík a jeho moduly.</strong> Knihovna je balík Pythonu: adresář <code>spst_lib/</code> se souborem
+<code>__init__.py</code> a s moduly (soubory <code>.py</code>). Python nepovoluje pomlčku v názvu balíku, proto
+se adresář i import jmenují <code>spst_lib</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">spst_lib</span><span class="w"> </span><span class="kn">import</span> <span class="n">describe</span><span class="p">,</span> <span class="n">outliers</span>
+
+<span class="n">fences</span> <span class="o">=</span> <span class="n">outliers</span><span class="o">.</span><span class="n">iqr_fences</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">describe</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="n">fences</span><span class="o">.</span><span class="n">low</span><span class="p">,</span> <span class="n">fences</span><span class="o">.</span><span class="n">high</span><span class="p">)</span>
+</code></pre></div>
+<p>Funkce se volají s názvem modulu (<code>describe.var</code>, <code>outliers.grubbs_test</code>): modul
+odpovídá cvičení, ve kterém vznikl. Soubor <code>spst_lib/__init__.py</code> označuje adresář za
+balík a řádkem <code>from . import core, describe, outliers</code> zpřístupní moduly po
+<code>import spst_lib</code>; jeho docstring vysvětluje obojí. Ve cvičení 2 obsahuje knihovna tři
+moduly:</p>
+<table>
+<thead>
+<tr>
+<th>Modul</th>
+<th>Odkud</th>
+<th>Funkce, které cvičení volá</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>core.py</code></td>
+<td>předvyplněný</td>
+<td>přepravky <code>Fences</code>, <code>GrubbsResult</code>, <code>QQPoints</code>; kontroly vstupů</td>
+</tr>
+<tr>
+<td><code>describe.py</code></td>
+<td>cvičení 1 (<code>cviceni_01.py</code>)</td>
+<td><code>mean(x)</code><br><code>var(x, ddof=1)</code><br><code>quantile(x, q, method="linear")</code><br><code>iqr(x, method="linear")</code><br><code>mad(x)</code></td>
+</tr>
+<tr>
+<td><code>outliers.py</code></td>
+<td>nový</td>
+<td><code>sigma_fences(x, k=3.0, ddof=1)</code><br><code>iqr_fences(x, k=1.5, method="linear")</code><br><code>grubbs_critical(n, alpha=0.05, alternative="two-sided")</code><br><code>grubbs_test(x, alpha=0.05, alternative="two-sided")</code><br><code>qq_points(x)</code><br><code>winsorize(x, m)</code></td>
+</tr>
+</tbody>
+</table>
+<p>Funkce vracejí výsledek jako neměnnou dataclass z <code>spst_lib/core.py</code>: meze pravidla
+<code>Fences(low, high)</code>, krok Grubbsova testu <code>GrubbsResult(statistic, critical, index)</code>
+a body Q-Q grafu <code>QQPoints(theoretical, ordered)</code>. Modul <code>core.py</code> je předvyplněný, nic
+se do něj nedoplňuje a mezi cvičeními se nekopíruje.</p>
+<p><strong>Přenos modulů mezi cvičeními.</strong> Cvičení obsahuje v <code>spst_lib/</code> svůj nový modul a jen
+ty moduly předchozích cvičení, které skutečně volá. Převzaté moduly jsou v šabloně
+nedokončené (stejné funkce se stejnými parametry, tělo vyvolá <code>NotImplementedError</code>)
+a docstring uvádí, odkud řešení zkopírovat. Ve cvičení 1 byly funkce přímo ve skriptu
+<code>cviceni_01.py</code>, proto se do <code>describe.py</code> kopírují těla funkcí (postup v <em>Pokynech
+k vypracování</em>, <em>Předpoklad</em>). Od cvičení 3 se kopírují celé soubory: například
+cvičení 4 volá <code>describe.py</code> z tohoto cvičení, takže tam stub přepíšete svým souborem
+příkazem <code>Copy-Item ..\cv02_outliers_normality\spst_lib\describe.py spst_lib\describe.py</code>.
+Nový modul cvičení a soubor <code>spst_lib/__init__.py</code> nepřepisujte. Místo kopírování lze
+vést celou knihovnu v jednom vlastním repozitáři a moduly z něj přebírat; mění se jen
+zdroj kopie.</p>
+<p><strong>Hláška <code>Úkol:</code> a přeskočené fáze.</strong> Pipeline počítá vždy funkcemi vaší knihovny;
+záložní výpočet hotovými funkcemi není. Nedokončená funkce vyvolá <code>NotImplementedError</code>
+s textem <code>Úkol: …</code>, který říká, co doplnit, ve kterém souboru a ve které sekci README.
+Pipeline ho vypíše jednou jako <code>[NENI HOTOVO] Úkol: …</code>. Fáze, která funkci volá, se
+přeskočí (<code>[PRESKOCENO]</code>), fáze, které ji nepotřebují, proběhnou. Například bez funkce
+<code>describe.mean</code> se přeskočí fáze 2, 3, 4 a 7 (všechny počítají průměr), fáze 5, 6 a 8
+proběhnou. Funkce knihovny mohou volat jedna druhou (<code>grubbs_test</code> volá
+<code>grubbs_critical</code>, <code>describe.mean</code> a <code>describe.var</code>); chybí-li volaná funkce, hláška
+jmenuje ji.</p>
+<p><strong>Kontrola knihovny.</strong> Poslední fáze (fáze 9, <em>Kontrola knihovny spst_lib</em>) spustí každou
+funkci knihovny na pevných vstupech a porovná výsledek s hotovou funkcí <code>numpy</code> nebo
+<code>scipy</code>, kde existuje (<code>mean</code>, <code>var</code>, <code>quantile</code>, <code>iqr</code>, <code>mad</code>, <code>qq_points</code>, <code>winsorize</code>), jinak
+s čísly uloženými v <code>test_data/reference_cv02.npz</code> (meze pravidel, kritická hodnota
+a statistika Grubbsova testu). U každé funkce vypíše shodu, rozdíl nad tolerancí
+(<code>diagnostics.check_rtol</code> a <code>diagnostics.check_atol</code> v <code>config.yaml</code>), nebo „není hotová“
+s textem úkolu, který chybí. <code>numpy</code> a <code>scipy</code> slouží jen ke kontrole; výsledky
+ostatních fází z nich nepocházejí. Ve <code>spst_lib</code> se ze <code>scipy.stats</code> používají jen
+kvantily rozdělení (<code>stats.t.ppf</code>, <code>stats.norm.ppf</code>), nikoli hotové testy.</p>
+<p><strong>Výsledek testů.</strong> Testy se spouštějí příkazem <code>python -m pytest -v</code> v adresáři cvičení.</p>
+<table>
+<thead>
+<tr>
+<th>Výsledek testu</th>
+<th>Význam</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>passed</code></td>
+<td>test prošel (předvyplněný kód)</td>
+</tr>
+<tr>
+<td><code>xfailed</code></td>
+<td>úkol zatím není doplněný; očekávaný stav šablony</td>
+</tr>
+<tr>
+<td><code>XPASS</code></td>
+<td>úkol je doplněný a test prošel</td>
+</tr>
+<tr>
+<td><code>FAILED</code></td>
+<td>úkol je doplněný, ale výsledek nesouhlasí s referencí, nebo funkce skončila jinou chybou</td>
+</tr>
+<tr>
+<td><code>ERROR</code></td>
+<td>test se nespustil, protože se nenačetl modul (např. syntaktická chyba ve zkopírovaném souboru); ostatní testy proběhnou</td>
+</tr>
+</tbody>
+</table>
+<p>Testy pipeline, které potřebují vaše funkce, jsou do doplnění všech úkolů <code>xfailed</code>.
+Po doplnění by žádný test neměl skončit <code>xfailed</code>, <code>FAILED</code> ani <code>ERROR</code>.</p>
+<p><strong>Aktualizace šablon bez přepsání vlastní práce.</strong> Pracujete-li v naklonovaném
+repozitáři, nová cvičení a opravy šablon stáhnete příkazem <code>git pull</code>. Vlastní práci
+před aktualizací uložte commitem, git pak změny sloučí:</p>
+<div class="highlight"><pre><span></span><code><span class="n">git</span> <span class="n">add</span> <span class="n">-A</span>
+<span class="n">git</span> <span class="n">commit</span> <span class="n">-m</span> <span class="s2">"Moje řešení cvičení 2"</span>
+<span class="n">git</span> <span class="n">pull</span> <span class="p">-</span><span class="n">-no-rebase</span>
+</code></pre></div>
+<p>Změnil-li vyučující stejné řádky jako vy, git ohlásí konflikt a sporná místa v souborech
+označí; po jejich úpravě dokončete sloučení příkazy <code>git add -A</code> a <code>git commit</code>. Kdo
+s gitem nepracuje, stáhne nové cvičení jako zip z rozcestníku a dříve stažené adresáře
+ponechá beze změny.</p>
+<h2 id="teoretický-základ">Teoretický základ<a class="headerlink" href="#teoretický-základ" title="Permanent link">&para;</a></h2>
+<h3 id="51-pravidlo-xσ">5.1 Pravidlo x·σ<a class="headerlink" href="#51-pravidlo-xσ" title="Permanent link">&para;</a></h3>
+<p>Pravidlo označí hodnotu jako odlehlou, leží-li dále než <span class="arithmatex">\(k\)</span> směrodatných odchylek od
+průměru:</p>
+<div class="arithmatex">\[x_i &lt; \bar x - k\,s \quad \text{nebo} \quad x_i &gt; \bar x + k\,s,\]</div>
+<p>kde <span class="arithmatex">\(s\)</span> je výběrová směrodatná odchylka (dělitel <span class="arithmatex">\(n - 1\)</span>, <code>ddof = 1</code>). Obvyklé volby jsou
+<span class="arithmatex">\(k = 2\)</span> a <span class="arithmatex">\(k = 3\)</span>. Pravidlo má dvě slabiny:</p>
+<ul>
+<li>průměr i směrodatná odchylka jsou samy citlivé na odlehlé hodnoty: hrubá chyba zvětší
+  <span class="arithmatex">\(s\)</span>, a tím rozšíří meze, které ji mají odhalit;</li>
+<li>u normálního rozdělení leží za mezemi <span class="arithmatex">\(\mu \pm k\sigma\)</span> podíl <span class="arithmatex">\(2\,[1 - \Phi(k)]\)</span> všech
+  hodnot, kde <span class="arithmatex">\(\Phi\)</span> je distribuční funkce rozdělení N(0; 1). Pravidlo proto označí
+  hodnoty i u dat, ve kterých žádná chyba není, a jejich počet roste s rozsahem výběru
+  (fáze 7).</li>
+</ul>
+<h3 id="52-pravidlo-15iqr">5.2 Pravidlo 1,5·IQR<a class="headerlink" href="#52-pravidlo-15iqr" title="Permanent link">&para;</a></h3>
+<p>Pravidlo vychází z kvartilů <span class="arithmatex">\(Q_1\)</span>, <span class="arithmatex">\(Q_3\)</span> a mezikvartilového rozpětí
+<span class="arithmatex">\(\mathrm{IQR} = Q_3 - Q_1\)</span>:</p>
+<div class="arithmatex">\[x_i &lt; Q_1 - k \cdot \mathrm{IQR} \quad \text{nebo} \quad x_i &gt; Q_3 + k \cdot \mathrm{IQR},\]</div>
+<p>obvykle s <span class="arithmatex">\(k = 1{,}5\)</span> (stejné meze má krabicový graf). Kvartily jedna odlehlá hodnota
+téměř nezmění, pravidlo je proto robustnější než pravidlo x·σ. Výsledek závisí na
+konvenci kvantilu (<code>outliers.quantile_method</code>: lineární, nebo Weibullova; cvičení 1).</p>
+<p>Pro normální rozdělení jsou teoretické kvartily <span class="arithmatex">\(\mu \pm z_{0{,}75}\,\sigma\)</span>, kde
+<span class="arithmatex">\(z_{0{,}75} = \Phi^{-1}(0{,}75)\)</span>, a meze pravidla leží ve vzdálenosti
+<span class="arithmatex">\(z_{0{,}75}(1 + 2k)\,\sigma\)</span> od střední hodnoty. Za nimi je podíl</p>
+<div class="arithmatex">\[p = 2\,\bigl[1 - \Phi\bigl(z_{0{,}75}\,(1 + 2k)\bigr)\bigr]\]</div>
+<p>všech hodnot. Očekávaný počet označených hodnot z <span class="arithmatex">\(n\)</span> je <span class="arithmatex">\(n p\)</span> a jeho směrodatná
+odchylka <span class="arithmatex">\(\sqrt{n p (1 - p)}\)</span> (počet má binomické rozdělení). Stejný postup platí pro
+pravidlo x·σ s <span class="arithmatex">\(p = 2\,[1 - \Phi(k)]\)</span>.</p>
+<blockquote>
+<p>Pravidlo hodnotu jen označí. Zda jde o chybu měření, rozhoduje její původ (chyba
+zápisu, pozdě zastavené stopky, nechycené pravítko), ne pravidlo. Hodnota, která je
+skutečným výsledkem měření, se z dat neodstraňuje jen proto, že je velká (další postup
+popisuje sekce 5.7).</p>
+</blockquote>
+<h3 id="53-grubbsův-test">5.3 Grubbsův test<a class="headerlink" href="#53-grubbsův-test" title="Permanent link">&para;</a></h3>
+<p>Grubbsův test ověřuje hypotézu <span class="arithmatex">\(H_0\)</span>: výběr neobsahuje odlehlou hodnotu, proti <span class="arithmatex">\(H_1\)</span>:
+nejvzdálenější hodnota je odlehlá. Statistika je</p>
+<div class="arithmatex">\[G = \frac{\max_i \lvert x_i - \bar x \rvert}{s}\]</div>
+<p>(oboustranně; pro podezřelé maximum <span class="arithmatex">\(G = (x_{(n)} - \bar x)/s\)</span>, pro podezřelé minimum
+<span class="arithmatex">\(G = (\bar x - x_{(1)})/s\)</span>). Kritická hodnota se počítá z kvantilu Studentova rozdělení
+s <span class="arithmatex">\(n - 2\)</span> stupni volnosti:</p>
+<div class="arithmatex">\[G_{\mathrm{krit}} = \frac{n - 1}{\sqrt{n}} \sqrt{\frac{t^2}{n - 2 + t^2}}, \qquad t = t_{1 - \alpha/(2n)}(n - 2),\]</div>
+<p>pro jednostranný test s <span class="arithmatex">\(t = t_{1 - \alpha/n}(n - 2)\)</span>. Hypotéza <span class="arithmatex">\(H_0\)</span> se zamítá, když
+<span class="arithmatex">\(G \ge G_{\mathrm{krit}}\)</span>. Statistika nemůže přesáhnout <span class="arithmatex">\((n - 1)/\sqrt{n}\)</span>, proto
+u velmi malých výběrů test odlehlou hodnotu odhalí jen obtížně.</p>
+<p>Předpoklady a slabá místa:</p>
+<ul>
+<li><strong>Normalita.</strong> Test předpokládá, že výběr bez odlehlé hodnoty pochází z normálního
+  rozdělení. U zešikmených dat označí jako odlehlé hodnoty z dlouhého chvostu, které
+  chybou nejsou (data Breast Cancer ve fázi 4).</li>
+<li><strong>Opakování.</strong> Po vyřazení hodnoty se test často opakuje na zbytku výběru. Hladina
+  <span class="arithmatex">\(\alpha\)</span> pak platí pro každý krok zvlášť, ne pro celý postup.</li>
+<li><strong>Maskování.</strong> Dvě blízké odlehlé hodnoty zvětší <span class="arithmatex">\(s\)</span> natolik, že test nezamítne ani
+  jednu. Pro výběr 10,0; 10,2; 9,8; 10,1; 9,9; 10,0; 10,3; 9,7; 15,0; 15,0 vyjde
+  <span class="arithmatex">\(G = 1{,}891 &lt; G_{\mathrm{krit}} = 2{,}290\)</span> (<span class="arithmatex">\(n = 10\)</span>, <span class="arithmatex">\(\alpha = 0{,}05\)</span>) a test
+  nezamítá, přestože obě hodnoty 15,0 jsou zjevně mimo. Zobecněný ESD test (rozšiřující
+  úkol R1) obě odhalí.</li>
+</ul>
+<h3 id="54-q-q-graf">5.4 Q-Q graf<a class="headerlink" href="#54-q-q-graf" title="Permanent link">&para;</a></h3>
+<p>Normální Q-Q graf vynáší seřazený výběr <span class="arithmatex">\(x_{(1)} \le \dots \le x_{(n)}\)</span> proti
+teoretickým kvantilům <span class="arithmatex">\(z_i = \Phi^{-1}(m_i)\)</span> rozdělení N(0; 1). Polohy <span class="arithmatex">\(m_i\)</span> podle
+Fillibena (stejně jako <code>scipy.stats.probplot</code>) jsou</p>
+<div class="arithmatex">\[m_n = 0{,}5^{1/n}, \qquad m_1 = 1 - m_n, \qquad m_i = \frac{i - 0{,}3175}{n + 0{,}365} \quad (i = 2, \dots, n - 1).\]</div>
+<p>Pochází-li výběr z normálního rozdělení <span class="arithmatex">\(N(\mu; \sigma^2)\)</span>, leží body přibližně na
+přímce <span class="arithmatex">\(x = \mu + \sigma z\)</span> (graf vykresluje přímku <span class="arithmatex">\(\bar x + s\,z\)</span>). Prohnutí do tvaru
+U znamená zešikmení doprava, body pod přímkou vlevo a nad přímkou vpravo těžší chvosty,
+jednotlivé body daleko od přímky na koncích odlehlé hodnoty. Q-Q graf ukazuje, <em>jak</em> se
+data od normality liší; test normality jen to, zda odchylku lze přisoudit náhodě.</p>
+<h3 id="55-testy-normality-a-formulace-závěru">5.5 Testy normality a formulace závěru<a class="headerlink" href="#55-testy-normality-a-formulace-závěru" title="Permanent link">&para;</a></h3>
+<p>Testy normality ověřují <span class="arithmatex">\(H_0\)</span>: výběr pochází z normálního rozdělení (s neznámou
+střední hodnotou a rozptylem), proti <span class="arithmatex">\(H_1\)</span>: nepochází. Cvičení používá tři testy, které
+odhad parametrů z dat zohledňují:</p>
+<ul>
+<li><strong>Shapirův–Wilkův test</strong> (<code>scipy.stats.shapiro</code>): porovnává seřazený výběr
+  s očekávanými pořadovými statistikami normálního rozdělení; má obecně vysokou sílu.</li>
+<li><strong>Lillieforsův test</strong> (<code>statsmodels.stats.diagnostic.lilliefors</code>): Kolmogorovova–
+  Smirnovova statistika <span class="arithmatex">\(D = \max \lvert F_n(x) - \Phi((x - \bar x)/s) \rvert\)</span>
+  s kritickými hodnotami pro parametry odhadnuté z výběru. p-hodnota se interpoluje
+  z tabulky v rozsahu 0,001 až 0,99; mimo něj pipeline vypíše mez tabulky.</li>
+<li><strong>Andersonův–Darlingův test</strong> (<code>scipy.stats.anderson(x, dist="norm",
+  method="interpolate")</code>): vážená vzdálenost distribučních funkcí, citlivější na chvosty.
+  p-hodnota se interpoluje z tabulky kritických hodnot v rozsahu 0,01 až 0,15.</li>
+</ul>
+<p>Formulace závěru: při <span class="arithmatex">\(p \le \alpha\)</span> „normalitu zamítáme“, při <span class="arithmatex">\(p &gt; \alpha\)</span> „normalitu
+nelze zamítnout“. Nezamítnutí neznamená, že data normální jsou: u malého výběru má test
+malou sílu a nezamítne ani zřetelnou odchylku (fáze 8). U velkého výběru naopak zamítne
+i odchylku, která pro další postup nevadí. Závěr testu se proto vždy čte spolu
+s Q-Q grafem.</p>
+<h3 id="56-proč-ne-kolmogorovůvsmirnovův-test-s-odhadnutými-parametry">5.6 Proč ne Kolmogorovův–Smirnovův test s odhadnutými parametry<a class="headerlink" href="#56-proč-ne-kolmogorovůvsmirnovův-test-s-odhadnutými-parametry" title="Permanent link">&para;</a></h3>
+<p>Kolmogorovův–Smirnovův test (<code>scipy.stats.kstest</code>) porovnává výběr s <strong>předem zadaným</strong>
+rozdělením. Dosadí-li se do něj průměr a směrodatná odchylka spočítané z téhož výběru,
+rozdělení se k datům přizpůsobí a statistika <span class="arithmatex">\(D\)</span> vychází menší, než odpovídá tabulce.
+Test pak zamítá normální data mnohem méně často, než udává hladina <span class="arithmatex">\(\alpha\)</span>, a ztrácí
+sílu. Správnou verzí s odhadnutými parametry je Lillieforsův test (sekce 5.5); simulace
+ve fázi 8 s <code>simulation.test: ks_estimated</code> ukáže skutečnou hladinu nesprávného
+použití. Test dobré shody <span class="arithmatex">\(\chi^2\)</span> s třídami histogramu se v tomto cvičení nepoužívá:
+výsledek závisí na volbě tříd a test dobré shody patří do cvičení 8.</p>
+<h3 id="57-co-s-nalezenou-odlehlou-hodnotou-winsorizace">5.7 Co s nalezenou odlehlou hodnotou: winsorizace<a class="headerlink" href="#57-co-s-nalezenou-odlehlou-hodnotou-winsorizace" title="Permanent link">&para;</a></h3>
+<p>O dalším postupu rozhoduje původ hodnoty, ne pravidlo ani test, které ji označily:</p>
+<ul>
+<li><strong>Chyba zápisu nebo měření</strong> (záměna číslic, pozdě zastavené stopky, nechycené
+  pravítko zapsané jako 30 cm) se opraví nebo vyřadí podle protokolu čištění dat ze
+  cvičení 1: opraví se, je-li správná hodnota doložená (původní záznam), jinak se
+  vyřadí. Oprava i vyřazení se zapíší do protokolu.</li>
+<li><strong>Skutečná hodnota</strong> (pomalý běžec, velké jádro buňky) v datech zůstává. Aby výsledek
+  neurčovalo jen několik krajních hodnot, použijí se robustní míry (medián, useknutý
+  průměr, MAD), transformace (sekce 5.8), nebo winsorizace.</li>
+<li><strong>Původ hodnoty nelze zjistit:</strong> postupuje se jako u skutečné hodnoty a výsledky se
+  uvedou s hodnotou i bez ní.</li>
+</ul>
+<p><strong>Winsorizace</strong> s počtem <span class="arithmatex">\(m\)</span> nahradí <span class="arithmatex">\(m\)</span> nejmenších hodnot hodnotou <span class="arithmatex">\(x_{(m+1)}\)</span>
+a <span class="arithmatex">\(m\)</span> největších hodnotou <span class="arithmatex">\(x_{(n-m)}\)</span>, kde <span class="arithmatex">\(x_{(1)} \le \dots \le x_{(n)}\)</span> je seřazený
+výběr:</p>
+<div class="arithmatex">\[w_i = \min\bigl(\max(x_i,\ x_{(m+1)}),\ x_{(n-m)}\bigr), \qquad i = 1, \dots, n, \qquad 0 \le m,\ 2m &lt; n.\]</div>
+<p>Rozsah výběru zůstává <span class="arithmatex">\(n\)</span>. Useknutí (useknutý průměr ze cvičení 1, rozšiřující úkol R1)
+naopak <span class="arithmatex">\(m\)</span> hodnot z každé strany vynechá a průměruje zbylých <span class="arithmatex">\(n - 2m\)</span>. Winsorizovaný
+průměr a winsorizovaný rozptyl jsou průměr a výběrový rozptyl winsorizovaných hodnot:</p>
+<div class="arithmatex">\[\bar x_w = \frac{1}{n} \sum_{i=1}^{n} w_i, \qquad s_w^2 = \frac{1}{n - 1} \sum_{i=1}^{n} (w_i - \bar x_w)^2.\]</div>
+<p>Počet <span class="arithmatex">\(m\)</span> se často zadává podílem <span class="arithmatex">\(\gamma\)</span> z každé strany, <span class="arithmatex">\(m = \lfloor \gamma n \rfloor\)</span>,
+stejně jako u useknutého průměru (<code>winsorize.proportion</code> v <code>config.yaml</code>). Funkce
+<code>scipy.stats.mstats.winsorize(x, limits=γ)</code> počítá počet jako <code>int(γ * n)</code> v plovoucí
+čárce: pro <span class="arithmatex">\(\gamma = 0{,}29\)</span> a <span class="arithmatex">\(n = 100\)</span> je součin 28,999… a nahradí se 28 hodnot
+místo 29. S volbou <code>inclusive=(False, False)</code> se součin zaokrouhluje k nejbližšímu
+celému číslu (pro <span class="arithmatex">\(0{,}05 \cdot 30 = 1{,}5\)</span> dá 2), což <span class="arithmatex">\(\lfloor \gamma n \rfloor\)</span> také
+není. Funkce <code>outliers.winsorize</code> proto dostává přímo počet <span class="arithmatex">\(m\)</span>.</p>
+<p>Vlastnosti a omezení:</p>
+<ul>
+<li>Krajní hodnoty ovlivní průměr a směrodatnou odchylku méně. Platí <span class="arithmatex">\(s_w \le s\)</span>: výběrový
+  rozptyl lze zapsat jen pomocí rozdílů dvojic hodnot,
+  <span class="arithmatex">\(s^2 = \frac{1}{n(n-1)} \sum_{i&lt;j} (x_i - x_j)^2\)</span>, a winsorizace žádný z rozdílů
+  <span class="arithmatex">\(\lvert x_i - x_j \rvert\)</span> nezvětší.</li>
+<li><span class="arithmatex">\(s_w^2\)</span> podhodnocuje rozptyl populace <span class="arithmatex">\(\sigma^2\)</span> i u dat bez odlehlých hodnot. Pro
+  výběry rozsahu <span class="arithmatex">\(n = 20\)</span> z normálního rozdělení je střední hodnota <span class="arithmatex">\(s_w^2\)</span> přibližně
+  <span class="arithmatex">\(0{,}83\,\sigma^2\)</span> při <span class="arithmatex">\(m = 1\)</span> a <span class="arithmatex">\(0{,}67\,\sigma^2\)</span> při <span class="arithmatex">\(m = 2\)</span> (simulace).</li>
+<li>Jednovýběrový t-test (cvičení 4) s <span class="arithmatex">\(\bar x_w\)</span> a <span class="arithmatex">\(s_w\)</span> místo <span class="arithmatex">\(\bar x\)</span> a <span class="arithmatex">\(s\)</span> nedrží
+  hladinu: na týchž výběrech zamítá pravdivou <span class="arithmatex">\(H_0\colon \mu = \mu_0\)</span> na hladině
+  <span class="arithmatex">\(0{,}05\)</span> v 7–8 % případů při <span class="arithmatex">\(m = 1\)</span> a v 11–12 % při <span class="arithmatex">\(m = 2\)</span>. Upravený
+  postup (Yuenův test s useknutým průměrem a winsorizovaným rozptylem, ve <code>scipy</code> pro dva
+  výběry <code>scipy.stats.ttest_ind(x, y, trim=…)</code>) se v předmětu neprobírá.</li>
+<li>Winsorizace je zásah do dat. O ní i o počtu <span class="arithmatex">\(m\)</span> se rozhoduje předem, ne podle toho,
+  kolik hodnot pravidlo označilo nebo jak vyjde test, a obojí se zapíše do protokolu.
+  Výsledky se uvádějí spolu s výsledky původních dat (průměr, <span class="arithmatex">\(s\)</span>, medián).</li>
+<li>Winsorizace neopraví chybu zápisu: chybná hodnota se jen nahradí hodnotou <span class="arithmatex">\(x_{(n-m)}\)</span>,
+  která správná být nemusí.</li>
+</ul>
+<h3 id="58-transformace-logaritmus-a-box-cox">5.8 Transformace: logaritmus a Box-Cox<a class="headerlink" href="#58-transformace-logaritmus-a-box-cox" title="Permanent link">&para;</a></h3>
+<p>U dat zešikmených doprava (časy, plochy, koncentrace) se rozdělení často přiblíží
+normálnímu po logaritmování. Box-Coxova transformace kladných dat zobecňuje logaritmus
+parametrem <span class="arithmatex">\(\lambda\)</span>:</p>
+<div class="arithmatex">\[y = \frac{x^\lambda - 1}{\lambda} \quad (\lambda \ne 0), \qquad y = \ln x \quad (\lambda = 0).\]</div>
+<p>Hodnota <span class="arithmatex">\(\lambda = 1\)</span> data jen posune, <span class="arithmatex">\(\lambda = 0{,}5\)</span> odpovídá odmocnině
+a <span class="arithmatex">\(\lambda = 0\)</span> logaritmu. Parametr se volí tak, aby transformovaná data měla největší
+věrohodnost za předpokladu normálního rozdělení. Logaritmická věrohodnostní funkce je</p>
+<div class="arithmatex">\[\ell(\lambda) = -\frac{n}{2} \ln \hat\sigma^2(\lambda) + (\lambda - 1) \sum_{i=1}^{n} \ln x_i,\]</div>
+<p>kde <span class="arithmatex">\(\hat\sigma^2(\lambda)\)</span> je rozptyl transformovaných dat s dělitelem <span class="arithmatex">\(n\)</span>. Druhý člen
+vyrovnává změnu měřítka, kterou transformace způsobí. Maximum hledá předvyplněná funkce
+<code>boxcox_lambda</code> numericky (<code>scipy.optimize.minimize_scalar</code>) a pipeline výsledek porovná
+s <code>scipy.stats.boxcox</code>. Numerické hledání najde <span class="arithmatex">\(\lambda\)</span> jen s konečnou přesností:
+u malých výběrů je <span class="arithmatex">\(\ell(\lambda)\)</span> kolem maxima plochá a dvě metody se liší řádově
+o <span class="arithmatex">\(10^{-5}\)</span>, proto je práh <code>diagnostics.lambda_atol</code> <span class="arithmatex">\(10^{-4}\)</span>.</p>
+<p>Nevýhody nelineární transformace:</p>
+<ul>
+<li>výsledky (průměr, interval spolehlivosti) platí pro transformovanou veličinu; zpětná
+  transformace průměru logaritmů není průměr původních dat, ale geometrický průměr;</li>
+<li>odhad <span class="arithmatex">\(\lambda\)</span> z týchž dat je další krok analýzy; hodnota jako <span class="arithmatex">\(-0{,}21\)</span> se těžko
+  vykládá, proto se často volí blízká „kulatá“ hodnota (logaritmus, odmocnina);</li>
+<li>transformace neopraví hrubou chybu měření: chybnou hodnotu je třeba nejdřív opravit
+  nebo vyřadit podle jejího původu (sekce 5.7).</li>
+</ul>
+<h3 id="59-simulace-hladina-a-síla-testu-normality">5.9 Simulace: hladina a síla testu normality<a class="headerlink" href="#59-simulace-hladina-a-síla-testu-normality" title="Permanent link">&para;</a></h3>
+<p>Podíl zamítnutí testu z <span class="arithmatex">\(N\)</span> simulovaných výběrů odhaduje pravděpodobnost zamítnutí.
+Pocházejí-li výběry z normálního rozdělení, je to skutečná hladina testu a má vyjít
+blízko <span class="arithmatex">\(\alpha\)</span>; pocházejí-li z jiného rozdělení, je to síla testu proti tomuto
+rozdělení. Odhad podílu <span class="arithmatex">\(r\)</span> má Monte Carlo chybu <span class="arithmatex">\(\sqrt{r(1 - r)/N}\)</span>. Simulace ve fázi 8
+ukazuje, že síla testu normality roste s rozsahem výběru: proti rozdělení <span class="arithmatex">\(t(5)\)</span>, které
+je symetrické a od normálního se liší jen těžšími chvosty, zamítá Shapirův–Wilkův test
+při <span class="arithmatex">\(n = 10\)</span> přibližně jeden výběr z deseti a při <span class="arithmatex">\(n = 300\)</span> více než devět z deseti.</p>
+<h2 id="měření">Měření<a class="headerlink" href="#měření" title="Permanent link">&para;</a></h2>
+<p>Ke cvičení patří měření časů sprintu na 30 m na praktické výuce v týdnu před cvičením;
+naměřené hodnoty přinesete zapsané v šabloně CSV. Sprint ve třídě změřit nelze, proto
+je náhradním měřením na hodině reakční doba padajícím pravítkem (jiná veličina, vlastní
+šablona CSV). Pravítko se na hodině měří i tehdy, když data sprintu jsou: převod dráhy
+na čas je samostatná fáze pipeline. Obecné zásady (souhlas měřené osoby, anonymizace,
+kvalita a zápis dat) uvádí stránka webu předmětu <em>Praktická měření v průběhu semestru</em>.</p>
+<p>Měří se jen osoby, které s měřením souhlasí. Do souboru se zapisuje jen pořadové číslo
+měření, žádná jména ani jiné údaje, podle kterých lze osobu určit. Naměřená data se
+nenahrávají do repozitáře ani jinam.</p>
+<h3 id="sprint-na-30-m-ruční-časomíra">Sprint na 30 m (ruční časomíra)<a class="headerlink" href="#sprint-na-30-m-ruční-časomíra" title="Permanent link">&para;</a></h3>
+<p><strong>Otázka a hypotézy (předem).</strong> Otázky zní: „Obsahují ručně měřené časy hrubé chyby?“
+a „Lze rozdělení časů považovat za normální?“. Před měřením se zapíše hladina
+<span class="arithmatex">\(\alpha = 0{,}05\)</span> a směr Grubbsova testu: chyba ruční časomíry může čas prodloužit
+(pozdě zastavené stopky) i zkrátit (pozdě spuštěné stopky), proto oboustranně
+(<span class="arithmatex">\(H_0\)</span>: výběr nemá odlehlou hodnotu). Pro testy normality <span class="arithmatex">\(H_0\)</span>: časy pocházejí
+z normálního rozdělení.</p>
+<p><strong>Měření na praxi.</strong> Sprint na 30 m celé skupiny (zpravidla 15–30 osob) na dráze nebo
+v tělocvičně.</p>
+<ul>
+<li>Pomůcky: pásmo (vyznačení 30 m), ruční stopky nebo stopky v mobilním telefonu, startovní
+  a cílová čára.</li>
+<li>Start z vysokého postavení na povel; časoměřič stojí v cíli v úrovni cílové čáry,
+  spouští stopky na povel nebo na mávnutí startéra a zastavuje je, když trup běžce
+  protne cílovou čáru. Čas se zapisuje s rozlišením 0,01 s.</li>
+<li>Každá osoba přispívá jedním časem (pozorování musí být nezávislá); předem se určí, zda
+  se zapisuje první platný pokus. Neplatný pokus (pád, předčasný start) se opakuje.</li>
+<li>K datům si poznamenejte povrch, obuv, vítr a to, kdo měřil (jeden časoměřič pro
+  všechny, nebo více).</li>
+</ul>
+<p><strong>Náhradní měření na hodině (10 minut).</strong> Reakční doba padajícím pravítkem (podsekce
+<em>Padající pravítko</em>); data sprintu nahradí jako hlavní výběr volbou
+<code>data.board: ruler</code> v <code>config.yaml</code>.</p>
+<p><strong>Jednotky a očekávaný rozsah.</strong> Sekundy, dvě desetinná místa. Čas pod 3,5 s nebo nad
+8 s před zápisem ověřte (chyba ve stopkách, záměna číslic).</p>
+<p><strong>Zdroje chyb.</strong> Reakce časoměřiče při spuštění a zastavení stopek, různí časoměřiči,
+zapomenuté nebo dvakrát stisknuté stopky, chybný zápis (záměna číslic), nestejný povel
+ke startu. Hrubé chyby se projeví jako odlehlé hodnoty. Časy bývají zešikmené doprava:
+rychlejší běžci jsou si blízko, pomalejších je málo, ale mohou být výrazně pomalejší.</p>
+<p><strong>Alternativní způsoby měření.</strong> Video z mobilního telefonu v úrovni cílové čáry
+(čas se odečte ze snímků, rozlišení podle snímkové frekvence), aplikace pro měření
+sprintu, fotobuňky, jsou-li k dispozici. Měří-li více časoměřičů tentýž běh, lze
+porovnat jejich časy (cvičení 3 a 11).</p>
+<p><strong>Zápis:</strong> <code>data/measurement_sprint_template.csv</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Sloupec</th>
+<th>Obsah</th>
+<th>Jednotka</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>measurement_id</code></td>
+<td>pořadové číslo měření (žádné jméno)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>time_s</code></td>
+<td>čas sprintu na 30 m</td>
+<td>s</td>
+</tr>
+</tbody>
+</table>
+<h3 id="padající-pravítko-reakční-doba">Padající pravítko (reakční doba)<a class="headerlink" href="#padající-pravítko-reakční-doba" title="Permanent link">&para;</a></h3>
+<p><strong>Otázka a hypotézy (předem).</strong> Otázka zní „Jaká je reakční doba dobrovolníka a je
+některý pokus podezřelý?“. Před měřením se zapíše <span class="arithmatex">\(\alpha = 0{,}05\)</span> a oboustranný
+Grubbsův test (předvídání puštění dobu zkrátí, nepozornost prodlouží).</p>
+<p><strong>Měření na praxi.</strong> Měří se na hodině; na praxi se toto měření nedělá.</p>
+<p><strong>Náhradní měření na hodině (10 minut).</strong> Jeden dobrovolník, 10 pokusů.</p>
+<ul>
+<li>Pomůcky: pravítko 30 cm (nebo 50 cm) s centimetrovou stupnicí.</li>
+<li>Měřič drží pravítko svisle za horní konec, nula je dole na úrovni palce a ukazováčku
+  dobrovolníka; prsty dobrovolníka jsou rozevřené asi 2 cm a pravítka se nedotýkají.</li>
+<li>Měřič bez ohlášení pravítko pustí, dobrovolník ho co nejrychleji chytí. Odečte se
+  dráha pádu <span class="arithmatex">\(d\)</span> u horní hrany palce s rozlišením 0,5 cm.</li>
+<li>Pokusy v nepravidelných intervalech; měřič nepouští pravítko v pravidelném rytmu.</li>
+<li>Nechycené pravítko se zapíše jako chybějící hodnota (prázdná buňka), ne jako 30 cm.</li>
+</ul>
+<p>Pravítko padá volným pádem, za dobu <span class="arithmatex">\(t\)</span> urazí dráhu <span class="arithmatex">\(d = g t^2/2\)</span>. Reakční doba je</p>
+<div class="arithmatex">\[t = \sqrt{\frac{2d}{g}}, \qquad g = 9{,}81\ \mathrm{m/s^2},\ d\ \text{v metrech}.\]</div>
+<p>Převod je nelineární (odmocnina): rozdělení časů má jiný tvar než rozdělení drah a doba
+z průměrné dráhy není průměrná doba. Převádí se proto každý pokus zvlášť.</p>
+<p><strong>Jednotky a očekávaný rozsah.</strong> Dráha v centimetrech s rozlišením 0,5 cm, od 0 do
+délky pravítka; reakční doby bývají kolem 0,2 s. Dráhu pod 5 cm před zápisem ověřte
+(předvídání puštění).</p>
+<p><strong>Zdroje chyb.</strong> Předvídání okamžiku puštění (nepravidelné intervaly), odečet stupnice,
+únava a učení během pokusů, nechycené pokusy, poloha prstů na začátku.</p>
+<p><strong>Alternativní způsoby měření.</strong> Reakční test na počítači nebo v mobilní aplikaci
+(reakce na změnu barvy obrazovky); výsledek je v milisekundách a zahrnuje zpoždění
+zařízení.</p>
+<p><strong>Zápis:</strong> <code>data/measurement_ruler_template.csv</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Sloupec</th>
+<th>Obsah</th>
+<th>Jednotka</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>measurement_id</code></td>
+<td>pořadové číslo dobrovolníka (žádné jméno)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>trial</code></td>
+<td>pořadí pokusu</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>drop_cm</code></td>
+<td>dráha pádu pravítka; prázdná buňka = nechyceno</td>
+<td>cm</td>
+</tr>
+</tbody>
+</table>
+<h3 id="zápis-do-pythonu">Zápis do Pythonu<a class="headerlink" href="#zápis-do-pythonu" title="Permanent link">&para;</a></h3>
+<p>Zkopírujte šablony do adresáře <code>data\own\</code> pod názvy <code>measurement_sprint.csv</code>
+a <code>measurement_ruler.csv</code> a doplňte hodnoty (jeden řádek na měření):</p>
+<div class="highlight"><pre><span></span><code><span class="nb">New-Item</span> <span class="n">-ItemType</span> <span class="n">Directory</span> <span class="n">-Force</span> <span class="n">data</span><span class="p">\</span><span class="n">own</span>
+<span class="nb">Copy-Item</span> <span class="n">data</span><span class="p">\</span><span class="n">measurement_sprint_template</span><span class="p">.</span><span class="n">csv</span> <span class="n">data</span><span class="p">\</span><span class="n">own</span><span class="p">\</span><span class="n">measurement_sprint</span><span class="p">.</span><span class="n">csv</span>
+<span class="nb">Copy-Item</span> <span class="n">data</span><span class="p">\</span><span class="n">measurement_ruler_template</span><span class="p">.</span><span class="n">csv</span> <span class="n">data</span><span class="p">\</span><span class="n">own</span><span class="p">\</span><span class="n">measurement_ruler</span><span class="p">.</span><span class="n">csv</span>
+</code></pre></div>
+<p>V <code>config.yaml</code> nastavte <code>data.source: board</code> a <code>data.board: sprint</code> (časy sprintu jsou
+hlavním výběrem fází 3–6), nebo <code>data.board: ruler</code> (hlavním výběrem jsou reakční doby
+z fáze 2). Pravítko zpracuje fáze 2 vždy. Dokud soubor v <code>data\own\</code> neexistuje,
+pipeline použije syntetickou ukázku a vypíše upozornění. Adresář <code>data\own\</code> je
+v <code>.gitignore</code>.</p>
+<p>Kontrola zpracování: bez vlastních souborů vypíše pipeline s <code>data.source: board</code> pro
+ukázku sprintu v prvním kroku Grubbsova testu <span class="arithmatex">\(G = 2{,}794\)</span> a <span class="arithmatex">\(G_{\mathrm{krit}} =
+2{,}708\)</span> a pro ukázku pravítka průměrnou reakční dobu 0,2043 s.</p>
+<h2 id="data">Data<a class="headerlink" href="#data" title="Permanent link">&para;</a></h2>
+<p><strong>Wisconsin Breast Cancer (Diagnostic)</strong> (<code>sklearn.datasets.load_breast_cancer</code>, balík
+<code>scikit-learn</code> 1.9.1, data jsou jeho součástí): 569 vzorků tkáně z punkce prsní léze
+tenkou jehlou, u každého 30 charakteristik buněčných jader spočítaných z digitalizovaného
+snímku (střední hodnota <code>mean …</code>, směrodatná chyba <code>… error</code> a nejhorší hodnota
+<code>worst …</code> deseti veličin) a diagnóza (zhoubný, nebo nezhoubný nález). Cvičení používá
+sloupec <code>mean area</code>, průměrnou plochu jader na snímku. Popis dat jednotky neuvádí; plocha
+je v jednotkách snímku, proto je výpis bez jednotky. Sloupec je výrazně zešikmený
+doprava, a proto vhodný pro pravidla, testy normality i transformace.</p>
+<ul>
+<li><strong>Citace</strong> (podle popisu dat v balíku): Street, W. N., Wolberg, W. H., Mangasarian,
+  O. L. (1993): Nuclear feature extraction for breast tumor diagnosis. <em>IS&amp;T/SPIE 1993
+  International Symposium on Electronic Imaging: Science and Technology</em>, sv. 1905,
+  s. 861–870.</li>
+<li><strong>Licence:</strong> CC BY 4.0 (UCI Machine Learning Repository, DOI 10.24432/C5DW2B). Data se
+  v tomto repozitáři nešíří, načítají se z nainstalovaného balíku <code>scikit-learn</code>.</li>
+</ul>
+<p>Data obsahují dvě skupiny pacientů (zhoubné a nezhoubné nálezy) s různou typickou
+plochou jader. Zešikmení celého souboru je zčásti důsledkem této směsi; diskutujte, co by
+se změnilo, kdyby se pravidla a testy počítaly pro každou skupinu zvlášť.</p>
+<table>
+<thead>
+<tr>
+<th>Soubor</th>
+<th>Obsah</th>
+<th>Původ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>data/measurement_sprint_example.csv</code></td>
+<td>20 syntetických časů sprintu (s)</td>
+<td><code>data/make_example.py</code>, seed 20261210, 4 s + lognormální složka, jedna záměrná chyba zápisu</td>
+</tr>
+<tr>
+<td><code>data/measurement_ruler_example.csv</code></td>
+<td>10 syntetických pokusů pravítka (cm), jeden nechycený</td>
+<td><code>data/make_example.py</code>, seed 20261210, reakční doby z N(0,19; 0,02²) s, dráha zaokrouhlená na 0,5 cm</td>
+</tr>
+<tr>
+<td><code>data/own/</code></td>
+<td>vlastní měření</td>
+<td>není v repozitáři</td>
+</tr>
+</tbody>
+</table>
+<h2 id="konfigurace-projektu">Konfigurace projektu<a class="headerlink" href="#konfigurace-projektu" title="Permanent link">&para;</a></h2>
+<p>Veškeré nastavení je v <code>config.yaml</code>; chcete-li vyzkoušet jinou variantu, měňte
+konfiguraci, ne kód. Relativní cesty se počítají od adresáře, ve kterém <code>config.yaml</code>
+leží.</p>
+<table>
+<thead>
+<tr>
+<th>Klíč</th>
+<th>Význam</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>seed</code></td>
+<td>seed generátoru <code>numpy.random.default_rng</code> pro fáze 7 a 8</td>
+</tr>
+<tr>
+<td><code>paths</code></td>
+<td>vlastní a ukázkové soubory obou měření, adresář grafů, soubor <code>.npz</code> pro kontrolu knihovny</td>
+</tr>
+<tr>
+<td><code>data</code></td>
+<td><code>source: public</code> (Breast Cancer, sloupec <code>variable</code>), nebo <code>board</code> (měření <code>board</code>: <code>sprint</code>, nebo <code>ruler</code>)</td>
+</tr>
+<tr>
+<td><code>ruler</code></td>
+<td>tíhové zrychlení <span class="arithmatex">\(g\)</span> pro převod dráhy pádu na čas</td>
+</tr>
+<tr>
+<td><code>outliers</code></td>
+<td>násobky <span class="arithmatex">\(k\)</span> pravidla x·σ, <code>ddof</code>, násobek pravidla IQR, konvence kvantilu</td>
+</tr>
+<tr>
+<td><code>grubbs</code></td>
+<td><span class="arithmatex">\(\alpha\)</span>, směr alternativy a největší počet opakování Grubbsova testu</td>
+</tr>
+<tr>
+<td><code>winsorize</code></td>
+<td>podíl <span class="arithmatex">\(\gamma\)</span> pro winsorizaci hlavního výběru ve fázi 4 (<span class="arithmatex">\(m = \lfloor \gamma n \rfloor\)</span> hodnot z každé strany)</td>
+</tr>
+<tr>
+<td><code>normality</code></td>
+<td><span class="arithmatex">\(\alpha\)</span> testů normality</td>
+</tr>
+<tr>
+<td><code>rules_simulation</code></td>
+<td>rozsah, střední hodnota a směrodatná odchylka normálních dat ve fázi 7</td>
+</tr>
+<tr>
+<td><code>simulation</code></td>
+<td>test normality, rozdělení, rozsahy výběru, počet replikací <span class="arithmatex">\(N\)</span> a <span class="arithmatex">\(\alpha\)</span> ve fázi 8</td>
+</tr>
+<tr>
+<td><code>diagnostics</code></td>
+<td>tolerance kontroly knihovny ve fázi 9; největší rozdíl <span class="arithmatex">\(\lambda\)</span> proti <code>scipy</code>; povolená odchylka simulace v násobcích Monte Carlo chyby</td>
+</tr>
+<tr>
+<td><code>plotting</code></td>
+<td>rozlišení a velikost grafů</td>
+</tr>
+</tbody>
+</table>
+<p>Konfiguraci načte <code>dataio/config_manager.py</code> do stromu typovaných dataclass:</p>
+<div class="highlight"><pre><span></span><code>ExperimentConfig
+├── seed: int
+├── paths: PathsConfig
+├── data: DataConfig
+├── ruler: RulerConfig
+├── outliers: OutliersConfig
+├── grubbs: GrubbsConfig
+├── winsorize: WinsorizeConfig
+├── normality: NormalityConfig
+├── rules_simulation: RulesSimulationConfig
+├── simulation: SimulationConfig
+├── diagnostics: DiagnosticsConfig
+└── plotting: PlottingConfig
+</code></pre></div>
+<p>K hodnotám se přistupuje přes atributy (<code>cfg.grubbs.alpha</code>), ne přes slovníkové klíče
+(<code>cfg["grubbs"]["alpha"]</code>): editor odhalí překlep v názvu atributu ihned, chybějící klíč
+slovníku by se projevil až za běhu. Neznámý nebo chybějící klíč, hodnota nesprávného
+typu a nepřípustná hodnota ukončí pipeline hláškou <code>[CHYBA KONFIGURACE] …</code> se jménem
+klíče.</p>
+<h2 id="pokyny-k-vypracování">Pokyny k vypracování<a class="headerlink" href="#pokyny-k-vypracování" title="Permanent link">&para;</a></h2>
+<h3 id="předpoklad-knihovna-spst-lib">Předpoklad: knihovna spst-lib<a class="headerlink" href="#předpoklad-knihovna-spst-lib" title="Permanent link">&para;</a></h3>
+<p>Funkce ze cvičení 1 přeneste do modulu <code>spst_lib\describe.py</code>. V šabloně má modul pět
+funkcí se stejnými názvy a parametry jako ve cvičení 1; kontrola vstupů je v nich hotová
+a místo výpočtu je blok, který vyvolá <code>NotImplementedError</code>.</p>
+<ol>
+<li>Otevřete svůj soubor <code>cviceni_01.py</code> ze cvičení 1 a <code>spst_lib\describe.py</code>.</li>
+<li>Pro každou funkci <code>mean</code>, <code>var</code>, <code>quantile</code>, <code>iqr</code> a <code>mad</code> zkopírujte výpočet ze
+   své funkce v <code>cviceni_01.py</code> na místo řádku <code>raise NotImplementedError(...)</code>
+   v <code>describe.py</code>. Kontrolu vstupů ani docstring nekopírujte, jsou hotové. Proměnná se
+   vstupem se v <code>describe.py</code> jmenuje <code>sample</code>.</li>
+<li>Volá-li vaše funkce jinou funkci ze cvičení 1 (např. <code>iqr</code> volá <code>quantile</code>), volání
+   ponechte: obě funkce jsou ve stejném modulu.</li>
+<li>Spusťte <code>python -m pytest -v -k Describe</code>: všech pět funkcí má skončit <code>XPASS</code>.
+   Spusťte <code>python cviceni_02.py</code>: fáze 9 má u <code>describe.*</code> hlásit shodu.</li>
+</ol>
+<p>Bez přenesených funkcí pipeline proběhne až do konce, ale fáze, které počítají průměr,
+rozptyl nebo kvantily (2, 3, 4 a 7), se přeskočí a fáze 9 vypíše funkce <code>describe.*</code>
+jako „není hotová“.</p>
+<h3 id="blok-1-spst_liboutlierspy-pravidla">Blok 1: <code>spst_lib/outliers.py</code>, pravidla<a class="headerlink" href="#blok-1-spst_liboutlierspy-pravidla" title="Permanent link">&para;</a></h3>
+<p><strong>Úkol 1 – funkce <code>sigma_fences</code>.</strong> Meze <span class="arithmatex">\(\bar x \pm k s\)</span> podle sekce 5.1; průměr
+funkcí <code>describe.mean</code>, rozptyl funkcí <code>describe.var</code> s parametrem <code>ddof</code>. Vraťte
+<code>Fences(low, high)</code>.</p>
+<p><strong>Úkol 2 – funkce <code>iqr_fences</code>.</strong> Meze <span class="arithmatex">\(Q_1 - k \cdot \mathrm{IQR}\)</span> a
+<span class="arithmatex">\(Q_3 + k \cdot \mathrm{IQR}\)</span> podle sekce 5.2; kvartily funkcí <code>describe.quantile</code> se
+zvolenou konvencí <code>method</code>.</p>
+<p>Po doplnění bloku 1 vypíše fáze 3 meze obou pravidel a počet hodnot za nimi a uloží
+histogram s mezemi do <code>graphs/outliers.png</code>.</p>
+<h3 id="blok-2-spst_liboutlierspy-grubbsův-test">Blok 2: <code>spst_lib/outliers.py</code>, Grubbsův test<a class="headerlink" href="#blok-2-spst_liboutlierspy-grubbsův-test" title="Permanent link">&para;</a></h3>
+<p><strong>Úkol 3 – funkce <code>grubbs_critical</code>.</strong> Kritická hodnota podle sekce 5.3; kvantil
+Studentova rozdělení je <code>stats.t.ppf(q, n - 2)</code>. Kontrola: pro <span class="arithmatex">\(n = 10\)</span>
+a <span class="arithmatex">\(\alpha = 0{,}05\)</span> oboustranně vyjde 2,290.</p>
+<p><strong>Úkol 4 – funkce <code>grubbs_test</code>.</strong> Statistika <span class="arithmatex">\(G\)</span> podle sekce 5.3 pro zvolený směr
+<code>alternative</code>; <code>index</code> je poloha podezřelé hodnoty ve výběru (<code>np.argmax</code>), <code>critical</code>
+z funkce <code>grubbs_critical</code>. Vraťte <code>GrubbsResult(statistic, critical, index)</code>.</p>
+<p>Fáze 4 opakuje test předvyplněnou funkcí <code>src.iterative_grubbs</code>, dokud zamítá.</p>
+<h3 id="blok-3-spst_liboutlierspy-q-q-graf">Blok 3: <code>spst_lib/outliers.py</code>, Q-Q graf<a class="headerlink" href="#blok-3-spst_liboutlierspy-q-q-graf" title="Permanent link">&para;</a></h3>
+<p><strong>Úkol 5 – funkce <code>qq_points</code>.</strong> Polohy <span class="arithmatex">\(m_i\)</span> podle sekce 5.4 a kvantily
+<code>stats.norm.ppf(m)</code>; vraťte <code>QQPoints(theoretical, ordered)</code> se seřazeným výběrem.
+Fáze 5 uloží Q-Q graf do <code>graphs/qq_plot.png</code> a vypíše tři testy normality.</p>
+<h3 id="blok-4-srcreactionpy">Blok 4: <code>src/reaction.py</code><a class="headerlink" href="#blok-4-srcreactionpy" title="Permanent link">&para;</a></h3>
+<p><strong>Úkol 6 – funkce <code>reaction_time</code>.</strong> Převod <span class="arithmatex">\(t = \sqrt{2d/g}\)</span> podle podsekce <em>Padající
+pravítko</em>; dráhu v centimetrech převeďte na metry. Fáze 2 vypíše reakční doby, průměrnou
+dobu a dobu z průměrné dráhy.</p>
+<h3 id="blok-5-srctransformpy">Blok 5: <code>src/transform.py</code><a class="headerlink" href="#blok-5-srctransformpy" title="Permanent link">&para;</a></h3>
+<p><strong>Úkol 7 – funkce <code>boxcox</code>.</strong> Transformace podle sekce 5.8 včetně případu
+<span class="arithmatex">\(\lambda = 0\)</span>.</p>
+<p><strong>Úkol 8 – funkce <code>boxcox_llf</code>.</strong> Logaritmická věrohodnost <span class="arithmatex">\(\ell(\lambda)\)</span> podle
+sekce 5.8; transformovaná data spočítejte funkcí <code>boxcox</code>, rozptyl s dělitelem <span class="arithmatex">\(n\)</span>.</p>
+<p>Fáze 6 najde <span class="arithmatex">\(\lambda\)</span>, porovná ho se <code>scipy.stats.boxcox</code> a vypíše šikmost a testy
+normality před transformací, po logaritmu a po Box-Coxově transformaci.</p>
+<h3 id="blok-6-srcrulespy-a-srcsimulationpy">Blok 6: <code>src/rules.py</code> a <code>src/simulation.py</code><a class="headerlink" href="#blok-6-srcrulespy-a-srcsimulationpy" title="Permanent link">&para;</a></h3>
+<p><strong>Úkol 9 – funkce <code>normal_outside_probability</code>.</strong> Podíl hodnot za mezemi pravidla
+u normálního rozdělení podle sekcí 5.1 a 5.2; distribuční funkce
+<code>stats.norm.cdf</code> (nebo doplněk <code>stats.norm.sf</code>), kvantil <code>stats.norm.ppf</code>. Fáze 7
+porovná počet hodnot za mezemi s očekáváním <span class="arithmatex">\(np \pm \sqrt{np(1-p)}\)</span>.</p>
+<p><strong>Úkol 10 – funkce <code>simulate_pvalues</code>.</strong> Pro každou z <code>repetitions</code> replikací
+vygenerujte výběr funkcí <code>draw_sample</code> (generátor <code>rng</code> dostáváte hotový) a uložte jeho
+p-hodnotu <code>test(x)</code>. Fáze 8 vypíše podíl zamítnutí pro každý rozsah výběru a uloží graf
+do <code>graphs/rejection_&lt;test&gt;_&lt;rozdělení&gt;.png</code>.</p>
+<h3 id="blok-7-spst_liboutlierspy-winsorizace">Blok 7: <code>spst_lib/outliers.py</code>, winsorizace<a class="headerlink" href="#blok-7-spst_liboutlierspy-winsorizace" title="Permanent link">&para;</a></h3>
+<p><strong>Úkol 11 – funkce <code>winsorize</code>.</strong> Winsorizace podle sekce 5.7: hodnoty menší než
+<span class="arithmatex">\(x_{(m+1)}\)</span> nahraďte hodnotou <span class="arithmatex">\(x_{(m+1)}\)</span> a hodnoty větší než <span class="arithmatex">\(x_{(n-m)}\)</span> hodnotou
+<span class="arithmatex">\(x_{(n-m)}\)</span>. Pořadí hodnot ve výběru zachovejte a vstupní pole neměňte. Při indexování
+od nuly je <span class="arithmatex">\(x_{(m+1)}\)</span> v seřazeném poli na indexu <code>m</code>. Kontrola: výběr 3, 9, 1, 5, 5,
+2, 7 s <span class="arithmatex">\(m = 2\)</span> dá 3, 5, 3, 5, 5, 3, 5.</p>
+<p>Fáze 4 po Grubbsově testu určí <span class="arithmatex">\(m = \lfloor \gamma n \rfloor\)</span> z podílu
+<code>winsorize.proportion</code>, vypíše meze náhrady a vedle sebe průměr, <span class="arithmatex">\(s\)</span> a medián původních
+dat, useknutý průměr a winsorizovaný průměr a <span class="arithmatex">\(s_w\)</span> (předvyplněný <code>src/robust.py</code>).</p>
+<p>Assert-hinty <code># assert  Ověřte, že …</code> u každé funkce odkomentujte a doplňte jako skutečný
+příkaz <code>assert</code>.</p>
+<h3 id="experimenty">Experimenty<a class="headerlink" href="#experimenty" title="Permanent link">&para;</a></h3>
+<p>Každý řádek je samostatná změna výchozího <code>config.yaml</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Změna v <code>config.yaml</code></th>
+<th>Co sledovat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>data.source: board</code></td>
+<td>sprint: pravidlo 2·s i 1,5·IQR označí jen hodnotu 6,63 s, Grubbsův test ji v prvním kroku vyřadí; testy normality zamítají, po Box-Coxově transformaci (<span class="arithmatex">\(\lambda = -5{,}888\)</span>) ne: transformace „skryla“ chybu zápisu</td>
+</tr>
+<tr>
+<td><code>data.source: board</code> (fáze 4, winsorizace)</td>
+<td>sprint, <span class="arithmatex">\(m = 1\)</span>: chybný čas 6,63 s se nahradí hodnotou 5,900 s; winsorizovaný průměr 5,106 s leží mezi průměrem 5,142 s a mediánem 4,950 s a <span class="arithmatex">\(s_w = 0{,}4417\)</span> s je menší než <span class="arithmatex">\(s = 0{,}5328\)</span> s. Chybu zápisu winsorizace neopraví, ta se opraví podle protokolu (sekce 5.7)</td>
+</tr>
+<tr>
+<td><code>data.source: board</code>, <code>data.board: ruler</code></td>
+<td>reakční doby: pravidlo 1,5·IQR označí nejkratší dobu 0,1778 s, Grubbsův test nezamítá (<span class="arithmatex">\(G = 1{,}967 &lt; 2{,}215\)</span>)</td>
+</tr>
+<tr>
+<td><code>data.variable: mean radius</code></td>
+<td>méně zešikmená veličina: Grubbsův test vyřadí jen jednu hodnotu, šikmost klesne z 0,9399 na 0,006239 po Box-Coxově transformaci</td>
+</tr>
+<tr>
+<td><code>grubbs.alternative: less</code></td>
+<td>podezřelé je minimum 143,5; test nezamítá (<span class="arithmatex">\(G = 1{,}453\)</span>): u dat zešikmených doprava jsou podezřelé jen velké hodnoty</td>
+</tr>
+<tr>
+<td><code>outliers.quantile_method: weibull</code></td>
+<td>jiné kvartily a meze IQR; na 10 000 hodnotách fáze 7 se počet za mezemi změní ze 75 na 74</td>
+</tr>
+<tr>
+<td><code>simulation.distribution: normal</code></td>
+<td>podíl zamítnutí blízko <span class="arithmatex">\(\alpha\)</span> pro všechna <span class="arithmatex">\(n\)</span>: skutečná hladina Shapirova–Wilkova testu</td>
+</tr>
+<tr>
+<td><code>simulation.distribution: normal</code>, <code>simulation.test: ks_estimated</code></td>
+<td>podíl zamítnutí 0 pro všechna <span class="arithmatex">\(n\)</span> místo 0,05: K-S test s odhadnutými parametry nedrží hladinu (sekce 5.6)</td>
+</tr>
+<tr>
+<td><code>simulation.test: lilliefors</code></td>
+<td>proti <span class="arithmatex">\(t(5)\)</span> má Lillieforsův test menší sílu než Shapirův–Wilkův (při <span class="arithmatex">\(n = 300\)</span> podíl 0,6780 místo 0,9280)</td>
+</tr>
+<tr>
+<td><code>simulation.distribution: lognormal</code></td>
+<td>zešikmené rozdělení: při <span class="arithmatex">\(n = 100\)</span> zamítá test téměř vždy (0,9990)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="rozšiřující-úkoly">Rozšiřující úkoly<a class="headerlink" href="#rozšiřující-úkoly" title="Permanent link">&para;</a></h3>
+<p>Nepovinné úkoly pro ty, kdo mají bloky 1–7 hotové. Funkce jsou v <code>src/extensions.py</code>;
+pipeline je nevolá, ověřují je testy třídy <code>TestExtensions</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="n">python</span> <span class="n">-m</span> <span class="n">pytest</span> <span class="n">-v</span> <span class="n">-k</span> <span class="n">Extensions</span>
+</code></pre></div>
+<p>Nedoplněný rozšiřující úkol skončí v testech jako <code>xfailed</code> a výsledek ostatních testů
+neovlivní; chybně doplněný skončí <code>FAILED</code>.</p>
+<p><strong>Úkol R1 – funkce <code>generalized_esd</code>.</strong> Zobecněný ESD test (Rosner) řeší maskování
+opakovaného Grubbsova testu. Zvolí se horní odhad počtu odlehlých hodnot <span class="arithmatex">\(r\)</span>; v kroku
+<span class="arithmatex">\(i = 1, \dots, r\)</span> se spočítá <span class="arithmatex">\(R_i = \max \lvert x_j - \bar x \rvert / s\)</span> na zbytku výběru
+a nejvzdálenější hodnota se vyřadí vždy, i když nezamítá. Kritická hodnota je</p>
+<div class="arithmatex">\[\lambda_i = \frac{(n - i)\, t}{\sqrt{(n - i - 1 + t^2)(n - i + 1)}}, \qquad t = t_{1 - p}(n - i - 1), \quad p = \frac{\alpha}{2(n - i + 1)}.\]</div>
+<p>Počet odlehlých hodnot je největší <span class="arithmatex">\(i\)</span>, pro které <span class="arithmatex">\(R_i &gt; \lambda_i\)</span> (předvyplněná funkce
+<code>esd_count</code>). Kontrola: pro výběr s maskováním ze sekce 5.3 a <span class="arithmatex">\(r = 3\)</span> vyjde
+<span class="arithmatex">\(R_2 = 2{,}650 &gt; \lambda_2 = 2{,}215\)</span>, test tedy najde obě hodnoty 15,0.</p>
+<p><strong>Úkol R2 – funkce <code>jarque_bera</code>.</strong> Jarqueův–Beraův test normality ze šikmosti
+<span class="arithmatex">\(S = m_3/m_2^{3/2}\)</span> a špičatosti <span class="arithmatex">\(K = m_4/m_2^2\)</span>, kde <span class="arithmatex">\(m_k\)</span> jsou centrální momenty
+s dělitelem <span class="arithmatex">\(n\)</span>:</p>
+<div class="arithmatex">\[JB = \frac{n}{6}\left(S^2 + \frac{(K - 3)^2}{4}\right), \qquad p = P\bigl(\chi^2(2) \ge JB\bigr).\]</div>
+<p>Rozdělení <span class="arithmatex">\(\chi^2(2)\)</span> je asymptotické; u malých výběrů je p-hodnota jen přibližná.
+Kontrola: výsledek se shoduje se <code>scipy.stats.jarque_bera</code>; pro <code>mean area</code> vyjde
+<span class="arithmatex">\(JB = 564{,}4\)</span>.</p>
+<p><strong>Úkol R3 – funkce <code>ks_statistic</code>.</strong> Kolmogorovova–Smirnovova statistika proti
+normálnímu rozdělení s odhadnutými parametry:
+<span class="arithmatex">\(D = \max_i \max\bigl(i/n - \Phi(z_{(i)}),\ \Phi(z_{(i)}) - (i - 1)/n\bigr)\)</span>, kde
+<span class="arithmatex">\(z_{(i)}\)</span> jsou seřazené hodnoty <span class="arithmatex">\((x_i - \bar x)/s\)</span>. Kontrola: statistika se shoduje se
+statistikou Lillieforsova testu; pro <code>mean area</code> vyjde <span class="arithmatex">\(D = 0{,}1560\)</span>. Rozdíl mezi
+testy není ve statistice, ale v rozdělení, ze kterého se počítá p-hodnota (sekce 5.6).</p>
+<h2 id="lokální-testování">Lokální testování<a class="headerlink" href="#lokální-testování" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="n">python</span> <span class="n">-m</span> <span class="n">pytest</span> <span class="n">-v</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Třída testů</th>
+<th>Co testuje</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TestConfig</code></td>
+<td>načtení <code>config.yaml</code>, odmítnutí neplatných hodnot a neplatného YAML se jménem klíče nebo souboru</td>
+</tr>
+<tr>
+<td><code>TestData</code></td>
+<td>šablony a ukázková data obou měření, chybějící pokus pravítka, náhrada vlastních dat ukázkou, data Breast Cancer</td>
+</tr>
+<tr>
+<td><code>TestCore</code></td>
+<td>kontroly vstupů v <code>spst_lib/core.py</code></td>
+</tr>
+<tr>
+<td><code>TestDescribe</code></td>
+<td>funkce přenesené ze cvičení 1 (předpoklad)</td>
+</tr>
+<tr>
+<td><code>TestOutliers</code></td>
+<td>meze pravidel, kritická hodnota a statistika Grubbsova testu, body Q-Q grafu, winsorizace (úkoly 1–5 a 11)</td>
+</tr>
+<tr>
+<td><code>TestReaction</code></td>
+<td>převod dráhy pádu na reakční dobu (úkol 6)</td>
+</tr>
+<tr>
+<td><code>TestGrubbsProcedure</code></td>
+<td>opakovaný Grubbsův test: maskování, data Breast Cancer, limit kroků</td>
+</tr>
+<tr>
+<td><code>TestRobust</code></td>
+<td>počet <span class="arithmatex">\(m\)</span> z podílu, srovnání měr polohy po winsorizaci (předvyplněný <code>src/robust.py</code> volá úkol 11)</td>
+</tr>
+<tr>
+<td><code>TestNormality</code></td>
+<td>slovní závěr testu normality, meze tabulek p-hodnot</td>
+</tr>
+<tr>
+<td><code>TestTransform</code></td>
+<td>Box-Coxova transformace, věrohodnost a <span class="arithmatex">\(\lambda\)</span> proti <code>scipy</code> (úkoly 7 a 8)</td>
+</tr>
+<tr>
+<td><code>TestRules</code></td>
+<td>podíl hodnot za mezemi pravidla u normálního rozdělení (úkol 9)</td>
+</tr>
+<tr>
+<td><code>TestSimulation</code></td>
+<td>hladina Shapirova–Wilkova testu, K-S test s odhadnutými parametry, generátor zvenku (úkol 10)</td>
+</tr>
+<tr>
+<td><code>TestExtensions</code></td>
+<td>rozšiřující úkoly R1–R3 (nepovinné)</td>
+</tr>
+<tr>
+<td><code>TestLibraryCheck</code></td>
+<td>kontrola knihovny (fáze 9): tolerance, stavy shoda, rozdíl, chyba a „není hotová“</td>
+</tr>
+<tr>
+<td><code>TestPipeline</code></td>
+<td>vstupní skript: všechny zdroje dat, nastavení z konfigurace, přeskočení přesně závislých fází při nedokončené funkci, stav generátoru, chybná data, chybná konfigurace</td>
+</tr>
+</tbody>
+</table>
+<p>Testy nedokončených úkolů a testy pipeline, které potřebují doplněné funkce, jsou
+označené <code>xfail</code>; po doplnění úkolů test projde (<code>XPASS</code>). <code>FAILED</code> znamená chybný
+výsledek. <code>ERROR</code> znamená, že se test nespustil, protože se nenačetl modul (např.
+syntaktická chyba ve zkopírovaném souboru; <code>python cviceni_02.py</code> ji vypíše jako
+<code>[CHYBA IMPORTU]</code> s číslem řádku). Funkce <code>describe.*</code> a <code>qq_points</code> se porovnávají
+s <code>numpy</code> a <code>scipy</code> (relativní tolerance <span class="arithmatex">\(10^{-12}\)</span>), meze pravidel, Grubbsův test
+a winsorizace s hodnotami v <code>test_data/reference_cv02.npz</code>. Kritické hodnoty Grubbsova
+testu jsou tam spočítané jinou cestou než vzorcem ze sekce 5.3 (kořen rovnice pro
+pravděpodobnost překročení, tolerance <span class="arithmatex">\(10^{-10}\)</span>). Simulace se posuzuje v násobcích
+Monte Carlo chyby. Spusťte také <code>python cviceni_02.py</code> a ověřte, že nevypíše žádnou
+hlášku <code>[NENI HOTOVO]</code> ani <code>[CHYBA …]</code>.</p>
+<p>Očekávané výsledky výchozí konfigurace (4 platné číslice, kritické hodnoty na
+3 desetinná místa), data Breast Cancer, sloupec <code>mean area</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Veličina</th>
+<th>Výsledek</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(n\)</span>, <span class="arithmatex">\(\bar x\)</span>, <span class="arithmatex">\(s\)</span></td>
+<td>569; 654,9; 351,9</td>
+</tr>
+<tr>
+<td>medián, IQR, MAD</td>
+<td>551,1; 362,4; 153,3</td>
+</tr>
+<tr>
+<td>meze <span class="arithmatex">\(\bar x \pm 2s\)</span>, počet za mezemi</td>
+<td>(−48,94; 1359), 23 hodnot</td>
+</tr>
+<tr>
+<td>meze <span class="arithmatex">\(\bar x \pm 3s\)</span>, počet za mezemi</td>
+<td>(−400,9; 1711), 8 hodnot</td>
+</tr>
+<tr>
+<td>meze 1,5·IQR, počet za mezemi</td>
+<td>(−123,3; 1326), 25 hodnot</td>
+</tr>
+<tr>
+<td>Grubbsův test, krok 1</td>
+<td><span class="arithmatex">\(G = 5{,}246 \ge G_{\mathrm{krit}} = 3{,}897\)</span>, hodnota 2501 se vyřadí</td>
+</tr>
+<tr>
+<td>Grubbsův test, konec</td>
+<td>kroky 1–4 vyřadí 2501, 2499, 2250, 2010; krok 5: <span class="arithmatex">\(G = 3{,}816 &lt; 3{,}895\)</span></td>
+</tr>
+<tr>
+<td>winsorizace (<span class="arithmatex">\(\gamma = 0{,}05\)</span>): <span class="arithmatex">\(m\)</span>, meze náhrady <span class="arithmatex">\(x_{(29)}\)</span> a <span class="arithmatex">\(x_{(541)}\)</span></td>
+<td>28; 273,9; 1311</td>
+</tr>
+<tr>
+<td>useknutý průměr (<span class="arithmatex">\(n - 2m = 513\)</span> hodnot), winsorizovaný průměr, <span class="arithmatex">\(s_w\)</span></td>
+<td>624,5; 641,1; 301,0</td>
+</tr>
+<tr>
+<td>Shapirův–Wilkův test, p</td>
+<td><span class="arithmatex">\(3{,}196 \cdot 10^{-22}\)</span> (Lilliefors <span class="arithmatex">\(p \le 0{,}001\)</span>, Anderson–Darling <span class="arithmatex">\(p \le 0{,}01\)</span>)</td>
+</tr>
+<tr>
+<td>šikmost: původní, <span class="arithmatex">\(\ln x\)</span>, Box-Cox</td>
+<td>1,641; 0,2842; 0,005076</td>
+</tr>
+<tr>
+<td>Box-Cox <span class="arithmatex">\(\lambda\)</span></td>
+<td>−0,2111</td>
+</tr>
+<tr>
+<td>Shapirův–Wilkův test po <span class="arithmatex">\(\ln x\)</span>, po Box-Coxově transformaci</td>
+<td><span class="arithmatex">\(p = 1{,}092 \cdot 10^{-4}\)</span>; <span class="arithmatex">\(p = 0{,}009341\)</span></td>
+</tr>
+<tr>
+<td>fáze 7: počet za mezemi 2s, 3s, 1,5·IQR</td>
+<td>442; 33; 75</td>
+</tr>
+<tr>
+<td>fáze 7: očekávání <span class="arithmatex">\(np \pm \sqrt{np(1-p)}\)</span></td>
+<td>455,0 ± 20,84; 27,00 ± 5,189; 69,77 ± 8,323</td>
+</tr>
+<tr>
+<td>fáze 8: podíl zamítnutí, <span class="arithmatex">\(t(5)\)</span>, <span class="arithmatex">\(n = 10\)</span>, 30, 100, 300</td>
+<td>0,1000; 0,2510; 0,5450; 0,9280</td>
+</tr>
+</tbody>
+</table>
+<p>Plocha jader je výrazně zešikmená doprava (šikmost 1,641) a všechny tři testy normalitu
+zamítají. Pravidla i Grubbsův test označí desítky velkých hodnot; nejde o chyby měření,
+ale o chvost zešikmeného rozdělení, na které Grubbsův test není určen (předpoklad
+normality). Winsorizovaný průměr 641,1 a useknutý průměr 624,5 leží mezi průměrem 654,9
+a mediánem 551,1. Logaritmus šikmost výrazně zmenší a Box-Coxova transformace ji téměř odstraní,
+testy však normalitu zamítají i potom: při <span class="arithmatex">\(n = 569\)</span> odhalí i malou odchylku od
+normálního rozdělení (sekce 5.5). Ve fázi 7 jsou počty 442, 33 a 75 v souladu s teoretickým
+očekáváním 455 ± 21, 27 ± 5 a 70 ± 8 (odchylka od očekávání je u všech menší než dvě
+směrodatné odchylky počtu). Původní verze cvičení s generátorem <code>np.random.seed(1)</code> a směrodatnou
+odchylkou s dělitelem <span class="arithmatex">\(n\)</span> našla 468 a 81 hodnot; s generátorem <code>default_rng</code> a týmž
+seedem se čísla liší, ale i čísla původní verze leží do dvou směrodatných odchylek od
+očekávání.</p>
+<h2 id="příklady-k-procvičení">Příklady k procvičení<a class="headerlink" href="#příklady-k-procvičení" title="Permanent link">&para;</a></h2>
+<p>K cvičení patří sada příkladů na papír a kalkulačku
+<a href="../../examples/ex02_outliers_normality/">Sada 2: Odlehlé hodnoty, normalita, transformace</a>
+(pravidla pro odlehlé hodnoty, Grubbsův test, převod reakční doby, čtení Q-Q grafu,
+formulace závěru testu normality, transformace, winsorizace).</p>
+<h2 id="zdroje">Zdroje<a class="headerlink" href="#zdroje" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Street, W. N., Wolberg, W. H., Mangasarian, O. L. (1993): Nuclear feature extraction
+  for breast tumor diagnosis. <em>IS&amp;T/SPIE 1993 International Symposium on Electronic
+  Imaging: Science and Technology</em>, sv. 1905, s. 861–870 (data Wisconsin Breast Cancer;
+  citace podle popisu dat v balíku <code>scikit-learn</code>).</li>
+<li>Breast Cancer Wisconsin (Diagnostic). UCI Machine Learning Repository,
+  DOI 10.24432/C5DW2B, licence CC BY 4.0 (stránka zdroje přečtena 8. 12. 2026).</li>
+<li>Pravidla pro odlehlé hodnoty na 10 000 hodnotách z N(50; 5²), Grubbsův test, testy
+  normality a Box-Coxova transformace vycházejí z materiálů cvičení SPST 2022/23;
+  převzaté výpočty jsou opravené (Lillieforsův test místo K-S testu s odhadnutými
+  parametry, formulace závěru testu normality, Grubbsův test s kritickou hodnotou).</li>
+<li>Metodika měření: materiály předmětu SPST.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Zkop\u00edrov\u00e1no do schr\u00e1nky", "clipboard.copy": "Kop\u00edrovat do schr\u00e1nky", "search.result.more.one": "1 dal\u0161\u00ed na t\u00e9to str\u00e1nce", "search.result.more.other": "# v\u00edce na t\u00e9to str\u00e1nce", "search.result.none": "Nenalezeny \u017e\u00e1dn\u00e9 dokumenty", "search.result.one": "Nalezen\u00fd dokument: 1", "search.result.other": "Nalezen\u00e9 dokumenty: #", "search.result.placeholder": "Pi\u0161te co se m\u00e1 vyhledat", "search.result.term.missing": "Chyb\u011bj\u00edc\u00ed", "select.version": "Vyberte verzi"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
