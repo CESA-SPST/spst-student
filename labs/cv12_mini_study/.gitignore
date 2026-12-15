@@ -1,0 +1,12 @@
+# Grafy a kostra zprávy z běhů pipeline (adresář graphs/ se drží souborem .gitkeep)
+graphs/*
+!graphs/.gitkeep
+
+# Data skupiny (vlastní téma) se nikam nenahrávají
+data/own/
+
+# Prostředí a cache
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/

@@ -1,0 +1,45 @@
+# Cvičení 11: Diagnostické testy a shoda metod. Výchozí nastavení počítá senzitivitu,
+# specificitu a prediktivní hodnoty testu „průměrný poloměr jader ≥ práh“ na datech
+# Wisconsin Breast Cancer, ROC křivku a AUC téhož znaku, Cohenovu kappu dvou hodnotitelů
+# a meze shody dvou metod měření tepu (Bland–Altman) porovnané s přijatelným rozdílem.
+# Senzitivitu a specificitu hodnotitele 1 proti měření pravítkem (data z tabule) počítá
+# data.source: board.
+# Vše nastavitelné je zde; chcete-li vyzkoušet jinou variantu, měňte tento soubor, ne kód.
+# Relativní cesty se počítají od adresáře, ve kterém leží tento soubor.
+
+paths:
+  rating_own_file: data/own/measurement_rating.csv          # hodnocení (git ho ignoruje)
+  rating_example_file: data/measurement_rating_example.csv  # syntetická ukázka stejného tvaru
+  methods_own_file: data/own/measurement_methods.csv        # dvě metody (git ho ignoruje)
+  methods_example_file: data/measurement_methods_example.csv   # syntetická ukázka
+  graphs_dir: graphs                          # adresář grafů
+  reference_file: test_data/reference_cv11.npz   # uložená čísla pro kontrolu knihovny
+
+data:                         # binární test pro senzitivitu a specificitu (fáze 2 a 3)
+  source: public              # public = znak ≥ práh (Wisconsin); board = hodnotitel 1 × pravítko
+
+diagnostic_test:              # spojitý znak, práh testu a prevalence (fáze 2–4)
+  feature: mean radius        # znak Wisconsin Breast Cancer (sloupec dat)
+  threshold: 14.0             # test pozitivní, když znak ≥ práh (jen data.source: public)
+  prevalences: [0.01, 0.05, 0.2, 0.5]   # prevalence pro tabulku PPV a NPV, každá v (0; 1)
+
+estimation:                   # intervaly spolehlivosti pro senzitivitu a specificitu (fáze 2)
+  confidence_level: 0.95      # spolehlivost 1 − α, interval (0; 1)
+  proportion_method: wilson   # interval pro podíl: normal (Waldův) | wilson
+
+agreement:                    # shoda dvou metod měření, Bland–Altman (fáze 6)
+  method_a: palpace           # metoda A (sloupec method_a); rozdíl d = A − B
+  method_b: oxymetr           # metoda B (sloupec method_b)
+  unit: tepy/min              # jednotka obou metod (u sprintu s)
+  coverage: 0.95              # podíl rozdílů mezi mezemi shody d̄ ± z·s, interval (0; 1)
+  alpha: 0.05                 # hladina testu nulové směrnice (proporcionální chyba)
+  max_difference: 5.0         # největší přijatelný rozdíl jednoho měření [unit], > 0;
+                              # volba předmětu: tep 5 tepů/min, sprint na 30 m 0.1 s
+
+diagnostics:                  # prahy kontrol, které pipeline vypisuje
+  check_rtol: 1.0e-9          # kontrola knihovny: největší povolený relativní rozdíl
+  check_atol: 1.0e-12         # kontrola knihovny: menší rozdíl je shoda (šum kolem nuly)
+
+plotting:
+  dpi: 120                    # rozlišení grafů [body na palec]
+  figsize: [8.0, 4.0]         # velikost grafů [palce]

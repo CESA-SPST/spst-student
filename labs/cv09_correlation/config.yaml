@@ -1,0 +1,51 @@
+# Cvičení 9: Korelace. Výchozí nastavení počítá korelaci délky a hloubky zobáku tučňáků
+# (Palmer Penguins, všechny druhy), korelaci v jednotlivých druzích (Simpsonův paradox)
+# a parciální korelaci při pevné hmotnosti; dále Anscombeho kvarteto a simulaci regrese
+# k průměru. Výpočet korelace na datech z měření: data.source: board (data.measurement).
+# Vše nastavitelné je zde; chcete-li vyzkoušet jinou variantu, měňte tento soubor, ne kód.
+# Relativní cesty se počítají od adresáře, ve kterém leží tento soubor.
+
+seed: 20270112                # seed generátoru numpy.random.default_rng (simulace)
+
+paths:
+  sprint_own_file: data/own/measurement_sprint.csv          # skok a sprint z praxe (git je ignoruje)
+  sprint_example_file: data/measurement_sprint_example.csv  # syntetická ukázka stejného tvaru
+  span_own_file: data/own/measurement_span.csv              # výška a rozpětí paží (git je ignoruje)
+  span_example_file: data/measurement_span_example.csv
+  graphs_dir: graphs                                        # adresář grafů
+  reference_file: test_data/reference_cv09.npz              # uložená čísla pro kontrolu knihovny
+
+data:
+  source: public              # public = Palmer Penguins níže; board = měření (data.measurement)
+  dataset: penguins           # palmerpenguins.load_penguins()
+  species: all                # Adelie | Chinstrap | Gentoo | all (všechny druhy)
+  x_variable: bill_length_mm  # proměnná x: bill_length_mm | bill_depth_mm | flipper_length_mm (mm) | body_mass_g (g)
+  y_variable: bill_depth_mm   # proměnná y (stejné možnosti)
+  control_variable: body_mass_g   # proměnná z parciální korelace (stejné možnosti)
+  measurement: sprint         # sprint (skok z místa × čas sprintu) | span (výška × rozpětí paží)
+
+correlation_test:             # t-test H0: ρ = 0 a interval spolehlivosti pro ρ (1 − α)
+  alpha: 0.05                 # hladina významnosti α, interval (0; 1)
+  public:
+    alternative: two-sided    # two-sided | less | greater; „souvisí délka a hloubka zobáku?“
+  board:
+    sprint:
+      alternative: less       # „mají osoby s delším skokem kratší čas sprintu?“ (ρ < 0)
+    span:
+      alternative: greater    # „mají vyšší osoby větší rozpětí paží?“ (ρ > 0)
+
+regression_to_mean:           # simulace dvou měření téže skupiny osob
+  n: 1000                     # počet osob
+  mean: 200.0                 # střední hodnota skutečných hodnot μ [cm] (skok z místa)
+  sd_true: 20.0               # směrodatná odchylka skutečných hodnot σ_T [cm]
+  sd_error: 10.0              # směrodatná odchylka chyby měření σ_e [cm]
+  top_fraction: 0.1           # podíl osob s nejlepším (a nejhorším) prvním měřením, (0; 0,5]
+
+diagnostics:                  # prahy kontrol, které pipeline vypisuje
+  check_rtol: 1.0e-9          # kontrola knihovny: největší povolený relativní rozdíl
+  check_atol: 1.0e-12         # kontrola knihovny: menší rozdíl se počítá jako shoda (šum kolem nuly)
+  mc_tolerance: 4.0           # povolená odchylka výsledku simulace v násobcích Monte Carlo chyby
+
+plotting:
+  dpi: 120                    # rozlišení grafů [body na palec]
+  figsize: [8.0, 4.0]         # velikost grafů [palce]

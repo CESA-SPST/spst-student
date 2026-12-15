@@ -1,0 +1,53 @@
+# Cvičení 8: Kategoriální data. Výchozí nastavení počítá χ² test dobré shody hodu kostkou,
+# χ² test nezávislosti druhu a ostrova tučňáků (Palmer Penguins), Fisherův test ruky × oka,
+# McNemarův test zásahů dominantní a nedominantní rukou, poměr rizik a šancí
+# a Mantelův–Haenszelův odhad (China smoking). Test nezávislosti na datech ruka × oko
+# z tabule: data.source: board.
+# Vše nastavitelné je zde; chcete-li vyzkoušet jinou variantu, měňte tento soubor, ne kód.
+# Relativní cesty se počítají od adresáře, ve kterém leží tento soubor.
+
+paths:
+  throw_own_file: data/own/measurement_throw.csv            # zásahy z praxe (git ho ignoruje)
+  throw_example_file: data/measurement_throw_example.csv    # syntetická ukázka stejného tvaru
+  laterality_own_file: data/own/measurement_laterality.csv  # ruka × oko (git ho ignoruje)
+  laterality_example_file: data/measurement_laterality_example.csv   # syntetická ukázka
+  graphs_dir: graphs                          # adresář grafů
+  reference_file: test_data/reference_cv08.npz   # uložená čísla pro kontrolu knihovny
+
+data:                         # tabulka pro χ² test nezávislosti (fáze 3)
+  source: public              # public = Palmer Penguins (row × column); board = ruka × oko (paths)
+  row: species                # species | island | sex: proměnná v řádcích
+  column: island              # species | island | sex: proměnná ve sloupcích (jiná než row)
+
+goodness_of_fit:              # χ² test dobré shody (fáze 2)
+  observed: [4, 18, 15, 11, 8, 17]   # četnosti stěn 1–6 ve 73 hodech kostkou (originál cvičení)
+  weights: [1, 1, 1, 1, 1, 1]        # relativní váhy kategorií při H0: p_i = w_i / součet vah
+  alpha: 0.05                 # hladina významnosti, interval (0; 1)
+
+independence:                 # χ² test nezávislosti a Fisherův test (fáze 3 a 4)
+  alpha: 0.05                 # hladina významnosti
+  correction: true            # Yatesova korekce χ² testu ve fázi 3, jen u tabulky 2 × 2 (board);
+                              # true jako scipy.stats.chi2_contingency, false jako výpočet na
+                              # tabuli; fáze 4 vypisuje obě varianty (README, sekce 5.3)
+
+throw:                        # měření zásahů terče (fáze 1 a 5; README, sekce Měření)
+  hit_radius_cm: 10.0         # poloměr R [cm]: zásah je hrot nejvýše R od středu terče;
+                              # použije se, když jsou v souboru vyplněné vzdálenosti
+
+mcnemar:                      # McNemarův test zásahů (fáze 5)
+  alpha: 0.05                 # hladina významnosti
+  exact: true                 # true = rozhoduje exaktní binomický test; false = χ² aproximace
+  correction: true            # korekce na spojitost u χ² aproximace (jako statsmodels)
+
+estimation:                   # intervaly spolehlivosti (fáze 5–7)
+  confidence_level: 0.95      # spolehlivost 1 − α, interval (0; 1)
+  proportion_method: wilson   # interval pro podíl: normal (Waldův) | wilson
+
+diagnostics:                  # prahy kontrol, které pipeline vypisuje
+  check_rtol: 1.0e-9          # kontrola knihovny: největší povolený relativní rozdíl
+  check_atol: 1.0e-12         # kontrola knihovny: menší rozdíl je shoda (šum kolem nuly)
+  min_expected: 5.0           # nejmenší očekávaná četnost, při které se χ² test použije
+
+plotting:
+  dpi: 120                    # rozlišení grafů [body na palec]
+  figsize: [8.0, 4.0]         # velikost grafů [palce]

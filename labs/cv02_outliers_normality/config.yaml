@@ -1,0 +1,65 @@
+# Cvičení 2: Odlehlé hodnoty, normalita, transformace. Výchozí nastavení zkoumá plochu
+# buněčných jader (mean area) z dat Wisconsin Breast Cancer (scikit-learn): pravidla
+# pro odlehlé hodnoty, Grubbsův test, winsorizace, Q-Q graf, testy normality
+# a transformace.
+# Výpočet na datech z tabule: data.source: board a data.board: sprint | ruler.
+# Vše nastavitelné je zde; chcete-li vyzkoušet jinou variantu, měňte tento soubor, ne kód.
+# Relativní cesty se počítají od adresáře, ve kterém leží tento soubor.
+
+seed: 1                       # seed generátoru numpy.random.default_rng (fáze 7 a 8)
+
+paths:
+  sprint_own_file: data/own/measurement_sprint.csv          # sprint z tabule (git je ignoruje)
+  sprint_example_file: data/measurement_sprint_example.csv  # syntetická ukázka stejného tvaru
+  ruler_own_file: data/own/measurement_ruler.csv            # pravítko z tabule (git je ignoruje)
+  ruler_example_file: data/measurement_ruler_example.csv
+  graphs_dir: graphs                                        # adresář grafů
+  reference_file: test_data/reference_cv02.npz              # uložená čísla pro kontrolu knihovny
+
+data:
+  source: public              # public = veřejná data níže; board = měření (data.board)
+  board: sprint               # sprint = čas sprintu [s]; ruler = reakční doba z pravítka [s]
+  dataset: breast_cancer      # sklearn.datasets.load_breast_cancer
+  variable: mean area         # sloupec (README, sekce Data); např. mean radius, worst area
+
+ruler:
+  g: 9.81                     # tíhové zrychlení [m/s²] pro převod dráhy pádu na čas
+
+outliers:                     # pravidla pro odlehlé hodnoty (fáze 3)
+  sigma_factors: [2.0, 3.0]   # násobky k pravidla x̄ ± k·s
+  ddof: 1                     # dělitel n − ddof ve směrodatné odchylce (1 = výběrová)
+  iqr_factor: 1.5             # násobek k pravidla Q1 − k·IQR, Q3 + k·IQR
+  quantile_method: linear     # linear | weibull (konvence kvartilů, README, sekce 5.2)
+
+grubbs:                       # Grubbsův test (fáze 4)
+  alpha: 0.05                 # hladina významnosti α jednoho kroku, interval (0; 1)
+  alternative: two-sided      # two-sided | less (podezřelé minimum) | greater (maximum)
+  max_steps: 5                # nejvýš tolik opakování testu (README, sekce 5.3: maskování)
+
+winsorize:                    # winsorizace hlavního výběru (fáze 4, README, sekce 5.7)
+  proportion: 0.05            # podíl γ v intervalu [0; 0,5): z každé strany m = ⌊γ·n⌋ hodnot
+
+normality:                    # testy normality (fáze 5 a 6)
+  alpha: 0.05                 # hladina významnosti α, interval (0; 1)
+
+rules_simulation:             # pravidla na 10 000 hodnotách z N(μ; σ²) (fáze 7)
+  n: 10000                    # počet hodnot
+  mean: 50.0                  # μ
+  sd: 5.0                     # σ
+
+simulation:                   # podíl zamítnutí testu normality (fáze 8)
+  test: shapiro               # shapiro | lilliefors | anderson | ks_estimated (README, sekce 5.6)
+  distribution: t5            # normal | t5 | lognormal | exponential (README, sekce 5.9)
+  sizes: [10, 30, 100, 300]   # rozsahy výběru n
+  repetitions: 1000           # počet replikací N pro každé n
+  alpha: 0.05                 # hladina, pro kterou se počítá podíl zamítnutí
+
+diagnostics:                  # prahy kontrol, které pipeline vypisuje
+  check_rtol: 1.0e-9          # kontrola knihovny: největší povolený relativní rozdíl
+  check_atol: 1.0e-12         # kontrola knihovny: menší rozdíl se počítá jako shoda (šum kolem nuly)
+  lambda_atol: 1.0e-4         # Box-Cox: největší povolený rozdíl λ proti scipy.stats.boxcox (README, 5.8)
+  mc_tolerance: 4.0           # povolená odchylka podílu zamítnutí od α v násobcích Monte Carlo chyby
+
+plotting:
+  dpi: 120                    # rozlišení grafů [body na palec]
+  figsize: [8.0, 4.0]         # velikost grafů [palce]

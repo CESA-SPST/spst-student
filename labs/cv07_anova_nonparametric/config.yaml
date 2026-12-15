@@ -1,0 +1,45 @@
+# Cvičení 7: ANOVA a neparametrické testy. Výchozí nastavení porovnává hmotnost tří druhů
+# tučňáků (Palmer Penguins): popis skupin a předpoklady, tabulka analýzy rozptylu s η²
+# a Tukeyho metodou, Kruskalův–Wallisův test s párovými Mannovými–Whitneyovými testy
+# a simulace, kdy volit neparametrický test. Výpočet na datech z tabule (dolet ve třech
+# skupinách): data.source: board.
+# Vše nastavitelné je zde; chcete-li vyzkoušet jinou variantu, měňte tento soubor, ne kód.
+# Relativní cesty se počítají od adresáře, ve kterém leží tento soubor.
+
+seed: 20261229                # seed generátoru numpy.random.default_rng (simulace)
+
+paths:
+  own_file: data/own/measurement.csv          # dolet ve skupinách (git je ignoruje)
+  example_file: data/measurement_example.csv  # syntetická ukázka stejného tvaru
+  graphs_dir: graphs                          # adresář grafů
+  reference_file: test_data/reference_cv07.npz   # uložená čísla pro kontrolu knihovny
+
+data:
+  source: public              # public = veřejná data níže; board = měření (paths)
+  dataset: penguins           # penguins (palmerpenguins) | iris (sklearn); skupiny = druhy
+  variable: body_mass_g       # penguins: body_mass_g (g) | flipper_length_mm | bill_length_mm | bill_depth_mm (mm)
+                              # iris: sepal_length | sepal_width | petal_length | petal_width (cm)
+
+anova:                        # analýza rozptylu H0: μ1 = μ2 = … = μk
+  alpha: 0.05                 # hladina F-testu, interval (0; 1); Tukeyho intervaly mají spolehlivost 1 − α
+
+rank_tests:                   # Kruskalův–Wallisův test a párové Mannovy–Whitneyovy testy
+  alpha: 0.05                 # hladina, interval (0; 1); párová porovnání na hladině α/m (Bonferroni)
+  method: auto                # auto | exact | asymptotic; auto = přesně bez shod a pro n1 + n2 ≤ 50
+
+simulation:                   # hladina a síla t-testu, Wilcoxonova a znaménkového testu, H0: medián = 0
+  nobs: 18                    # rozsah výběru n
+  shifts: [0.0, 0.5]          # skutečný medián δ v násobcích σ; δ = 0 dává hladinu testu
+  distributions: [normal, laplace]   # normal | laplace (těžší chvosty); σ = 1
+  alpha: 0.05                 # hladina významnosti α, interval (0; 1)
+  alternative: two-sided      # two-sided | less | greater
+  repetitions: 2000           # počet replikací N pro každé rozdělení a δ
+
+diagnostics:                  # prahy kontrol, které pipeline vypisuje
+  check_rtol: 1.0e-9          # kontrola knihovny: největší povolený relativní rozdíl
+  check_atol: 1.0e-12         # kontrola knihovny: menší rozdíl se počítá jako shoda (šum kolem nuly)
+  mc_tolerance: 4.0           # povolená odchylka podílu od přesné hodnoty v násobcích Monte Carlo chyby
+
+plotting:
+  dpi: 120                    # rozlišení grafů [body na palec]
+  figsize: [8.0, 4.0]         # velikost grafů [palce]

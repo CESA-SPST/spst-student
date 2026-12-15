@@ -1,0 +1,61 @@
+# Cvičení 6: Síla testu a mnohonásobné testování. Výchozí nastavení počítá sílu z-testu
+# a rozsah výběru pro skok z místa (zlepšení po tréninku), sílu t-testu simulací,
+# binomický test počtu úspěchů z 20 pokusů pro každou osobu ve skupině (data/own/, dokud
+# soubor neexistuje, syntetická ukázka) a korekce pro mnohonásobné testování.
+# Vše nastavitelné je zde; chcete-li vyzkoušet jinou variantu, měňte tento soubor, ne kód.
+# Relativní cesty se počítají od adresáře, ve kterém leží tento soubor.
+
+seed: 20261222                # seed generátoru numpy.random.default_rng (všechny simulace)
+
+paths:
+  own_file: data/own/measurement.csv          # počty úspěchů ve skupině (git je ignoruje)
+  example_file: data/measurement_example.csv  # syntetická ukázka stejného tvaru
+  graphs_dir: graphs                          # adresář grafů
+  reference_file: test_data/reference_cv06.npz   # uložená čísla pro kontrolu knihovny
+
+measurement:                  # binomický test H0: π = p0 pro každou osobu zvlášť
+  trials: 20                  # počet pokusů n na osobu (hody na koš, na cíl, na terč nebo mincí)
+  p0: 0.5                     # pravděpodobnost úspěchu z H0, interval (0; 1); volí se před měřením
+  alternative: two-sided      # two-sided | less | greater; „liší se úspěšnost od p0?“
+  alpha: 0.05                 # hladina jednoho testu α, interval (0; 1)
+
+power:                        # síla z-testu a rozsah výběru (z-aproximace)
+  delta: 6.0                  # skutečný rozdíl středních hodnot δ [cm]
+  sigma: 15.0                 # směrodatná odchylka σ [cm]
+  nobs: 20                    # rozsah výběru n (u dvou výběrů n v každé skupině)
+  alpha: 0.05                 # hladina významnosti α, interval (0; 1)
+  alternative: two-sided      # two-sided | less | greater
+  target_power: 0.8           # požadovaná síla pro výpočet rozsahu výběru, interval (α; 1)
+  curve_nobs: [10, 20, 50]    # rozsahy výběru křivek síly v grafu
+  curve_max_delta: 15.0       # nejvyšší δ na vodorovné ose grafu [cm]
+
+simulation:                   # síla jednovýběrového t-testu H0: μ = 0 simulací
+  deltas: [0.0, 3.0, 6.0, 9.0, 12.0]   # skutečné střední hodnoty δ [cm]; δ = 0 dává hladinu
+  repetitions: 2000           # počet replikací N pro každé δ
+
+multiple_testing:             # korekce pro mnohonásobné testování
+  alpha: 0.05                 # FWER (Bonferroni, Holm), nebo FDR (Benjamini–Hochberg)
+  methods: [bonferroni, holm, fdr_bh]   # bonferroni | holm | fdr_bh (pořadí výpisu)
+  m: 16                       # simulace: počet testů v jedné studii
+  m_false: 5                  # simulace: počet testů, u kterých H0 neplatí
+  effect: 3.0                 # simulace: posun z-statistiky testů, u kterých H0 neplatí
+  repetitions: 2000           # simulace: počet replikací N
+
+p_hacking:                    # simulace p-hackingu, H0 platí ve všech testech
+  alpha: 0.05                 # hladina jednoho testu α
+  outcomes: 5                 # více výsledků: počet nezávislých veličin testovaných zvlášť
+  nobs: 20                    # více výsledků: rozsah výběru jedné veličiny
+  n_start: 10                 # průběžné nahlížení: první test po n_start měřeních
+  n_step: 5                   # průběžné nahlížení: další test po každých n_step měřeních
+  n_max: 50                   # průběžné nahlížení: nejvyšší rozsah výběru
+  repetitions: 2000           # počet replikací N
+
+diagnostics:                  # prahy kontrol, které pipeline vypisuje
+  check_rtol: 1.0e-9          # kontrola knihovny: největší povolený relativní rozdíl
+  check_atol: 1.0e-12         # kontrola knihovny: menší rozdíl se počítá jako shoda (šum kolem nuly)
+  mc_tolerance: 4.0           # povolená odchylka podílu od přesné hodnoty v násobcích Monte Carlo chyby
+
+plotting:
+  dpi: 120                    # rozlišení grafů [body na palec]
+  figsize: [8.0, 4.0]         # velikost grafů [palce]
+  curve_points: 31            # počet bodů křivek síly v grafech fází 2 a 3, celé číslo >= 2

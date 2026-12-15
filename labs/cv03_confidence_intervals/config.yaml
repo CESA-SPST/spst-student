@@ -1,0 +1,59 @@
+# Cvičení 3: Výběrová rozdělení a intervaly spolehlivosti. Výchozí nastavení počítá
+# odhady a intervaly spolehlivosti ze syntetického výběru 10 odhadů doby 30 s (známé
+# rozdělení, skutečná hodnota 30 s), simuluje výběrové rozdělení průměru a pokrytí
+# intervalů. Výpočet na datech z tabule: data.source: board.
+# Vše nastavitelné je zde; chcete-li vyzkoušet jinou variantu, měňte tento soubor, ne kód.
+# Relativní cesty se počítají od adresáře, ve kterém leží tento soubor.
+
+seed: 20261210                # seed generátoru numpy.random.default_rng (data, simulace)
+
+paths:
+  own_file: data/own/measurement.csv          # měření z tabule (git ho ignoruje)
+  example_file: data/measurement_example.csv  # syntetická ukázka stejného tvaru
+  graphs_dir: graphs                          # adresář grafů
+  reference_file: test_data/reference_cv03.npz   # uložená čísla pro kontrolu knihovny
+
+data:
+  source: synthetic           # synthetic = výběr z rozdělení population; board = měření (paths)
+  n: 10                       # rozsah syntetického výběru
+  population:                 # rozdělení syntetického výběru; skutečná hodnota = mean
+    distribution: normal      # normal | exponential | uniform
+    mean: 30.0                # střední hodnota μ [s]
+    sd: 4.0                   # směrodatná odchylka σ [s]; u exponential musí být sd = mean
+  board_reference: 30.0       # skutečná hodnota pro měření z tabule [s]; null = není známá
+
+estimation:                   # intervaly spolehlivosti (fáze 2–4 a 6)
+  confidence_level: 0.95      # spolehlivost 1 − α, interval (0; 1)
+  alternative: two-sided      # two-sided | less | greater (jako scipy): oboustranný, horní, dolní mez
+
+bootstrap:                    # percentilový bootstrap (fáze 4)
+  statistic: mean             # mean | median
+  n_resamples: 9999           # počet bootstrapových výběrů B
+
+clt:                          # výběrové rozdělení průměru (fáze 5)
+  population:
+    distribution: exponential # normal | exponential | uniform
+    mean: 1.0                 # střední hodnota μ
+    sd: 1.0                   # směrodatná odchylka σ; u exponential musí být sd = mean
+  sizes: [1, 2, 5, 30]        # rozsahy výběru n
+  repetitions: 10000          # počet výběrů N pro každé n
+
+coverage:                     # simulace pokrytí intervalů (fáze 6)
+  population:                 # rozdělení pro intervaly pro μ a σ²
+    distribution: normal      # normal | exponential | uniform
+    mean: 30.0                # skutečná střední hodnota μ [s]
+    sd: 4.0                   # skutečná směrodatná odchylka σ [s]
+  n: 10                       # rozsah jednoho výběru
+  repetitions: 10000          # počet replikací N
+  proportion_nobs: 20         # počet pokusů n pro interval pro podíl
+  proportion_p: 0.1           # skutečná pravděpodobnost úspěchu p, interval (0; 1)
+
+diagnostics:                  # prahy kontrol, které pipeline vypisuje
+  check_rtol: 1.0e-9          # kontrola knihovny: největší povolený relativní rozdíl
+  check_atol: 1.0e-12         # kontrola knihovny: menší rozdíl se počítá jako shoda (šum kolem nuly)
+  mc_tolerance: 4.0           # povolená odchylka simulovaného pokrytí v násobcích Monte Carlo chyby
+                              # (od spolehlivosti; u podílu od přesného pokrytí)
+
+plotting:
+  dpi: 120                    # rozlišení grafů [body na palec]
+  figsize: [8.0, 4.0]         # velikost grafů [palce]
